@@ -18,6 +18,7 @@ import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.UpdateWrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
+import com.xfjr.consumer.depository.BalanceQueryClient;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.seata.spring.annotation.GlobalTransactional;
 import org.springframework.beans.BeanUtils;
@@ -41,6 +42,9 @@ public class ConsumerServiceImpl extends ServiceImpl<ConsumerMapper, Consumer> i
 
     @Autowired
     private DepositoryAgentApiAgent depositoryAgentApiAgent;
+
+    @Autowired
+    private BalanceQueryClient balanceQueryClient;
 
     @Override
     public Integer checkMobile(String mobile) {
@@ -229,6 +233,11 @@ public class ConsumerServiceImpl extends ServiceImpl<ConsumerMapper, Consumer> i
                 .eq(status != null, Consumer::getStatus, status)
                 .orderByDesc(Consumer::getId);
         return wrapper;
+    }
+
+    @Override
+    public BalanceDetailsDTO getBalanceFromDepository(String userNo) {
+        return balanceQueryClient.getBalance(userNo);
     }
 
     /**

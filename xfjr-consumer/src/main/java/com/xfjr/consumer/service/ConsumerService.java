@@ -1,5 +1,6 @@
 package com.xfjr.consumer.service;
 
+import com.xfjr.api.consumer.model.BalanceDetailsDTO;
 import com.xfjr.api.consumer.model.BorrowerDTO;
 import com.xfjr.api.consumer.model.ConsumerDTO;
 import com.xfjr.api.consumer.model.ConsumerRegisterDTO;
@@ -52,6 +53,13 @@ public interface ConsumerService extends IService<Consumer> {
         * @return
      */
     BorrowerDTO getBorrower(Long id);
+
+    /**
+     * 远程调用存管系统获取用户余额信息（含冻结金额）。
+     * @param userNo 用户在存管系统的编码
+     * @return 余额信息；查询失败返回 null
+     */
+    BalanceDetailsDTO getBalanceFromDepository(String userNo);
 
     /**
      * 分页查询借款人列表（管理端）

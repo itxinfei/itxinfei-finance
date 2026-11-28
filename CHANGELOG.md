@@ -2,6 +2,24 @@
 
 按时间倒序记录对行为、配置或依赖有实际影响的变更；纯文案与措辞调整不列入。
 
+## 2026-11-28 FR-104 绑卡与解绑（consumer 域落地）
+
+### 接口与规则
+- `xfjr-consumer` 新增四个 C 端接口：`POST /bank-cards`（绑卡）、`POST /bank-cards/q`（校验）、`GET /bank-cards/card-number/{cardNumber}`（按卡号查本人卡）、`DELETE /my/bank-cards/{id}`（解绑）。仅要求登录令牌 + 本人归属，不挂 RBAC 权限码（RBAC 面向管理端）。
+- 绑卡规则顺序：非空校验 → 卡号 Luhn 校验 → 取当前登录用户 → 预留手机号必须与账户预留手机一致 → 全局重复卡拒绝 → 同一用户上限 3 张 → 落库置 `STATUS_IN` 并回写 `consumer.is_bind_card=IN`；对外返回脱敏 DTO（卡号保留后 4 位、手机号前 3 后 4），内部判重仍用明文。
+- 解绑：卡片不存在报 `E_140601`、非本人报 `E_140602`；冻结资金拦截为 **fail closed**——存管余额查询失败或 `freezeAmount>0` 均拒绝（`E_140604`）；删卡后若剩余可用卡为 0 且 `is_bind_card=IN` 则置回 `OUT`。
+- 新增错误码 `E_140601`~`E_140606`（不存在/非本人/超上限/有冻结资金不可解绑/卡号校验未通过/已绑定）；新增 `BankCardBindDTO`、`CardVerifyResultDTO`（`pass()` / `reject()` 静态工厂）。
+- `verify` 为本地弱校验（Luhn + 预留手机号一致 + 实名校验），真实银行四要素通道缺失时返回带原因的结论对象而非抛错。
+
+### 复用与回归
+- 存管余额查询从 `ConsumerController` 下沉为 `depository/BalanceQueryClient`（`/balance-details/{userNo}`，失败返回 null），供冻结校验与余额展示共用；`getBalance`/`getMyBalance` 改为委托 service。
+- `BankCardService` 采用新坐标 `com.baomidou.mybatisplus.spring.service.IService`，保留原有 `getByCardNumber`/`getByConsumerId`（避免破坏既有调用），新增本人维度 `getMyCardByNumber`。
+- 文档同步：需求文档 FR-104「承载服务」由 xfjr-account 修正为 xfjr-consumer 并加落地状态；规划文档 I-09 与 1.2.2 表状态更新（`bank_card` 转为在用、RBAC 六表与 `depository_record` 转在用）。
+
+### 验证与未完成
+- `BankCardServiceTest` 新增 10 例（含脱敏、Luhn 拒绝、手机号不一致、上限 3 张、重复卡、verify 结论、解绑他人卡、冻结拒绝、余额查询失败 fail closed、最后一张卡回置标记），`xfjr-consumer` 全量单测 59 例通过；全仓 `mvn clean install -DskipTests` BUILD SUCCESS。
+- 未完成（如实标注）：未做运行时联调（网关 `/consumer/**` 路由、Apollo 转发、真实 JWT 声明）；四要素校验无真实银行通道，仅本地规则；BR-B03「未结清应收不可解绑」的口径标注待定，当前只按冻结金额判定；未接默认卡设置（需求 AC1 提及，未在本轮实现）。
+
 ## 2026-11-28 RBAC 权限闭环与操作审计生效（I-11）
 
 ### 权限校验（唯一真值：p2p_consumer RBAC 六表）

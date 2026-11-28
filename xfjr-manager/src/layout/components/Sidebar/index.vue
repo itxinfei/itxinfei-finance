@@ -28,10 +28,27 @@ export default {
   components: { SidebarItem, Logo },
   computed: {
     ...mapGetters([
-      'sidebar'
+      'sidebar',
+      'menuUrls'
     ]),
+    // RBAC：带 menuUrl 的菜单项按授权集合显隐；无 menuUrl 的保持现状可见
     routes() {
-      return this.$router.options.routes
+      const allowed = this.menuUrls || []
+      const result = []
+      this.$router.options.routes.forEach(route => {
+        if (!route.children || route.children.length === 0) {
+          result.push(route)
+          return
+        }
+        const children = route.children.filter(child => {
+          const needUrl = child.meta && child.meta.menuUrl
+          return !needUrl || allowed.indexOf(needUrl) !== -1
+        })
+        if (children.length > 0) {
+          result.push({ ...route, children })
+        }
+      })
+      return result
     },
     activeMenu() {
       const route = this.$route

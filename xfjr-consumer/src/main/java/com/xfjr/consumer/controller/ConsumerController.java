@@ -7,6 +7,7 @@ import com.xfjr.common.domain.PageVO;
 import com.xfjr.common.domain.RestResponse;
 import com.xfjr.common.util.EncryptUtil;
 import com.xfjr.consumer.common.SecurityUtil;
+import com.xfjr.consumer.rbac.security.RequirePrivilege;
 import com.xfjr.consumer.service.ConsumerService;
 import com.alibaba.fastjson2.JSON;
 import io.swagger.v3.oas.annotations.Operation;
@@ -145,6 +146,7 @@ public class ConsumerController implements ConsumerAPI {
 
     @Override
     @Operation(summary = "分页查询借款人列表（管理端）")
+    @RequirePrivilege("consumer:user:list")
     @GetMapping(value = "/m/consumers")
     public RestResponse<PageVO<ConsumerDTO>> getConsumerPage(
             @Parameter(description = "手机号（模糊）") @RequestParam(required = false) String mobile,

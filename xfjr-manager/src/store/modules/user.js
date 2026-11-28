@@ -1,11 +1,13 @@
-import { login, logout, getInfo } from '@/api/user'
+import { login, logout, getInfo, getMyMenus } from '@/api/user'
 import { getToken, setToken, removeToken } from '@/utils/auth'
 import { resetRouter } from '@/router'
 
 const state = {
   token: getToken(),
   name: '',
-  avatar: ''
+  avatar: '',
+  // RBAC：已授权菜单（后端按权限过滤后返回）
+  menus: []
 }
 
 const mutations = {
@@ -17,6 +19,9 @@ const mutations = {
   },
   SET_AVATAR: (state, avatar) => {
     state.avatar = avatar
+  },
+  SET_MENUS: (state, menus) => {
+    state.menus = menus || []
   }
 }
 
@@ -58,11 +63,26 @@ const actions = {
     })
   },
 
+  // 拉取授权菜单（RBAC）；失败时置空，侧边栏按“无授权即隐藏”处理
+  fetchMenus({ commit }) {
+    return new Promise((resolve, reject) => {
+      getMyMenus().then(response => {
+        const result = response.result || []
+        commit('SET_MENUS', result)
+        resolve(result)
+      }).catch(error => {
+        commit('SET_MENUS', [])
+        reject(error)
+      })
+    })
+  },
+
   // user logout
   logout({ commit, state }) {
     return new Promise((resolve, reject) => {
       logout(state.token).then(() => {
         commit('SET_TOKEN', '')
+        commit('SET_MENUS', [])
         removeToken()
         resetRouter()
         resolve()

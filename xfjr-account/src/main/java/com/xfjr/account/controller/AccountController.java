@@ -98,4 +98,12 @@ public class AccountController implements AccountAPI {
         return RestResponse.success(
                 accountFlowService.getMyAccountRecords(bizType, start, end, pageNo, pageSize));
     }
+
+    @Override
+    @Operation(summary = "按手机号查询账号ID（内部）")
+    @Parameter(name = "mobile", description = "手机号", in = ParameterIn.QUERY, required = true)
+    @GetMapping("/l/accounts/by-mobile")
+    public RestResponse<Long> getAccountIdByMobile(@RequestParam("mobile") String mobile) {
+        return RestResponse.success(accountService.getAccountIdByMobile(mobile));
+    }
 }

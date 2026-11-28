@@ -2,6 +2,27 @@
 
 按时间倒序记录对行为、配置或依赖有实际影响的变更；纯文案与措辞调整不列入。
 
+## 2026-11-28 RBAC 权限闭环与操作审计生效（I-11）
+
+### 权限校验（唯一真值：p2p_consumer RBAC 六表）
+- `xfjr-consumer` 新增 `@RequirePrivilege("权限码")` 注解与 `PrivilegeGuardAspect`：JWT mobile → xfjr-account 查账号 ID（`AccountResolver`，Guava 缓存 5 分钟）→ `RbacService.hasAuthority`（结果缓存 5 分钟）；任一环缺失即拒绝（fail closed）。
+- `GET /m/consumers` 挂 `consumer:user:list`；角色/账号授权接口分别挂 `rbac:role:list|write`、`rbac:account:list|bind`。
+- 原 `/api/v1/menus?accountId=` 可被前端任意传参越权读他人菜单，替换为 `/api/v1/my/menus`（按登录令牌解析账号）。
+- `xfjr-account` 新增内部端点 `GET /l/accounts/by-mobile`（`/l/**` 已 permitAll）支撑账号解析。
+- `xfjr-uaa` 移除 `IntegrationUserDetailsAuthenticationHandler` 中硬编码的演示权限（admin→p1/p2、xufan→p3/p4）与 payload，避免出现第二套权限口径。
+
+### 操作审计
+- 新增 `@OperationAudit` 注解与 `OperationAuditAspect`：成功记 `SUCCESS`、异常记 `FAIL:<摘要>`，操作人取 JWT mobile、IP 取 `remoteAddr`、目标含「类.方法(参数摘要)」（截断 200 字符）；审计写库失败只记日志，不影响业务主流程。
+- 角色创建/更新、账号角色绑定三个写接口已挂注解，`operation_log` 由死代码转为自动落库。
+
+### 前端与管理数据
+- `xfjr-manager` 登录后拉取授权菜单（`/consumer/api/v1/my/menus`），侧边栏按 `meta.menuUrl` 显隐；路由 `/consumerAdmin/users` 标记 `menuUrl`。菜单接口失败时清空授权集合（无授权即隐藏）。
+- `docs/sql/new_service_sql/p2p_consumer_rbac.sql` 补齐权限点（5 个）、菜单（2 条）与 admin 角色绑定、账号绑定（沿用既有 accountId=1129286208275427330），全部幂等。
+
+### 验证与未完成
+- `xfjr-consumer` 全量单测 49 例通过（新增权限切面 7 例、审计切面 4 例）；`mvn clean install -pl xfjr-api,xfjr-account,xfjr-consumer,xfjr-uaa` BUILD SUCCESS；`npm run build:prod` 与 `ui:check` PASS。
+- 未完成：未在运行环境联调（JWT scope 是否含 read、网关 `/consumer/**` 路由与 Apollo 转发规则需实机确认）；真实账号与 `account_role` 绑定需在环境核对后调整种子数据。
+
 ## 2026-11-28 管理后台样板（I-11，部分落地）
 
 ### 设计规范与令牌

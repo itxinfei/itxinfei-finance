@@ -61,4 +61,11 @@ public interface AccountAPI {
      */
     RestResponse<PageVO<AccountFlowDTO>> getMyAccountRecords(String bizType, LocalDateTime start,
                                                               LocalDateTime end, Integer pageNo, Integer pageSize);
+
+    /**
+     * 按手机号查询账号 ID（内部端点，供用户中心 RBAC 权限校验解析账号）。
+     * @param mobile 手机号
+     * @return 账号 ID；账号不存在时返回 null
+     */
+    RestResponse<Long> getAccountIdByMobile(String mobile);
 }

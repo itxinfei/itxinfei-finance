@@ -31,3 +31,11 @@ export function getConsumerList(params) {
     params
   })
 }
+
+// 当前登录用户的授权菜单（RBAC，后端已按权限过滤）
+export function getMyMenus() {
+  return request({
+    url: '/consumer/api/v1/my/menus',
+    method: 'get'
+  })
+}

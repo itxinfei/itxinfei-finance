@@ -17,4 +17,11 @@ public interface AccountService extends IService<Account> {
     AccountDTO register(AccountRegisterDTO accountRegisterDTO);
 
     AccountDTO login(AccountLoginDTO accountLoginDTO);
+
+    /**
+     * 按手机号查询账号 ID（内部端点用）。
+     * @param mobile 手机号
+     * @return 账号 ID；不存在返回 null
+     */
+    Long getAccountIdByMobile(String mobile);
 }

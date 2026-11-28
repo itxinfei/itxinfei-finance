@@ -108,6 +108,15 @@ public class AccountServiceImpl extends ServiceImpl<AccountMapper, Account> impl
         throw  new BusinessException(AccountErrorCode.E_130105);
     }
 
+    @Override
+    public Long getAccountIdByMobile(String mobile) {
+        if (mobile == null || mobile.trim().isEmpty()) {
+            return null;
+        }
+        Account account = getAccountByMobile(mobile);
+        return account == null ? null : account.getId();
+    }
+
     private Account getAccountByMobile(String mobile){
         return getOne(new QueryWrapper<Account>().lambda().eq(Account::getMobile,mobile));
     }

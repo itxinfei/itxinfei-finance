@@ -93,7 +93,8 @@ export const constantRoutes = [
                 path: 'users',
                 name: 'UserManage',
                 component: () => import('@/views/user/index.vue'),
-                meta: { title: '用户管理', icon: 'example' }
+                // RBAC：menuUrl 与后端 menu.URL 对应，未授权时侧边栏隐藏
+                meta: { title: '用户管理', icon: 'example', menuUrl: '/consumerAdmin/users' }
             },
             {
                 path: 'temp',

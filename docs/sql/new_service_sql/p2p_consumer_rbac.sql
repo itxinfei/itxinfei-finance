@@ -60,4 +60,31 @@ CREATE TABLE IF NOT EXISTS `account_role` (
 -- 示例权限与角色（幂等；供联调，生产可按需调整）
 INSERT IGNORE INTO `privilege` (`NAME`,`CODE`) VALUES ('审核标的','project:approve');
 INSERT IGNORE INTO `privilege` (`NAME`,`CODE`) VALUES ('放款','loan:execute');
+
+-- RBAC 闭环权限点（FR-131）：与管理端接口 @RequirePrivilege 的取值一一对应
+INSERT IGNORE INTO `privilege` (`NAME`,`CODE`) VALUES ('用户列表查询','consumer:user:list');
+INSERT IGNORE INTO `privilege` (`NAME`,`CODE`) VALUES ('角色查询','rbac:role:list');
+INSERT IGNORE INTO `privilege` (`NAME`,`CODE`) VALUES ('角色变更','rbac:role:write');
+INSERT IGNORE INTO `privilege` (`NAME`,`CODE`) VALUES ('账号授权查询','rbac:account:list');
+INSERT IGNORE INTO `privilege` (`NAME`,`CODE`) VALUES ('账号角色绑定','rbac:account:bind');
+
+-- 菜单：TITLE/URL/PRIVILEGE_CODE 与管理后台路由对应；未绑权限码的菜单视为公共菜单
+INSERT IGNORE INTO `menu` (`PARENT_ID`,`TITLE`,`URL`,`ICON`,`SORT`,`COMMENT`,`STATUS`,`PRIVILEGE_CODE`)
+VALUES (0,'客户管理','/consumerAdmin/users','peoples',10,'用户管理列表',1,'consumer:user:list');
+INSERT IGNORE INTO `menu` (`PARENT_ID`,`TITLE`,`URL`,`ICON`,`SORT`,`COMMENT`,`STATUS`,`PRIVILEGE_CODE`)
+VALUES (0,'权限管理','/api/v1/roles','lock',20,'角色与账号授权',1,'rbac:role:list');
+
+-- 角色：admin 为运营管理员（b 端），user 为 c 端普通用户
 INSERT IGNORE INTO `role` (`NAME`,`CODE`) VALUES ('运营管理员','admin');
+INSERT IGNORE INTO `role` (`NAME`,`CODE`) VALUES ('c端用户','user');
+
+-- admin 角色绑定全部管理端权限（幂等；按 code 反查 id，避免依赖自增序列）
+INSERT IGNORE INTO `role_privilege` (`ROLE_ID`,`PRIVILEGE_ID`)
+SELECT r.`ID`, p.`ID` FROM `role` r JOIN `privilege` p ON p.`CODE` IN
+  ('consumer:user:list','rbac:role:list','rbac:role:write','rbac:account:list','rbac:account:bind')
+WHERE r.`CODE` = 'admin';
+
+-- 账号-角色绑定：与 xfjr-init.sql 既有的 accountId=1129286208275427330 保持一致
+INSERT IGNORE INTO `account_role` (`ACCOUNT_ID`,`ROLE_ID`)
+SELECT ar.`ACCOUNT_ID`, r.`ID` FROM (SELECT 1129286208275427330 AS `ACCOUNT_ID`) ar
+JOIN `role` r ON r.`CODE` = 'admin';

@@ -33,6 +33,8 @@ router.beforeEach(async(to, from, next) => {
         try {
           // get user info
           await store.dispatch('user/getInfo')
+          // 授权菜单（RBAC）：失败不阻断登录，侧边栏按无授权隐藏
+          await store.dispatch('user/fetchMenus').catch(() => {})
 
           next()
         } catch (error) {

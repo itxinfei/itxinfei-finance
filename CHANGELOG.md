@@ -19,6 +19,12 @@
 - 建表脚本切换为 `oauth2_registered_client`；新增迁移脚本 `docs/sql/p2p_sql/migration/2026-11-28-oauth-client-jdbc.sql`。
 - `.gitignore` 补充忽略 `.cursor/`、`.trae/` 工具规则目录。
 
+### 账户账变流水（I-09 / FR-106，部分落地）
+- 新建 `account_flow` 表（DDL：`docs/sql/new_service_sql/2026-11-28-account-flow.sql`，BIZ_NO 唯一键做幂等）、实体与 Mapper（聚合 SQL 汇总笔数/收入/支出/最近余额快照）。
+- `xfjr-account` 新增 `GET /my/account`、`GET /my/account/records`（类型 + 时间范围分页，pageSize 上限 200）；当前登录用户由 JWT 的 mobile 映射 account 标识。
+- 资产口径为平台侧账变汇总（平台不接触资金，真实余额在存管域）；`/my/recharges`、`/my/withdraws` 待 FR-107/108 充值提现链路落地后接入，FR-105 支付密码、FR-104 绑卡本轮未启。
+- 新增单测 5 例通过；模块原有 `XfjrAccountServiceTests.contextLoads` 需真实数据源，本机环境未跑通（既有问题，非本次引入）。
+
 ### 存管通知留痕（I-12 已关闭）
 - 复核：原判断“仅存 Redis”不成立——`depository_record` 早已落库，Redis 仅承担 10s 幂等锁；真实缺口是异步回调不留原始报文、时间，且只更新旧 `REQUEST_STATUS`。
 - 新增 `depository_notify_log` 表（DDL：`docs/sql/new_service_sql/2026-11-28-depository-notify-log.sql`）、实体与 Mapper，`DepositoryRecordService.saveNotifyLog` 在回调改状态前落库；留痕失败只告警，不影响回调主流程。

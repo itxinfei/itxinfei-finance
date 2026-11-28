@@ -19,6 +19,11 @@
 - 建表脚本切换为 `oauth2_registered_client`；新增迁移脚本 `docs/sql/p2p_sql/migration/2026-11-28-oauth-client-jdbc.sql`。
 - `.gitignore` 补充忽略 `.cursor/`、`.trae/` 工具规则目录。
 
+### 存管通知留痕（I-12 已关闭）
+- 复核：原判断“仅存 Redis”不成立——`depository_record` 早已落库，Redis 仅承担 10s 幂等锁；真实缺口是异步回调不留原始报文、时间，且只更新旧 `REQUEST_STATUS`。
+- 新增 `depository_notify_log` 表（DDL：`docs/sql/new_service_sql/2026-11-28-depository-notify-log.sql`）、实体与 Mapper，`DepositoryRecordService.saveNotifyLog` 在回调改状态前落库；留痕失败只告警，不影响回调主流程。
+- `modifyRequestStatus` 同步写 FR-134 的 `STATUS`（SUCCESS/FAIL），消除同一笔指令两套状态口径。
+
 ### 网关限流启用就绪（I-08，S1~S4 完成、S5 未做）
 - 依赖：`sentinel-spring-cloud-gateway-adapter` / `sentinel-datasource-apollo`（本地仓库不可得，且不适配 WebFlux）改为 `sentinel-spring-webflux-adapter` + `sentinel-parameter-flow-control` + `sentinel-transport-simple-http`，版本 1.8.10 → 1.8.9（本地可得）。
 - 新增 `SentinelRateLimitFilter`：资源名取路径首段，热点参数取 `X-Consumer-Id`（缺失回退客户端 IP），命中 FlowRule/ParamFlowRule/DegradeRule 返回 429。

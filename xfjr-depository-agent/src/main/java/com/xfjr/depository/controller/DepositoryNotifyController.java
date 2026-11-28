@@ -37,8 +37,10 @@ public class DepositoryNotifyController {
                                                         @RequestParam("platformNo") String platformNo,
                                                         @RequestParam("signature") String signature,
                                                         @RequestParam("reqData") String reqData){
-        //1.更新数据
+        //1.更新数据（I-12：先留痕再改状态，回调原文可回溯）
         DepositoryConsumerResponse depositoryConsumerResponse=JSON.parseObject(EncryptUtil.decodeUTF8StringBase64(reqData),DepositoryConsumerResponse.class);
+        depositoryRecordService.saveNotifyLog(depositoryConsumerResponse.getRequestNo(),
+                serviceName, platformNo, reqData);
         depositoryRecordService.modifyRequestStatus(depositoryConsumerResponse.getRequestNo(),depositoryConsumerResponse.getStatus());
 
         //2.发送消息给用户中心

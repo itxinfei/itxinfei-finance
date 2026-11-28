@@ -28,9 +28,11 @@ import com.xfjr.depository.common.constant.DepositoryErrorCode;
 
 import com.xfjr.depository.common.constant.DepositoryRequestTypeCode;
 
+import com.xfjr.depository.entity.DepositoryNotifyLog;
 import com.xfjr.depository.entity.DepositoryRecord;
-
+import com.xfjr.depository.mapper.DepositoryNotifyLogMapper;
 import com.xfjr.depository.mapper.DepositoryRecordMapper;
+import lombok.extern.slf4j.Slf4j;
 
 import com.alibaba.fastjson2.JSON;
 
@@ -54,6 +56,7 @@ import java.time.LocalDateTime;
 
 
 
+@Slf4j
 @Service
 
 public class DepositoryRecordServiceImpl extends ServiceImpl<DepositoryRecordMapper, DepositoryRecord> implements DepositoryRecordService{
@@ -73,8 +76,10 @@ public class DepositoryRecordServiceImpl extends ServiceImpl<DepositoryRecordMap
 
 
     @Autowired
-
     private Cache cache;
+
+    @Autowired
+    private DepositoryNotifyLogMapper depositoryNotifyLogMapper;
 
 
 
@@ -121,15 +126,34 @@ public class DepositoryRecordServiceImpl extends ServiceImpl<DepositoryRecordMap
     @Override
 
     public Boolean modifyRequestStatus(String requestNo, Integer requestsStatus) {
-
+        // I-12：旧 REQUEST_STATUS 与 FR-134 STATUS 同写，避免两套状态口径
+        String status = StatusCode.STATUS_IN.getCode() == requestsStatus ? "SUCCESS" : "FAIL";
         return update(Wrappers.<DepositoryRecord>lambdaUpdate()
-
                 .eq(DepositoryRecord::getRequestNo, requestNo)
-
                 .set(DepositoryRecord::getRequestStatus, requestsStatus)
-
+                .set(DepositoryRecord::getStatus, status)
                 .set(DepositoryRecord::getConfirmDate, LocalDateTime.now()));
+    }
 
+    /**
+     * 存管异步通知留痕（I-12）。
+     * 留痕失败只告警不抛：回调重试由存管侧语义保证，不能被本地落库异常放大成重复回调压力。
+     */
+    @Override
+    public void saveNotifyLog(String requestNo, String serviceName, String platformNo, String reqPayload) {
+        try {
+            DepositoryNotifyLog notifyLog = new DepositoryNotifyLog();
+            notifyLog.setRequestNo(requestNo);
+            notifyLog.setServiceName(serviceName);
+            notifyLog.setPlatformNo(platformNo);
+            notifyLog.setDirection("IN");
+            notifyLog.setReqPayload(reqPayload);
+            notifyLog.setNotifyDate(LocalDateTime.now());
+            notifyLog.setDeleted(false);
+            depositoryNotifyLogMapper.insert(notifyLog);
+        } catch (Exception e) {
+            log.error("存管通知留痕失败 requestNo={}", requestNo, e);
+        }
     }
 
 

@@ -16,13 +16,24 @@ public interface DepositoryRecordService extends IService<DepositoryRecord> {
      */
     GatewayRequest createConsumer(ConsumerRequest consumerRequest);
 
-    /**
-     * 根据请求流水号更新请求状态
-    * @param requestNo
-    * @param requestsStatus
-    * @return
-        */
-    Boolean modifyRequestStatus(String requestNo, Integer requestsStatus);
+    /**
+     * 根据请求流水号更新请求状态（同步更新旧 REQUEST_STATUS 与新 STATUS 口径）
+     * @param requestNo 请求流水号
+     * @param requestsStatus 旧口径状态码（StatusCode.STATUS_IN/STATUS_FAIL）
+     * @return 是否更新成功
+     */
+    Boolean modifyRequestStatus(String requestNo, Integer requestsStatus);
+
+    /**
+     * 存管异步通知留痕（I-12）：记录回调原始报文、来源与时间，供对账追溯。
+     * 失败不影响主流程（仅告警），避免留痕异常把回调挡回存管侧重试。
+     *
+     * @param requestNo   请求流水号
+     * @param serviceName 存管接口名
+     * @param platformNo  平台编号
+     * @param reqPayload  回调原始报文
+     */
+    void saveNotifyLog(String requestNo, String serviceName, String platformNo, String reqPayload);
 
     /**
         * 保存标的

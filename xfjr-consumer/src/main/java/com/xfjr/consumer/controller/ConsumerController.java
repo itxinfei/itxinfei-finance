@@ -3,6 +3,7 @@ package com.xfjr.consumer.controller;
 import com.xfjr.api.consumer.ConsumerAPI;
 import com.xfjr.api.consumer.model.*;
 import com.xfjr.api.depository.GatewayRequest;
+import com.xfjr.common.domain.PageVO;
 import com.xfjr.common.domain.RestResponse;
 import com.xfjr.common.util.EncryptUtil;
 import com.xfjr.consumer.common.SecurityUtil;
@@ -140,6 +141,18 @@ public class ConsumerController implements ConsumerAPI {
     @GetMapping(value = "/m/consumers/test")
     public RestResponse<String> testResources(String jsonToken) {
         return RestResponse.success(EncryptUtil.decodeUTF8StringBase64(jsonToken));
+    }
+
+    @Override
+    @Operation(summary = "分页查询借款人列表（管理端）")
+    @GetMapping(value = "/m/consumers")
+    public RestResponse<PageVO<ConsumerDTO>> getConsumerPage(
+            @Parameter(description = "手机号（模糊）") @RequestParam(required = false) String mobile,
+            @Parameter(description = "用户编号（精确）") @RequestParam(required = false) String userNo,
+            @Parameter(description = "状态") @RequestParam(required = false) Integer status,
+            @Parameter(description = "页码，从 1 开始") @RequestParam(defaultValue = "1") Integer pageNo,
+            @Parameter(description = "每页条数，最大 200") @RequestParam(defaultValue = "20") Integer pageSize) {
+        return RestResponse.success(consumerService.getConsumerPage(mobile, userNo, status, pageNo, pageSize));
     }
 
 

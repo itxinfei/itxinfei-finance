@@ -7,6 +7,8 @@ import 'element-plus/dist/index.css'
 import zhCn from 'element-plus/es/locale/lang/zh-cn'
 import { ElMessage, ElMessageBox } from 'element-plus'
 
+import '@/tokens.css' // design tokens
+import '@/theme/lib-bridge.css' // Element Plus 主题接入
 import '@/styles/index.scss' // global css
 
 import App from './App'

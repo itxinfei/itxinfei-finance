@@ -5,6 +5,8 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
+    "ui:check": "node scripts/ui-style.mjs",
+    "ui:baseline": "node scripts/ui-style.mjs --update-baseline",
     "dev": "vite",
     "build:prod": "vite build",
     "build:stage": "vite build --mode staging",
@@ -24,7 +26,11 @@
   "devDependencies": {
     "@vitejs/plugin-vue": "^6.0.10",
     "fast-glob": "^3.3.3",
+    "postcss-html": "^2.0.1",
+    "postcss-less": "^8.1.0",
     "sass": "^1.83.0",
+    "stylelint": "^16.26.1",
+    "stylelint-declaration-strict-value": "^1.13.0",
     "vite": "^8.3.5",
     "vite-plugin-svg-icons": "^2.0.1"
   },

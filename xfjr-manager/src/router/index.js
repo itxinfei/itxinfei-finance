@@ -85,10 +85,16 @@ export const constantRoutes = [
     {
         path: '/consumerAdmin',
         component: Layout,
-        redirect: '/example/consumer',
+        redirect: '/consumerAdmin/users',
         name: 'consumerAdmin',
         meta: { title: '客户管理', icon: 'example' },
         children: [
+            {
+                path: 'users',
+                name: 'UserManage',
+                component: () => import('@/views/user/index.vue'),
+                meta: { title: '用户管理', icon: 'example' }
+            },
             {
                 path: 'temp',
                 name: 'consumer',

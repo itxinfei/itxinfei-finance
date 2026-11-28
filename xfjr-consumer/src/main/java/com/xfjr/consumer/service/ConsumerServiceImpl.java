@@ -25,6 +25,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.Collections;
+import java.util.List;
 import java.util.Map;
 
 @Service
@@ -182,6 +184,51 @@ public class ConsumerServiceImpl extends ServiceImpl<ConsumerMapper, Consumer> i
         log.info("execute cancelRegister");
         remove(Wrappers.<Consumer>lambdaQuery().eq(Consumer::getMobile,
                 consumerRegisterDTO.getMobile()));
+    }
+
+    /** 分页查询每页条数上限 */
+    private static final int MAX_PAGE_SIZE = 200;
+
+    @Override
+    public PageVO<ConsumerDTO> getConsumerPage(String mobile, String userNo,
+                                               Integer status, Integer pageNo, Integer pageSize) {
+        int page = (pageNo == null || pageNo < 1) ? 1 : pageNo;
+        int size = (pageSize == null || pageSize < 1) ? 20 : pageSize;
+        if (size > MAX_PAGE_SIZE) {
+            size = MAX_PAGE_SIZE;
+        }
+        QueryWrapper<Consumer> countWrapper = buildQueryWrapper(mobile, userNo, status);
+        long total = baseMapper.selectCount(countWrapper);
+        List<ConsumerDTO> records = Collections.emptyList();
+        if (total > 0) {
+            QueryWrapper<Consumer> listWrapper = buildQueryWrapper(mobile, userNo, status);
+            listWrapper.last("LIMIT " + ((long) (page - 1) * size) + ", " + size);
+            List<Consumer> list = baseMapper.selectList(listWrapper);
+            records = list.stream().map(this::convertConsumerEntityToDTO).toList();
+        }
+        PageVO<ConsumerDTO> pageVO = new PageVO<>();
+        pageVO.setContent(records);
+        pageVO.setTotal(total);
+        pageVO.setPageNo(page);
+        pageVO.setPageSize(size);
+        return pageVO;
+    }
+
+    /**
+     * 构造列表/计数共用的查询条件
+     * @param mobile  手机号（模糊）
+     * @param userNo  用户编号（精确）
+     * @param status  状态
+     * @return 查询条件
+     */
+    private QueryWrapper<Consumer> buildQueryWrapper(String mobile, String userNo, Integer status) {
+        QueryWrapper<Consumer> wrapper = new QueryWrapper<>();
+        wrapper.lambda()
+                .like(mobile != null && !mobile.isEmpty(), Consumer::getMobile, mobile)
+                .eq(userNo != null && !userNo.isEmpty(), Consumer::getUserNo, userNo)
+                .eq(status != null, Consumer::getStatus, status)
+                .orderByDesc(Consumer::getId);
+        return wrapper;
     }
 
     /**

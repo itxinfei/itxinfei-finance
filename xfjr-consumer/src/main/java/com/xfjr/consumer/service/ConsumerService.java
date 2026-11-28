@@ -6,6 +6,7 @@ import com.xfjr.api.consumer.model.ConsumerRegisterDTO;
 import com.xfjr.api.consumer.model.ConsumerRequest;
 import com.xfjr.api.depository.GatewayRequest;
 import com.xfjr.api.depository.model.DepositoryConsumerResponse;
+import com.xfjr.common.domain.PageVO;
 import com.xfjr.common.domain.RestResponse;
 import com.xfjr.consumer.entity.Consumer;
 import com.baomidou.mybatisplus.spring.service.IService;
@@ -51,4 +52,16 @@ public interface ConsumerService extends IService<Consumer> {
         * @return
      */
     BorrowerDTO getBorrower(Long id);
+
+    /**
+     * 分页查询借款人列表（管理端）
+     * @param mobile   手机号（模糊，可为空）
+     * @param userNo   用户编号（精确，可为空）
+     * @param status   状态（可为空）
+     * @param pageNo   页码，从 1 开始
+     * @param pageSize 每页条数，最大 200
+     * @return 分页结果
+     */
+    PageVO<ConsumerDTO> getConsumerPage(String mobile, String userNo,
+                                        Integer status, Integer pageNo, Integer pageSize);
 }

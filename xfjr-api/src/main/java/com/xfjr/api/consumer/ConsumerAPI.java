@@ -2,6 +2,7 @@ package com.xfjr.api.consumer;
 
 import com.xfjr.api.consumer.model.*;
 import com.xfjr.api.depository.GatewayRequest;
+import com.xfjr.common.domain.PageVO;
 import com.xfjr.common.domain.RestResponse;
 
 /**
@@ -63,5 +64,18 @@ public interface ConsumerAPI {
   * @return
   */
  RestResponse<BalanceDetailsDTO> getMyBalance();
+
+    /**
+     * 分页查询借款人列表（管理端）
+     *
+     * @param mobile   手机号（模糊，可为空）
+     * @param userNo   用户编号（精确，可为空）
+     * @param status   状态（可为空）
+     * @param pageNo   页码，从 1 开始
+     * @param pageSize 每页条数，最大 200
+     * @return 分页结果
+     */
+    RestResponse<PageVO<ConsumerDTO>> getConsumerPage(String mobile, String userNo,
+                                                       Integer status, Integer pageNo, Integer pageSize);
 
 }

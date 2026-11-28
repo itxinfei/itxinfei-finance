@@ -22,3 +22,12 @@ export function logout() {
     method: 'post'
   })
 }
+
+// 管理端分页查询用户列表（xfjr-consumer）
+export function getConsumerList(params) {
+  return request({
+    url: '/consumer/m/consumers',
+    method: 'get',
+    params
+  })
+}

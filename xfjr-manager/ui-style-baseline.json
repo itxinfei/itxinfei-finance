@@ -1,0 +1,23 @@
+{
+  "note": "样式存量基线（7.7）。基线内放行，新增即失败；清一页下调一次，不要用它洗新违规。",
+  "fingerprint": "文件|规则|该行声明文本",
+  "generatedAt": "2026-11-28T13:40:41.205Z",
+  "total": 5,
+  "metrics": {
+    "inlineStyle": {
+      "files": 4,
+      "occurrences": 4
+    },
+    "tableTags": {
+      "files": 1,
+      "occurrences": 1
+    }
+  },
+  "counts": {
+    "src/components/Hamburger/index.vue|scale-unlimited/declaration-strict-value|<div style=\"padding: 0 15px;\" @click=\"toggleClick\">": 1,
+    "src/components/SvgIcon/index.vue|declaration-no-important|mask-size: cover!important;": 1,
+    "src/layout/components/AppMain.vue|scale-unlimited/declaration-strict-value|padding-top: 50px;": 1,
+    "src/views/404.vue|scale-unlimited/declaration-strict-value|<a style=\"color:#20a0ff\" href=\"https://wallstreetcn.com\" target=\"_blank\">wallstreetcn</a>": 1,
+    "src/views/login/index.vue|scale-unlimited/declaration-strict-value|<el-button :loading=\"loading\" type=\"primary\" style=\"width:100%;margin-bottom:30px;\" @click.prevent=\"handleLogin\">登录</el-button>": 1
+  }
+}

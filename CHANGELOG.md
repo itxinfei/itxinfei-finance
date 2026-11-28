@@ -2,6 +2,25 @@
 
 按时间倒序记录对行为、配置或依赖有实际影响的变更；纯文案与措辞调整不列入。
 
+## 2026-11-28 管理后台样板（I-11，部分落地）
+
+### 设计规范与令牌
+- `xfjr-manager` 新增 `DESIGN.md` 作为视觉唯一依据（运营后台 Operate 模式、Element Plus 只改 `--el-*`、间距阶梯、五态要求），并把 `src/tokens.css` 色值对齐 Element Plus 蓝阶（#409EFF 体系）。
+- `main.js` 接入 `tokens.css` 与 `theme/lib-bridge.css`（仅覆盖组件库变量）；新增样式守卫 `npm run ui:check` / `ui:baseline`（`scripts/ui-style.mjs` + `stylelint.ui-guard.mjs`，违规指纹对比存量基线，内联 style 与直写表格数只降不升）。
+
+### 通用列表骨架
+- 新增 `src/components/TableList/index.vue`：表格 + 分页 + 加载/空/错三态统一提供，页面只写列定义与筛选区；支持 `page-sizes` 为空时退化为不含每页条数选择器的布局。
+- lend、loan 两个存量页迁入该组件，去掉各自重复的表格壳与分页；顺带清掉两处裸 `margin-top` 像素值，样式违规由 7 处降至 5 处并下调基线。
+
+### 用户管理页与接口
+- `xfjr-consumer` 新增 `GET /m/consumers` 分页查询：mobile 模糊、userNo 精确、status 精确，pageSize 上限 200，按主键倒序；返回 `PageVO<ConsumerDTO>`。
+- `xfjr-manager` 新增「用户管理」页（`src/views/user/index.vue`）：筛选区 + 列表 + 详情抽屉，五态齐全，手机号与身份证号脱敏展示；路由 `/consumerAdmin/users`（并修正 consumerAdmin 原指向不存在路径的 redirect）。
+- 新增单测 5 例（参数归一化、空结果短路、筛选条件透传）通过；`xfjr-consumer` 全量 38 例通过。前端 `npm run build:prod` 构建成功、`npm run ui:check` PASS。
+
+### 未完成（如实标注）
+- RBAC 权限校验与操作审计未接：六表仍零引用，`/m/**` 目前只有令牌校验，没有角色/菜单/数据权限；后续专题需闭环。
+- 页面视觉仅在构建层验证，未做真机截图走查（桌面/手机宽度）。
+
 ## 2026-11-28 安全加固（关闭 I-01 / I-02）
 
 ### 鉴权

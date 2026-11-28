@@ -19,6 +19,12 @@
 - 建表脚本切换为 `oauth2_registered_client`；新增迁移脚本 `docs/sql/p2p_sql/migration/2026-11-28-oauth-client-jdbc.sql`。
 - `.gitignore` 补充忽略 `.cursor/`、`.trae/` 工具规则目录。
 
+### 网关限流启用就绪（I-08，S1~S4 完成、S5 未做）
+- 依赖：`sentinel-spring-cloud-gateway-adapter` / `sentinel-datasource-apollo`（本地仓库不可得，且不适配 WebFlux）改为 `sentinel-spring-webflux-adapter` + `sentinel-parameter-flow-control` + `sentinel-transport-simple-http`，版本 1.8.10 → 1.8.9（本地可得）。
+- 新增 `SentinelRateLimitFilter`：资源名取路径首段，热点参数取 `X-Consumer-Id`（缺失回退客户端 IP），命中 FlowRule/ParamFlowRule/DegradeRule 返回 429。
+- 新增 `SentinelRuleApolloDataSource`：监听 Apollo 命名空间 `sentinel-rule` 的 `rules` 键，实时下发三类规则；解析失败保留上一份有效规则。
+- 开关 `xfjr.sentinel.enabled: false` 默认关闭；Apollo 示例规则见 `docs/sql/Apollo_sql/sentinel-rule-rules.example.json`。本机无完整运行环境，未做真实压测。
+
 ### 分库分表启用就绪（I-07，P1 就绪未启用）
 - 根 pom 的 ShardingSphere 依赖由 `shardingsphere-jdbc-core-spring-boot-starter`（本地仓库不可得）改为 `shardingsphere-jdbc` + `shardingsphere-sharding-core` 5.5.3；不依赖 starter 自动装配，避免 Spring Boot 4 兼容风险。
 - `xfjr-transaction` 新增 `ShardingDataSourceConfiguration`：仅 `xfjr.sharding.enabled=true` 时加载，构建 `ShardingSphereDataSource`（HikariCP × 2），按 `CONSUMER_ID % 2` 路由到 `p2p_transaction_0/1`，分片表 `project/tender/claim` 各 `_0/_1` 且为绑定表组；默认关闭，关闭时链路与升级前一致。

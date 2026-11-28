@@ -1,0 +1,15 @@
+{
+  "flow": [
+    { "resource": "/consumer", "grade": 1, "count": 200, "strategy": 0 },
+    { "resource": "/transaction", "grade": 1, "count": 100, "strategy": 0 },
+    { "resource": "/repayment", "grade": 1, "count": 60, "strategy": 0 },
+    { "resource": "/uaa", "grade": 1, "count": 50, "strategy": 0 }
+  ],
+  "paramFlow": [
+    { "resource": "/transaction", "paramIdx": 0, "grade": 1, "count": 20 },
+    { "resource": "/repayment", "paramIdx": 0, "grade": 1, "count": 20 }
+  ],
+  "degrade": [
+    { "resource": "/repayment", "grade": 1, "count": 5, "timeWindow": 10 }
+  ]
+}

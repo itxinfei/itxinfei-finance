@@ -61,7 +61,8 @@
         <spring-cloud.version>2025.1.4</spring-cloud.version>
         <mybatis-plus.version>3.5.18.1</mybatis-plus.version>
         <seata.version>2.6.0</seata.version>
-        <sentinel.version>1.8.10</sentinel.version>
+        <!-- 1.8.10 本地仓库不可得，启用版本为本地已有且含 WebFlux 适配的 1.8.9 -->
+        <sentinel.version>1.8.9</sentinel.version>
         <rocketmq.version>2.3.6</rocketmq.version>
         <shardingsphere.version>5.5.3</shardingsphere.version>
         <fastjson2.version>2.0.66</fastjson2.version>
@@ -96,15 +97,22 @@
                 <version>${seata.version}</version>
             </dependency>
 
-            <!-- 流控 Sentinel（替代 sentinel-zuul-adapter） -->
+            <!-- 流控 Sentinel：用 WebFlux 适配（响应式，不依赖旧 spring-cloud-gateway-core）；
+                 官方 gateway-adapter / datasource-apollo 本地仓库不可得，规则源 Apollo 由项目内 DataSource 实现 -->
             <dependency>
                 <groupId>com.alibaba.csp</groupId>
-                <artifactId>sentinel-spring-cloud-gateway-adapter</artifactId>
+                <artifactId>sentinel-spring-webflux-adapter</artifactId>
                 <version>${sentinel.version}</version>
             </dependency>
             <dependency>
                 <groupId>com.alibaba.csp</groupId>
-                <artifactId>sentinel-datasource-apollo</artifactId>
+                <artifactId>sentinel-datasource-extension</artifactId>
+                <version>${sentinel.version}</version>
+            </dependency>
+            <!-- 热点参数限流（ParamFlowRule），核心包未包含 -->
+            <dependency>
+                <groupId>com.alibaba.csp</groupId>
+                <artifactId>sentinel-parameter-flow-control</artifactId>
                 <version>${sentinel.version}</version>
             </dependency>
             <dependency>

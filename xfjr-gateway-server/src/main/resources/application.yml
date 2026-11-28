@@ -5,7 +5,7 @@ apollo:
   meta: http://192.168.20.88:28080
   bootstrap:
     enabled: true
-    namespaces: application,micro_service.spring-boot-http,micro_service.spring-eureka,micro_service.spring-boot-redis
+    namespaces: application,micro_service.spring-boot-http,micro_service.spring-eureka,micro_service.spring-boot-redis,sentinel-rule
 
 spring:
   application:
@@ -20,6 +20,13 @@ spring:
 gateway:
   token-blacklist:
     enabled: true
+
+# 流控 Sentinel（I-08）：默认关闭；开启后由 SentinelRateLimitFilter 按路由限流，
+# 规则从 Apollo 命名空间 sentinel-rule 的 rules 键下发（FlowRule/ParamFlowRule/DegradeRule JSON）。
+# 热点参数取 X-Consumer-Id，缺失时用客户端 IP；命中限流返回 429。
+xfjr:
+  sentinel:
+    enabled: false
 
 #logging:
 #  config: classpath:log4j2-dev.xml

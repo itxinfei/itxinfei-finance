@@ -19,6 +19,11 @@
 - 建表脚本切换为 `oauth2_registered_client`；新增迁移脚本 `docs/sql/p2p_sql/migration/2026-11-28-oauth-client-jdbc.sql`。
 - `.gitignore` 补充忽略 `.cursor/`、`.trae/` 工具规则目录。
 
+### 建表与代码引用对照（I-10 已关闭）
+- 全仓库扫描 `xfjr-init.sql` 的 25 张表与 Java 实体/Mapper/XML 引用，结论入档规划文档 1.2.2：零引用表均有明确归属（FR-104 绑卡、FR-107/108 充值提现、FR-102 证件、I-07 分片表、I-11 RBAC），**保留不删**并约定后续功能复用、禁止另建同名新表。
+- 澄清 `project_0/1`、`tender_0/1`、`claim_0/1` 的两段 DDL 分属 `p2p_transaction_0/1`（脚本内 `Use p2p_transaction_1;` 分隔），不是重复定义，不做去重。
+- `DepositoryRecord` 补显式 `@TableName("depository_record")`，去掉对 MyBatis-Plus 默认命名规则的隐式依赖。
+
 ### 账户账变流水（I-09 / FR-106，部分落地）
 - 新建 `account_flow` 表（DDL：`docs/sql/new_service_sql/2026-11-28-account-flow.sql`，BIZ_NO 唯一键做幂等）、实体与 Mapper（聚合 SQL 汇总笔数/收入/支出/最近余额快照）。
 - `xfjr-account` 新增 `GET /my/account`、`GET /my/account/records`（类型 + 时间范围分页，pageSize 上限 200）；当前登录用户由 JWT 的 mobile 映射 account 标识。

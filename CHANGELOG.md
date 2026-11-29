@@ -2,6 +2,20 @@
 
 按时间倒序记录对行为、配置或依赖有实际影响的变更；纯文案与措辞调整不列入。
 
+## 2026-11-29 FR-107/108 异步通知闭环（MQ 消费 + 补偿扫描）
+
+### 接口与规则
+- 启用存管侧原被注释的结果通知：`RechargeDetailsServiceImpl`/`WithdrawDetailsServiceImpl` 在成功与失败路径各调一次 `GatewayMessageProducer`，共 4 处，发往 `TP_GATEWAY_NOTIFY`（tag `RECHARGE`/`WITHDRAW`）。
+- `xfjr-account` 引入 `rocketmq-spring-boot-starter`（版本由根 BOM 管理），新增两个消费者 `RechargeNotifyConsumer`/`WithdrawNotifyConsumer`（`@RocketMQMessageListener` 按 tag 过滤，各自独立 consumerGroup），统一走 `FundNotifyService.handle(bizType, json)`。
+- 幂等口径（AC2）：以 `REQUEST_NO` 为键；记录已非待处理直接忽略；仅「待处理」时落终态。成功后按记录回填的 `ACCOUNT_ID` 写 `account_flow`，`saveFlow` 自身按 `BIZ_NO` 唯一约束二次去重。报文兼容顶层 `status` 与 `transactionStatus=SUCCESS/FAIL` 两种表达，`status=0` 视为仍待处理、不落终态。
+- 补偿扫描（AC3）：新增存管内部查询端点 `GET /l/fund-records/recharge/{requestNo}`、`GET /l/fund-records/withdraw/{requestNo}`（返回 requestNo/userNo/amount/status）；`FundCompensateScheduler` 每 5 分钟扫 `CALLBACK_STATUS=0` 且创建时间早于 5 分钟的记录（单轮上限 100 条），回查存管后复用同一 `applyResult` 幂等更新，单条异常不中断整轮。
+- 数据变更：`recharge_record`/`withdraw_record` 补 `ACCOUNT_ID` 列（迁移脚本幂等），供通知到达时定位账户；`FundServiceImpl` 落库时回填。
+- 配置：`application.yml` 增 `rocketmq.name-server`（默认 `192.168.20.88:9876`，Apollo 需配）、`fund.compensate.{interval-ms,max-count,timeout-minutes}`；`AccountService` 加 `@EnableScheduling`。
+
+### 验证与未完成
+- 新增 `FundNotifyServiceTest` 7 例（成功入账、失败不写流水、重复通知幂等、未知流水号、待处理状态、`transactionStatus` 兼容、坏报文容错）与 `FundCompensateSchedulerTest` 3 例（转发成功、待处理跳过、单条异常不中断）；`xfjr-account` 非上下文单测 37 例通过、`xfjr-consumer` 全量 59 例通过；存管独立构建 BUILD SUCCESS；全仓 `mvn clean install -DskipTests` BUILD SUCCESS。
+- 未完成（如实标注）：存管唯一测试 `BankCardServiceTest` 为 `@SpringBootTest`，因 `sqlSessionFactory`/数据源未就绪加载失败（既有环境问题，本批未触碰其数据源与 Mapper）；未做运行时联调——需先起 RocketMQ、Apollo 配 `rocketmq.name-server`、并确认存管通知 topic/consumerGroup 可通，否则补偿任务会持续空转（无害但需知晓）；BR-W03~W06 规则仍未定。
+
 ## 2026-11-29 FR-107/108 充值与提现（同步受理 + 存管通道）
 
 ### 接口与规则
@@ -15,7 +29,7 @@
 
 ### 验证与未完成
 - 新增 `FundServiceTest` 9 例（成功入账、存管拒绝留痕、他人卡拒绝、超限、资料缺失、提现成功/余额不足/超日限、支付密码异常透传），`xfjr-account` 非上下文单测 27 例通过、`xfjr-consumer` 全量 59 例通过；全仓 `mvn clean install -DskipTests` BUILD SUCCESS。
-- 未完成（如实标注）：异步通知消费（RocketMQ）与补偿查询未实现——本批为同步受理口径，AC2「同一请求重复通知幂等」、AC3「回调超时主动查询」待下一批；BR-W03~W06 规则未定，限额/费率为可配置默认值；存管为模拟通道且验密明文（`UserServiceImpl.verifyPassword` 明文比对），真实银行通道需改为跳转/签约模式；未做运行时联调（Apollo 是否已配 `depository.url`、`consumer.url`、网关路由与 JWT scope）。
+- 未完成（如实标注）：异步通知消费（RocketMQ）与补偿查询已另行落地，见上段「FR-107/108 异步通知闭环」；BR-W03~W06 规则未定，限额/费率为可配置默认值；存管为模拟通道且验密明文（`UserServiceImpl.verifyPassword` 明文比对），真实银行通道需改为跳转/签约模式；未做运行时联调（Apollo 是否已配 `depository.url`、`consumer.url`、网关路由与 JWT scope）。
 
 ## 2026-11-29 FR-105 支付密码（设置/修改/校验/找回 + 错误锁定）
 

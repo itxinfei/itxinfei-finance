@@ -7,6 +7,7 @@ USE `p2p_account`;
 
 CREATE TABLE IF NOT EXISTS `recharge_record` (
   `ID` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '主键',
+  `ACCOUNT_ID` bigint(20) DEFAULT NULL COMMENT '账户 ID（账变流水关联）',
   `CONSUMER_ID` bigint(20) DEFAULT NULL COMMENT '用户标识',
   `USER_NO` varchar(50) DEFAULT NULL COMMENT '用户编码,生成唯一,用户在存管系统标识',
   `AMOUNT` decimal(10,2) DEFAULT NULL COMMENT '金额',
@@ -19,6 +20,7 @@ CREATE TABLE IF NOT EXISTS `recharge_record` (
 
 CREATE TABLE IF NOT EXISTS `withdraw_record` (
   `ID` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '主键',
+  `ACCOUNT_ID` bigint(20) DEFAULT NULL COMMENT '账户 ID（账变流水关联）',
   `CONSUMER_ID` bigint(20) DEFAULT NULL COMMENT '用户标识',
   `USER_NO` varchar(50) DEFAULT NULL COMMENT '用户编码,生成唯一,用户在存管系统标识',
   `AMOUNT` decimal(10,2) DEFAULT NULL COMMENT '金额',
@@ -31,6 +33,22 @@ CREATE TABLE IF NOT EXISTS `withdraw_record` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='提现记录表';
 
 SET @schema_name = 'p2p_account';
+
+SET @cnt = (SELECT COUNT(*) FROM information_schema.COLUMNS
+            WHERE TABLE_SCHEMA = @schema_name AND TABLE_NAME = 'recharge_record'
+              AND COLUMN_NAME = 'ACCOUNT_ID');
+SET @ddl = IF(@cnt = 0,
+  'ALTER TABLE `recharge_record` ADD COLUMN `ACCOUNT_ID` bigint(20) DEFAULT NULL COMMENT ''账户 ID（账变流水关联）''',
+  'DO 0');
+PREPARE stmt FROM @ddl; EXECUTE stmt; DEALLOCATE PREPARE stmt;
+
+SET @cnt = (SELECT COUNT(*) FROM information_schema.COLUMNS
+            WHERE TABLE_SCHEMA = @schema_name AND TABLE_NAME = 'withdraw_record'
+              AND COLUMN_NAME = 'ACCOUNT_ID');
+SET @ddl = IF(@cnt = 0,
+  'ALTER TABLE `withdraw_record` ADD COLUMN `ACCOUNT_ID` bigint(20) DEFAULT NULL COMMENT ''账户 ID（账变流水关联）''',
+  'DO 0');
+PREPARE stmt FROM @ddl; EXECUTE stmt; DEALLOCATE PREPARE stmt;
 
 SET @cnt = (SELECT COUNT(*) FROM information_schema.COLUMNS
             WHERE TABLE_SCHEMA = @schema_name AND TABLE_NAME = 'recharge_record'

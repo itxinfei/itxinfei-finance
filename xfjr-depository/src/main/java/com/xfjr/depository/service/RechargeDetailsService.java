@@ -22,4 +22,11 @@ public interface RechargeDetailsService extends IService<RechargeDetails> {
 	 */
 	RechargeResponse recharge(RechargeRequest rechargeRequest);
 
+	/**
+	 * 按请求流水号查询充值结果（供平台补偿对账）。
+	 * @param requestNo 请求流水号
+	 * @return 充值记录；不存在返回 null
+	 */
+	RechargeDetails selectByRequestNo(String requestNo);
+
 }

@@ -9,6 +9,7 @@ import com.xfjr.depository.mapper.WithdrawDetailsMapper;
 import com.xfjr.depository.message.GatewayMessageProducer;
 import com.xfjr.depository.model.WithdrawRequest;
 import com.xfjr.depository.model.WithdrawResponse;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.BeanUtils;
@@ -74,7 +75,7 @@ public class WithdrawDetailsServiceImpl extends ServiceImpl<WithdrawDetailsMappe
 
 			//产生提现成功消息
 			response.setSuccess();
-			//producer.withdraw(withdrawRequest.getAppCode(), response);
+			producer.withdraw(withdrawRequest.getAppCode(), response);
 		} catch (Exception e) {
 			log.error(String.valueOf(e.getMessage()));
 
@@ -82,12 +83,19 @@ public class WithdrawDetailsServiceImpl extends ServiceImpl<WithdrawDetailsMappe
 			withdrawDetails.setStatus(StatusCode.STATUS_FAIL.getCode());
 			updateById(withdrawDetails);
 
-			//产生提现成功消息
+			//产生提现失败消息
 			response.setFailure();
-			//producer.withdraw(withdrawRequest.getAppCode(), response);
+			producer.withdraw(withdrawRequest.getAppCode(), response);
 			throw new BusinessException(response.getRequestNo(), RemoteReturnCode.EXCEPTION);
 		}
 		return response;
 
+	}
+
+	@Override
+	public WithdrawDetails selectByRequestNo(String requestNo) {
+		return getOne(new LambdaQueryWrapper<WithdrawDetails>()
+				.eq(WithdrawDetails::getRequestNo, requestNo)
+				.last("LIMIT 1"));
 	}
 }

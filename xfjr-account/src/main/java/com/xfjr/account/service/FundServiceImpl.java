@@ -88,6 +88,7 @@ public class FundServiceImpl implements FundService {
 
         String requestNo = newRequestNo();
         RechargeRecord record = new RechargeRecord()
+                .setAccountId(account.getId())
                 .setConsumerId(profile.getId())
                 .setUserNo(profile.getUserNo())
                 .setAmount(amount)
@@ -139,6 +140,7 @@ public class FundServiceImpl implements FundService {
 
         String requestNo = newRequestNo();
         WithdrawRecord record = new WithdrawRecord()
+                .setAccountId(account.getId())
                 .setConsumerId(profile.getId())
                 .setUserNo(profile.getUserNo())
                 .setAmount(amount)

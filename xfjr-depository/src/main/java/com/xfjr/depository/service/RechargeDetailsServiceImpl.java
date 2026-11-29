@@ -10,6 +10,7 @@ import com.xfjr.depository.mapper.RechargeDetailsMapper;
 import com.xfjr.depository.message.GatewayMessageProducer;
 import com.xfjr.depository.model.RechargeRequest;
 import com.xfjr.depository.model.RechargeResponse;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.BeanUtils;
@@ -78,7 +79,7 @@ public class RechargeDetailsServiceImpl extends ServiceImpl<RechargeDetailsMappe
 			requestDetailsService.modifyGatewayByRequestNo(response);
 
 			//产生充值成功消息
-			//producer.recharge(rechargeRequest.getAppCode(), response);
+			producer.recharge(rechargeRequest.getAppCode(), response);
 		} catch (Exception e) {
 			log.error(e.getMessage(), e);
 
@@ -92,9 +93,16 @@ public class RechargeDetailsServiceImpl extends ServiceImpl<RechargeDetailsMappe
 			requestDetailsService.modifyGatewayByRequestNo(response);
 
 			//产生充值失败消息
-			//producer.recharge(rechargeRequest.getAppCode(), response);
+			producer.recharge(rechargeRequest.getAppCode(), response);
 			throw new BusinessException(response.getRequestNo(), RemoteReturnCode.EXCEPTION, e.getMessage(), e);
 		}
 		return response;
+	}
+
+	@Override
+	public RechargeDetails selectByRequestNo(String requestNo) {
+		return getOne(new LambdaQueryWrapper<RechargeDetails>()
+				.eq(RechargeDetails::getRequestNo, requestNo)
+				.last("LIMIT 1"));
 	}
 }

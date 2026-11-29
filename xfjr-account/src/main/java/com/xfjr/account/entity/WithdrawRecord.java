@@ -33,6 +33,12 @@ public class WithdrawRecord implements Serializable {
     private Long id;
 
     /**
+     * 账户 ID（本域账户表主键，用于账变流水关联）
+     */
+    @TableField("ACCOUNT_ID")
+    private Long accountId;
+
+    /**
      * 用户标识
      */
     @TableField("CONSUMER_ID")

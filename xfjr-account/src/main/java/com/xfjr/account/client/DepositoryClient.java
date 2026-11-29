@@ -1,7 +1,9 @@
 package com.xfjr.account.client;
 
 import com.alibaba.fastjson.JSONObject;
+import com.xfjr.account.common.FundConstants;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.util.StringUtils;
 import okhttp3.FormBody;
 import okhttp3.OkHttpClient;
 import okhttp3.Request;
@@ -131,6 +133,44 @@ public class DepositoryClient {
     }
 
     /**
+     * 按请求流水号查询存管处理结果（补偿对账，FR-107/108）。
+     * @param bizType   RECHARGE / WITHDRAW
+     * @param requestNo 请求流水号
+     * @return 存管记录；不存在或调用失败返回 null
+     */
+    public RecordResult queryRecord(String bizType, String requestNo) {
+        String path = FundConstants.BIZ_TYPE_RECHARGE.equals(bizType)
+                ? "/l/fund-records/recharge/" + requestNo
+                : "/l/fund-records/withdraw/" + requestNo;
+        String url = depositoryURL + path;
+        Request request = new Request.Builder().url(url).get().build();
+        try (Response response = okHttpClient.newCall(request).execute()) {
+            if (!response.isSuccessful() || response.body() == null) {
+                log.warn("查询存管记录失败：url={}, code={}", url, response.code());
+                return null;
+            }
+            JSONObject body = JSONObject.parseObject(response.body().string(), JSONObject.class);
+            if (body == null || body.getIntValue("code") != 0) {
+                return null;
+            }
+            JSONObject data = body.getJSONObject("result");
+            if (data == null || !StringUtils.hasText(data.getString("requestNo"))) {
+                return null;
+            }
+            RecordResult result = new RecordResult();
+            result.setRequestNo(data.getString("requestNo"));
+            result.setUserNo(data.getString("userNo"));
+            result.setAmount(data.getBigDecimal("amount"));
+            // 存管状态：1=成功 2=失败 0=待处理（见 StatusCode）
+            result.setStatus(data.getInteger("status"));
+            return result;
+        } catch (Exception e) {
+            log.warn("查询存管记录{}失败", url, e);
+            return null;
+        }
+    }
+
+    /**
      * 查询存管可用余额（提现前校验、流水快照用）。
      *
      * @return 余额快照；调用失败返回 null
@@ -184,6 +224,50 @@ public class DepositoryClient {
 
         public String getMessage() {
             return message;
+        }
+    }
+
+    /**
+     * 存管记录查询结果（补偿对账用）。
+     */
+    public static class RecordResult {
+
+        private String requestNo;
+        private String userNo;
+        private BigDecimal amount;
+        /** 存管状态：1=成功 2=失败 0=待处理。 */
+        private Integer status;
+
+        public String getRequestNo() {
+            return requestNo;
+        }
+
+        public void setRequestNo(String requestNo) {
+            this.requestNo = requestNo;
+        }
+
+        public String getUserNo() {
+            return userNo;
+        }
+
+        public void setUserNo(String userNo) {
+            this.userNo = userNo;
+        }
+
+        public BigDecimal getAmount() {
+            return amount;
+        }
+
+        public void setAmount(BigDecimal amount) {
+            this.amount = amount;
+        }
+
+        public Integer getStatus() {
+            return status;
+        }
+
+        public void setStatus(Integer status) {
+            this.status = status;
         }
     }
 

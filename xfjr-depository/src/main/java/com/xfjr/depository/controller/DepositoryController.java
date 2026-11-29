@@ -145,6 +145,35 @@ public class DepositoryController {
 		return new ModelAndView("redirect:" + addRedirectAttributes(withdrawRequest.getCallbackUrl(), code, msg));
 	}
 
+	@Operation(summary = "按请求流水号查询充值结果（内部，供平台补偿对账）")
+	@Parameter(name = "requestNo", description = "请求流水号", required = true, in = ParameterIn.PATH)
+	@GetMapping("/l/fund-records/recharge/{requestNo}")
+	public LocalResponse<java.util.Map<String, Object>> rechargeRecord(@PathVariable String requestNo) {
+		com.xfjr.depository.entity.RechargeDetails details = rechargeDetailsService.selectByRequestNo(requestNo);
+		return LocalResponse.success(toRecordMap(details == null ? null : details.getRequestNo(),
+				details == null ? null : details.getUserNo(),
+				details == null ? null : details.getAmount(), details == null ? null : details.getStatus()));
+	}
+
+	@Operation(summary = "按请求流水号查询提现结果（内部，供平台补偿对账）")
+	@Parameter(name = "requestNo", description = "请求流水号", required = true, in = ParameterIn.PATH)
+	@GetMapping("/l/fund-records/withdraw/{requestNo}")
+	public LocalResponse<java.util.Map<String, Object>> withdrawRecord(@PathVariable String requestNo) {
+		com.xfjr.depository.entity.WithdrawDetails details = withdrawDetailsService.selectByRequestNo(requestNo);
+		return LocalResponse.success(toRecordMap(details == null ? null : details.getRequestNo(),
+				details == null ? null : details.getUserNo(),
+				details == null ? null : details.getAmount(), details == null ? null : details.getStatus()));
+	}
+
+	private java.util.Map<String, Object> toRecordMap(String requestNo, String userNo, BigDecimal amount, Integer status) {
+		java.util.Map<String, Object> data = new java.util.LinkedHashMap<>();
+		data.put("requestNo", requestNo);
+		data.put("userNo", userNo);
+		data.put("amount", amount);
+		data.put("status", status);
+		return data;
+	}
+
 	/**
 	 * 添加url重定向参数
 	 * @param url

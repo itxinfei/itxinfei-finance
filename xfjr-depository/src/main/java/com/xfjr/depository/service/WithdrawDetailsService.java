@@ -24,4 +24,11 @@ public interface WithdrawDetailsService extends IService<WithdrawDetails> {
      */
     WithdrawResponse withDraw(WithdrawRequest withdrawRequest);
 
+    /**
+     * 按请求流水号查询提现结果（供平台补偿对账）。
+     * @param requestNo 请求流水号
+     * @return 提现记录；不存在返回 null
+     */
+    WithdrawDetails selectByRequestNo(String requestNo);
+
 }

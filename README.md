@@ -11,8 +11,8 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/JDK-25-ED8B00.svg?logo=openjdk&logoColor=white" alt="JDK">
-  <img src="https://img.shields.io/badge/Spring%20Boot-4.1.3-6DB33F.svg?logo=springboot&logoColor=white" alt="Spring Boot">
-  <img src="https://img.shields.io/badge/Spring%20Cloud-2025.1.4-6DB33F.svg?logo=spring&logoColor=white" alt="Spring Cloud">
+  <img src="https://img.shields.io/badge/Spring%20Boot-4.0.10-6DB33F.svg?logo=springboot&logoColor=white" alt="Spring Boot">
+  <img src="https://img.shields.io/badge/Spring%20Cloud-2025.1.1-6DB33F.svg?logo=spring&logoColor=white" alt="Spring Cloud">
   <img src="https://img.shields.io/badge/ShardingSphere-5.5.3-2B6CB0.svg" alt="ShardingSphere">
   <img src="https://img.shields.io/badge/Seata-2.6-2B6CB0.svg" alt="Seata">
   <img src="https://img.shields.io/badge/RocketMQ-2.3.6-D77310.svg?logo=apacherocketmq&logoColor=white" alt="RocketMQ">
@@ -84,7 +84,7 @@
 
 | 层 | 选型 |
 |---|---|
-| 基础 | JDK 25 + Spring Boot 4.1.3 + Spring Cloud 2025.1.4 |
+| 基础 | JDK 25 + Spring Boot 4.0.10 + Spring Cloud 2025.1.1 |
 | 注册发现 | Eureka |
 | 网关 | Spring Cloud Gateway + Sentinel 1.8.10（规则存 Apollo 动态推送） |
 | 认证 | Spring Authorization Server 1.5 + JWT |
@@ -117,7 +117,7 @@
 
 ## 七、快速开始
 
-环境：JDK 25、Maven 3.9+、MySQL 8.0+、Redis 6+、RocketMQ 5.x、Apollo 2.x、Elasticsearch 7.x+。
+环境：JDK 25、Maven 3.9+、MySQL 8.4.13、Redis 8.10.3、RocketMQ 5.x、Apollo 2.x、Elasticsearch 9.5.7。
 
 1. 建库
 2. 起 Apollo 并导入配置

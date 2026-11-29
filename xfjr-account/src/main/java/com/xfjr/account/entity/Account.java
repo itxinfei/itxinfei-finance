@@ -4,6 +4,7 @@ import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableField;
 
 import java.io.Serializable;
+import java.time.LocalDateTime;
 
 import lombok.Data;
 import com.baomidou.mybatisplus.annotation.TableName;
@@ -56,5 +57,23 @@ public class Account implements Serializable {
      */
     @TableField("DOMAIN")
     private String domain;
+
+    /**
+     * 支付密码（BCrypt 散列，NULL 表示未设置）
+     */
+    @TableField("PAY_PASSWORD")
+    private String payPassword;
+
+    /**
+     * 支付密码连续校验错误次数
+     */
+    @TableField("PAY_PWD_ERROR_COUNT")
+    private Integer payPwdErrorCount;
+
+    /**
+     * 支付密码锁定截止时间，NULL 表示未锁定
+     */
+    @TableField("PAY_PWD_LOCK_TIME")
+    private LocalDateTime payPwdLockTime;
 
 }

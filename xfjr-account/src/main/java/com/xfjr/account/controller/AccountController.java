@@ -3,15 +3,23 @@ package com.xfjr.account.controller;
 
 import com.xfjr.account.service.AccountFlowService;
 import com.xfjr.account.service.AccountService;
+import com.xfjr.account.service.PayPasswordService;
 import com.xfjr.api.AccountAPI;
 import com.xfjr.api.account.model.AccountAssetDTO;
 import com.xfjr.api.account.model.AccountDTO;
 import com.xfjr.api.account.model.AccountFlowDTO;
 import com.xfjr.api.account.model.AccountLoginDTO;
 import com.xfjr.api.account.model.AccountRegisterDTO;
+import com.xfjr.api.account.model.PayPasswordCmdDTO;
+import com.xfjr.api.account.model.PayPasswordResetDTO;
+import com.xfjr.common.domain.BusinessException;
+import com.xfjr.common.domain.CommonErrorCode;
 import com.xfjr.common.domain.PageVO;
 import com.xfjr.common.domain.RestResponse;
 import org.springframework.format.annotation.DateTimeFormat;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.oauth2.jwt.Jwt;
 
 import java.time.LocalDateTime;
 
@@ -32,6 +40,9 @@ public class AccountController implements AccountAPI {
 
     @Autowired
     private AccountFlowService accountFlowService;
+
+    @Autowired
+    private PayPasswordService payPasswordService;
 
     @Operation(summary = "测试")
     @GetMapping("/hello")
@@ -105,5 +116,49 @@ public class AccountController implements AccountAPI {
     @GetMapping("/l/accounts/by-mobile")
     public RestResponse<Long> getAccountIdByMobile(@RequestParam("mobile") String mobile) {
         return RestResponse.success(accountService.getAccountIdByMobile(mobile));
+    }
+
+    @Override
+    @Operation(summary = "首次设置支付密码（FR-105）")
+    @PostMapping("/my/pay-password")
+    public RestResponse<Boolean> setPayPassword(@RequestBody PayPasswordCmdDTO cmd) {
+        payPasswordService.set(currentMobile(), cmd);
+        return RestResponse.success(true);
+    }
+
+    @Override
+    @Operation(summary = "修改支付密码（FR-105）")
+    @PutMapping("/my/pay-password")
+    public RestResponse<Boolean> updatePayPassword(@RequestBody PayPasswordCmdDTO cmd) {
+        payPasswordService.update(currentMobile(), cmd);
+        return RestResponse.success(true);
+    }
+
+    @Override
+    @Operation(summary = "校验支付密码（FR-105，连续错误锁定 1 小时）")
+    @PostMapping("/my/pay-password/verify")
+    public RestResponse<Boolean> verifyPayPassword(@RequestParam("password") String password) {
+        payPasswordService.verify(currentMobile(), password);
+        return RestResponse.success(true);
+    }
+
+    @Override
+    @Operation(summary = "找回支付密码（FR-105，实名 + 短信验证码）")
+    @PostMapping("/my/pay-password/reset")
+    public RestResponse<Boolean> resetPayPassword(@RequestBody PayPasswordResetDTO dto) {
+        payPasswordService.reset(currentMobile(), dto);
+        return RestResponse.success(true);
+    }
+
+    /**
+     * 从安全上下文的 JWT 取 mobile（与 AccountFlowServiceImpl 同口径）。
+     */
+    private String currentMobile() {
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        if (authentication == null || !(authentication.getPrincipal() instanceof Jwt jwt)
+                || jwt.getClaimAsString("mobile") == null) {
+            throw new BusinessException(CommonErrorCode.E_100106, "未获取到登录信息");
+        }
+        return jwt.getClaimAsString("mobile");
     }
 }

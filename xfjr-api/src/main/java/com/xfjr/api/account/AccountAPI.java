@@ -6,6 +6,8 @@ import com.xfjr.api.account.model.AccountDTO;
 import com.xfjr.api.account.model.AccountFlowDTO;
 import com.xfjr.api.account.model.AccountLoginDTO;
 import com.xfjr.api.account.model.AccountRegisterDTO;
+import com.xfjr.api.account.model.PayPasswordCmdDTO;
+import com.xfjr.api.account.model.PayPasswordResetDTO;
 import com.xfjr.common.domain.PageVO;
 import com.xfjr.common.domain.RestResponse;
 
@@ -68,4 +70,32 @@ public interface AccountAPI {
      * @return 账号 ID；账号不存在时返回 null
      */
     RestResponse<Long> getAccountIdByMobile(String mobile);
+
+    /**
+     * 首次设置支付密码（FR-105）。
+     * @param cmd 新密码与确认密码
+     * @return 是否设置成功
+     */
+    RestResponse<Boolean> setPayPassword(PayPasswordCmdDTO cmd);
+
+    /**
+     * 修改支付密码（FR-105）：需先校验原支付密码。
+     * @param cmd 原密码、新密码与确认密码
+     * @return 是否修改成功
+     */
+    RestResponse<Boolean> updatePayPassword(PayPasswordCmdDTO cmd);
+
+    /**
+     * 校验支付密码（FR-105）：连续错误达上限锁定 1 小时。
+     * @param password 待校验的支付密码
+     * @return 是否校验通过
+     */
+    RestResponse<Boolean> verifyPayPassword(String password);
+
+    /**
+     * 找回支付密码（FR-105）：实名信息 + 短信验证码。
+     * @param dto 姓名、证件号、短信标识/验证码与新密码
+     * @return 是否重置成功
+     */
+    RestResponse<Boolean> resetPayPassword(PayPasswordResetDTO dto);
 }

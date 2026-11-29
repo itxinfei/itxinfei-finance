@@ -2,6 +2,20 @@
 
 按时间倒序记录对行为、配置或依赖有实际影响的变更；纯文案与措辞调整不列入。
 
+## 2026-11-29 FR-105 支付密码（设置/修改/校验/找回 + 错误锁定）
+
+### 接口与规则
+- `xfjr-account` 按需求接口设计落地四个端点：`POST /my/pay-password`（首次设置）、`PUT /my/pay-password`（修改，需原密码）、`POST /my/pay-password/verify`（校验）、`POST /my/pay-password/reset`（找回）。
+- 新增加密口径：支付密码使用 BCrypt（`PasswordEncoderConfig` 提供的 Bean），与登录密码的 MD5+salt（`PasswordUtil`）并存不换算；「不得与登录密码相同」用 `PasswordUtil.verify` 反向校验明文。
+- 密码规则：6 位数字、两次输入一致；连续错误 5 次锁定 60 分钟。设置/修改/校验共用同一验密入口累计错误，避免绕过 verify 接口尝试。
+- 找回为双因子：姓名+证件号须与用户中心留档一致（经新增 `ConsumerProfileClient` 调 consumer `/l/currConsumer/{mobile}`，查不到即拒绝），再校验短信验证码（复用 `SmsService.verifySmsCode`）；成功后清空错误计数与锁定时间。
+- 数据变更：`account` 表新增 `PAY_PASSWORD`/`PAY_PWD_ERROR_COUNT`/`PAY_PWD_LOCK_TIME` 三列，迁移脚本幂等（逐列查 `information_schema`）；实体与 `@TableField` 同步。
+- 新增错误码 `E_130601`~`E_130609`（未设置/已设置/错误/锁定/与登录密码相同/两次不一致/原密码错误/实名不匹配/格式错）。
+
+### 验证与未完成
+- 新增 `PayPasswordServiceTest` 13 例（BCrypt 存储、重复设置、格式、一致性、与登录密码相同、成功清零、未设置拒绝、5 次锁定、锁定期间拒绝、修改成功/原密码错、实名不匹配、找回清状态），`xfjr-account` 非上下文单测 18 例通过；全仓 `mvn clean install -DskipTests` BUILD SUCCESS。
+- 未完成（如实标注）：`XfjrAccountServiceTests.contextLoads` 依赖 Seata TC（报 `service.vgroupMapping.default_tx_group configuration item is required`），已回装基线 xfjr-api 复跑确认改动前同样失败，属环境限制而非本次回归；未做运行时联调（Apollo 是否已配 `consumer.url`、网关 `/account/**` 路由、JWT scope）；找回依赖 `xfjr-sms` 服务在线，联调时需先起该服务。
+
 ## 2026-11-28 FR-104 绑卡与解绑（consumer 域落地）
 
 ### 接口与规则

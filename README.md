@@ -84,7 +84,7 @@
 
 | 层 | 选型 |
 |---|---|
-| 基础 | JDK 25 + Spring Boot 4.1.1 + Spring Cloud 2025.1.3 |
+| 基础 | JDK 25 + Spring Boot 4.1.3 + Spring Cloud 2025.1.4 |
 | 注册发现 | Eureka |
 | 网关 | Spring Cloud Gateway + Sentinel 1.8.10（规则存 Apollo 动态推送） |
 | 认证 | Spring Authorization Server 1.5 + JWT |

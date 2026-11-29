@@ -6,7 +6,7 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>4.1.3</version>
+        <version>4.0.10</version>
         <relativePath/>
     </parent>
     <groupId>com.xfjr</groupId>
@@ -58,7 +58,7 @@
         <java.version>25</java.version>
         <maven.compiler.source>25</maven.compiler.source>
         <maven.compiler.target>25</maven.compiler.target>
-        <spring-cloud.version>2025.1.4</spring-cloud.version>
+        <spring-cloud.version>2025.1.1</spring-cloud.version>
         <mybatis-plus.version>3.5.18.1</mybatis-plus.version>
         <seata.version>2.6.0</seata.version>
         <!-- 1.8.10 本地仓库不可得，启用版本为本地已有且含 WebFlux 适配的 1.8.9 -->
@@ -150,7 +150,7 @@
             <!-- 持久层 MyBatis-Plus（Spring Boot 3 适配版，内置 JSR310 支持） -->
             <dependency>
                 <groupId>com.baomidou</groupId>
-                <artifactId>mybatis-plus-spring-boot3-starter</artifactId>
+                <artifactId>mybatis-plus-spring-boot4-starter</artifactId>
                 <version>${mybatis-plus.version}</version>
             </dependency>
             <dependency>
@@ -249,6 +249,12 @@
             <groupId>io.swagger.core.v3</groupId>
             <artifactId>swagger-annotations</artifactId>
             <version>2.2.55</version>
+        </dependency>
+        <!-- 各服务连 MySQL 共用驱动（版本由上方 dependencyManagement 统一约束） -->
+        <dependency>
+            <groupId>com.mysql</groupId>
+            <artifactId>mysql-connector-j</artifactId>
+            <scope>runtime</scope>
         </dependency>
     </dependencies>
 

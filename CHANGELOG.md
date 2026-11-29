@@ -2,6 +2,21 @@
 
 按时间倒序记录对行为、配置或依赖有实际影响的变更；纯文案与措辞调整不列入。
 
+## 2026-11-29 FR-107/108 充值与提现（同步受理 + 存管通道）
+
+### 接口与规则
+- `xfjr-account` 新增两个端点：`POST /account/l/recharges`、`POST /account/l/withdraws`，返回统一 `FundRecordDTO`（id/requestNo/amount/status/createDate/remark）。
+- 充值：校验本人已绑卡（BR-W01，经用户中心内部端点 `/l/bank-cards/by-consumer/{consumerId}` 取卡）、金额合法、单笔限额（默认 5 万）、支付密码（FR-105）；生成请求号后调存管 `/trans/recharge-details`，按同步结果落 `recharge_record` 并写 `account_flow` 收入流水。
+- 提现：在充值校验基础上增加支付密码 + 短信双重验证（BR-W03 口径，标注待定）、存管可用余额校验（查询失败按不足拒绝，fail closed）、单日累计限额（默认 20 万，含待处理与成功），调 `/trans/withdraw-details` 并写支出流水；手续费按 `withdraw.fee-rate`（默认 0，BR-W04 待定）。
+- 状态机沿用 `CALLBACK_STATUS`：0 待处理 / 1 成功 / 2 失败（新增 `REMARK` 列记失败原因），避免另立状态列造成两套口径；`REQUEST_NO` 加唯一索引作幂等键。
+- 新增客户端：`DepositoryClient`（充值/提现指令 + 余额查询，禁用自动跟随重定向并从 Location 解析存管 code）、`BankCardQueryClient`（内部卡查询）；`ConsumerProfileClient` 复用。
+- 新增错误码 `E_130701`~`E_130707`；新增 `RechargeCmdDTO`/`WithdrawCmdDTO`/`FundRecordDTO`。
+- 安全口径修正：`/account/my/**`、`/account/l/recharges`、`/account/l/withdraws` 显式要求 `SCOPE_read`，避免落入 `anyRequest().authenticated()` 的弱校验。
+
+### 验证与未完成
+- 新增 `FundServiceTest` 9 例（成功入账、存管拒绝留痕、他人卡拒绝、超限、资料缺失、提现成功/余额不足/超日限、支付密码异常透传），`xfjr-account` 非上下文单测 27 例通过、`xfjr-consumer` 全量 59 例通过；全仓 `mvn clean install -DskipTests` BUILD SUCCESS。
+- 未完成（如实标注）：异步通知消费（RocketMQ）与补偿查询未实现——本批为同步受理口径，AC2「同一请求重复通知幂等」、AC3「回调超时主动查询」待下一批；BR-W03~W06 规则未定，限额/费率为可配置默认值；存管为模拟通道且验密明文（`UserServiceImpl.verifyPassword` 明文比对），真实银行通道需改为跳转/签约模式；未做运行时联调（Apollo 是否已配 `depository.url`、`consumer.url`、网关路由与 JWT scope）。
+
 ## 2026-11-29 FR-105 支付密码（设置/修改/校验/找回 + 错误锁定）
 
 ### 接口与规则

@@ -20,6 +20,7 @@ import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.stream.Collectors;
 
 /**
  * 银行卡服务实现（FR-104）。
@@ -48,6 +49,15 @@ public class BankCardServiceImpl extends ServiceImpl<BankCardMapper, BankCard> i
     public BankCardDTO getByConsumerId(Long consumerId) {
         return convert(getOne(new QueryWrapper<BankCard>().lambda()
                 .eq(BankCard::getConsumerId, consumerId)));
+    }
+
+    @Override
+    public List<BankCardDTO> listByConsumerId(Long consumerId) {
+        return list(new QueryWrapper<BankCard>().lambda()
+                        .eq(BankCard::getConsumerId, consumerId)
+                        .orderByAsc(BankCard::getId)).stream()
+                .map(this::convert)
+                .collect(Collectors.toList());
     }
 
     @Override

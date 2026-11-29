@@ -29,7 +29,10 @@ public class AccountSecurityConfig {
                                 "/webjars/**", "/v2/**", "/swagger**", "/static/**",
                                 "/druid/**", "/actuator/**", "/error")
                         .permitAll()
-                        .requestMatchers("/my/**", "/m/**", "/api/**").hasAuthority("SCOPE_read")
+                        // /account 前缀下的 C 端资金与资产端点同样按登录 + scope 校验
+                        .requestMatchers("/my/**", "/m/**", "/api/**",
+                                "/account/my/**", "/account/l/recharges", "/account/l/withdraws")
+                        .hasAuthority("SCOPE_read")
                         .anyRequest().authenticated())
                 .oauth2ResourceServer(oauth2 -> oauth2.jwt(Customizer.withDefaults()))
                 .csrf(csrf -> csrf.disable());

@@ -16,6 +16,20 @@ spring:
         jwt:
           # 本地校验 JWT 的公钥地址（FR-130）；生产由 Apollo 覆盖
           jwk-set-uri: http://localhost:53020/oauth2/jwks
+
+# 资金域配置（FR-107/108）：限额为可配置默认值，待产品确认后可经 Apollo 覆盖
+recharge:
+  max-amount: 50000
+withdraw:
+  max-amount-per-order: 50000
+  max-amount-per-day: 200000
+  fee-rate: 0
+depository:
+  url: http://localhost:53060
+  app-code: xfjr
+  callback-url: http://localhost/fund/callback?
+consumer:
+  url: http://localhost:53050
 # 日志配置-会代替springboot原生日志颜色
 #logging:
 #  config: classpath:log4j2-dev.xml

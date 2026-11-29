@@ -6,8 +6,11 @@ import com.xfjr.api.account.model.AccountDTO;
 import com.xfjr.api.account.model.AccountFlowDTO;
 import com.xfjr.api.account.model.AccountLoginDTO;
 import com.xfjr.api.account.model.AccountRegisterDTO;
+import com.xfjr.api.account.model.FundRecordDTO;
 import com.xfjr.api.account.model.PayPasswordCmdDTO;
 import com.xfjr.api.account.model.PayPasswordResetDTO;
+import com.xfjr.api.account.model.RechargeCmdDTO;
+import com.xfjr.api.account.model.WithdrawCmdDTO;
 import com.xfjr.common.domain.PageVO;
 import com.xfjr.common.domain.RestResponse;
 
@@ -98,4 +101,18 @@ public interface AccountAPI {
      * @return 是否重置成功
      */
     RestResponse<Boolean> resetPayPassword(PayPasswordResetDTO dto);
+
+    /**
+     * 充值（FR-107）。
+     * @param cmd 银行卡号、金额与支付密码
+     * @return 受理结果（含请求流水号与处理状态）
+     */
+    RestResponse<FundRecordDTO> recharge(RechargeCmdDTO cmd);
+
+    /**
+     * 提现（FR-108）。
+     * @param dto 银行卡号、金额、支付密码与短信验证码
+     * @return 受理结果（含请求流水号与处理状态）
+     */
+    RestResponse<FundRecordDTO> withdraw(WithdrawCmdDTO dto);
 }

@@ -28,6 +28,13 @@ public interface BankCardService extends IService<BankCard> {
     BankCardDTO getByConsumerId(Long consumerId);
 
     /**
+     * 按用户 ID 查询其全部银行卡（内部使用，FR-107/108 资金校验）。
+     * @param consumerId 用户 ID
+     * @return 卡列表（明文），无记录返回空列表
+     */
+    java.util.List<com.xfjr.api.consumer.model.BankCardDTO> listByConsumerId(Long consumerId);
+
+    /**
      * 按卡号查询本人的银行卡（FR-104）。
      *
      * <p>仅返回当前登录用户名下的卡，避免通过卡号探测他人卡片是否存在。

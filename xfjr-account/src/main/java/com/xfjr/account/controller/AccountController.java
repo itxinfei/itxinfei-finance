@@ -3,6 +3,7 @@ package com.xfjr.account.controller;
 
 import com.xfjr.account.service.AccountFlowService;
 import com.xfjr.account.service.AccountService;
+import com.xfjr.account.service.FundService;
 import com.xfjr.account.service.PayPasswordService;
 import com.xfjr.api.AccountAPI;
 import com.xfjr.api.account.model.AccountAssetDTO;
@@ -10,8 +11,11 @@ import com.xfjr.api.account.model.AccountDTO;
 import com.xfjr.api.account.model.AccountFlowDTO;
 import com.xfjr.api.account.model.AccountLoginDTO;
 import com.xfjr.api.account.model.AccountRegisterDTO;
+import com.xfjr.api.account.model.FundRecordDTO;
 import com.xfjr.api.account.model.PayPasswordCmdDTO;
 import com.xfjr.api.account.model.PayPasswordResetDTO;
+import com.xfjr.api.account.model.RechargeCmdDTO;
+import com.xfjr.api.account.model.WithdrawCmdDTO;
 import com.xfjr.common.domain.BusinessException;
 import com.xfjr.common.domain.CommonErrorCode;
 import com.xfjr.common.domain.PageVO;
@@ -43,6 +47,9 @@ public class AccountController implements AccountAPI {
 
     @Autowired
     private PayPasswordService payPasswordService;
+
+    @Autowired
+    private FundService fundService;
 
     @Operation(summary = "测试")
     @GetMapping("/hello")
@@ -148,6 +155,20 @@ public class AccountController implements AccountAPI {
     public RestResponse<Boolean> resetPayPassword(@RequestBody PayPasswordResetDTO dto) {
         payPasswordService.reset(currentMobile(), dto);
         return RestResponse.success(true);
+    }
+
+    @Override
+    @Operation(summary = "充值（FR-107）")
+    @PostMapping("/l/recharges")
+    public RestResponse<FundRecordDTO> recharge(@RequestBody RechargeCmdDTO cmd) {
+        return RestResponse.success(fundService.recharge(currentMobile(), cmd));
+    }
+
+    @Override
+    @Operation(summary = "提现（FR-108）")
+    @PostMapping("/l/withdraws")
+    public RestResponse<FundRecordDTO> withdraw(@RequestBody WithdrawCmdDTO dto) {
+        return RestResponse.success(fundService.withdraw(currentMobile(), dto));
     }
 
     /**

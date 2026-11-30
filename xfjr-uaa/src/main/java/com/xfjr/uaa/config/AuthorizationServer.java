@@ -1,5 +1,7 @@
 package com.xfjr.uaa.config;
 
+import com.nimbusds.jose.proc.SecurityContext;
+import com.nimbusds.jose.jwk.source.JWKSource;
 import com.xfjr.uaa.domain.UnifiedUserDetails;
 import com.xfjr.uaa.oauth.PasswordGrantAuthenticationConverter;
 import org.springframework.context.annotation.Bean;
@@ -9,12 +11,21 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.crypto.factory.PasswordEncoderFactories;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.oauth2.core.AuthorizationGrantType;
+import org.springframework.security.oauth2.jwt.JwtEncoder;
+import org.springframework.security.oauth2.jwt.NimbusJwtEncoder;
+import org.springframework.security.oauth2.server.authorization.InMemoryOAuth2AuthorizationService;
+import org.springframework.security.oauth2.server.authorization.OAuth2AuthorizationService;
 import org.springframework.security.oauth2.server.authorization.client.JdbcRegisteredClientRepository;
 import org.springframework.security.oauth2.server.authorization.client.RegisteredClientRepository;
 import org.springframework.security.oauth2.server.authorization.settings.AuthorizationServerSettings;
 import org.springframework.security.oauth2.server.authorization.settings.TokenSettings;
+import org.springframework.security.oauth2.server.authorization.token.DelegatingOAuth2TokenGenerator;
 import org.springframework.security.oauth2.server.authorization.token.JwtEncodingContext;
+import org.springframework.security.oauth2.server.authorization.token.JwtGenerator;
+import org.springframework.security.oauth2.server.authorization.token.OAuth2AccessTokenGenerator;
+import org.springframework.security.oauth2.server.authorization.token.OAuth2RefreshTokenGenerator;
 import org.springframework.security.oauth2.server.authorization.token.OAuth2TokenCustomizer;
+import org.springframework.security.oauth2.server.authorization.token.OAuth2TokenGenerator;
 
 /**
  * Spring Authorization Server 配置（替代 spring-security-oauth2 的 @EnableAuthorizationServer）。
@@ -59,6 +70,44 @@ public class AuthorizationServer {
         return AuthorizationServerSettings.builder()
                 .issuer("http://localhost:53020")
                 .build();
+    }
+
+    /**
+     * 授权记录服务。
+     *
+     * <p>SAS 1.5.0 不再随 jar 提供 Spring Boot 自动配置（无 AutoConfiguration.imports/spring.factories），
+     * 必须显式声明，否则 LogoutController 等依赖 {@code OAuth2AuthorizationService} 的组件无法启动。
+     * 令牌撤销由 Redis 黑名单承担，这里仅需保存未过期授权会话，内存实现足够。
+     */
+    @Bean
+    public OAuth2AuthorizationService authorizationService() {
+        return new InMemoryOAuth2AuthorizationService();
+    }
+
+    /**
+     * JWT 编码器：SAS 的 {@link JwtGenerator} 需要 Spring Security 的 {@link JwtEncoder}，
+     * 这里用 nimbus 的 JWK 源适配。
+     *
+     * @param jwkSource 签名密钥源（JWTConfig#jwkSource）
+     * @return JWT 编码器
+     */
+    @Bean
+    public JwtEncoder jwtEncoder(JWKSource<SecurityContext> jwkSource) {
+        return new NimbusJwtEncoder(jwkSource);
+    }
+
+    /**
+     * 令牌生成器：access token 走 JWT（携带统一用户声明），其余授权凭据使用不透明令牌。
+     *
+     * @param jwtEncoder JWT 编码器（jwtEncoder bean）
+     * @return 组合式令牌生成器
+     */
+    @Bean
+    public OAuth2TokenGenerator<?> tokenGenerator(JwtEncoder jwtEncoder) {
+        JwtGenerator jwtGenerator = new JwtGenerator(jwtEncoder);
+        jwtGenerator.setJwtCustomizer(jwtTokenCustomizer());
+        return new DelegatingOAuth2TokenGenerator(jwtGenerator,
+                new OAuth2AccessTokenGenerator(), new OAuth2RefreshTokenGenerator());
     }
 
     /**

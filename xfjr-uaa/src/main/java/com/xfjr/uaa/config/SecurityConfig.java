@@ -11,10 +11,12 @@ import org.springframework.http.MediaType;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.oauth2.core.OAuth2Token;
+import org.springframework.security.config.annotation.web.configurers.oauth2.server.authorization.OAuth2AuthorizationServerConfigurer;
 import org.springframework.security.oauth2.server.authorization.OAuth2AuthorizationService;
-import org.springframework.security.oauth2.server.authorization.config.annotation.web.configurers.OAuth2AuthorizationServerConfigurer;
 import org.springframework.security.oauth2.server.authorization.token.OAuth2TokenGenerator;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.servlet.util.matcher.PathPatternRequestMatcher;
+import org.springframework.security.web.util.matcher.RequestMatcher;
 import org.springframework.security.web.authentication.LoginUrlAuthenticationEntryPoint;
 import org.springframework.security.web.util.matcher.MediaTypeRequestMatcher;
 
@@ -22,8 +24,10 @@ import org.springframework.security.web.util.matcher.MediaTypeRequestMatcher;
  * Spring Security 过滤链配置（替代 WebSecurityConfigurerAdapter），
  * 集成 Spring Authorization Server 端点与自定义登录认证。
  *
- * 注意：Spring Authorization Server 7.x 移除了 OAuth2AuthorizationServerConfigurer，
- * 届时需改为手动注册端点过滤器的双过滤链模式。当前使用 1.5.0（与 Security 7.x 编译兼容）。
+ * 注意：Spring Authorization Server 7.x 已把授权服务器 Configurer 并入 spring-security-config，
+ * 包名由 org.springframework.security.oauth2.server.authorization.config.annotation.web.configurers
+ * 变为 org.springframework.security.config.annotation.web.configurers.oauth2.server.authorization。
+ * 本项目通过 spring-security-bom 统一约束 SAS 7.1.3 与 Security 7.1.3 同版，禁止降级 SAS 到 1.x。
  */
 @Configuration
 @EnableWebSecurity
@@ -76,10 +80,16 @@ public class SecurityConfig {
                         new LoginUrlAuthenticationEntryPoint("/login"),
                         new MediaTypeRequestMatcher(MediaType.TEXT_HTML)));
 
-        http.csrf(csrf -> csrf
-                .ignoringRequestMatchers(authorizationServerConfigurer.getEndpointsMatcher()));
+        // 授权服务器协议端点前缀（SAS 默认全部挂在 /oauth2 下）：匿名可达 + 关闭 CSRF。
+        // 客户端身份由 OAuth2ClientAuthenticationFilter 校验，不依赖表单登录。
+        String[] endpointPrefixes = {"/oauth2/**", "/userinfo", "/connect/register"};
+
+        http.csrf(csrf -> csrf.ignoringRequestMatchers(endpointPrefixes));
 
         http.authorizeHttpRequests(authorize -> authorize
+                // 授权服务器协议端点必须匿名可达，客户端身份由 OAuth2ClientAuthenticationFilter 校验，
+                // 不能走 formLogin 的 302 登录页
+                .requestMatchers(endpointPrefixes).permitAll()
                 .requestMatchers("/login", "/login.do", "/public/**", "/logout", "/webjars/**", "/v2/**",
                         "/swagger**", "/static/**", "/resources/**", "/druid/**", "/hi",
                         "/confirm_access", "/oauth_error").permitAll()

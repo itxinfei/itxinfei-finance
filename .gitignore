@@ -54,3 +54,8 @@ unpackage/
 /docs/**/*.md
 !/docs/README.md
 !/docs/README.en.md
+
+# --- docs 内部资料（参考资料 / 短信服务 / SQL）---
+/docs/references/
+/docs/sms-service/
+/docs/sql/

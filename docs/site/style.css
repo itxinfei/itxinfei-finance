@@ -62,8 +62,8 @@ a:hover { color: var(--brand-dark); }
   border-bottom: 1px solid var(--border-soft);
 }
 .nav-inner { display: flex; align-items: center; gap: var(--space-5); height: 60px; }
-.nav-logo { display: flex; align-items: center; gap: var(--space-2); font-size: var(--font-size-lg); font-weight: 700; color: var(--text-body); }
-.nav-logo img { height: 28px; width: auto; }
+.nav-logo { display: flex; align-items: baseline; gap: var(--space-2); font-size: var(--font-size-lg); font-weight: 700; color: var(--text-body); }
+.nav-logo-sub { font-size: var(--font-size-sm); font-weight: 500; color: var(--brand); }
 .nav-links { display: flex; gap: var(--space-5); margin-left: auto; }
 .nav-links a { color: var(--text-muted); font-size: var(--font-size-sm); }
 .nav-links a:hover { color: var(--text-body); }

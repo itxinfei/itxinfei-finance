@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/brand/banner.png" alt="心飞金融 · XINFEI FINANCE" width="100%">
+</p>
+
 <h1 align="center">心飞金融 · xfjr</h1>
 
 <h4 align="center">理财 · 借贷 · 风控 · 存管 —— 一套完整的互联网金融演示系统</h4>

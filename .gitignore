@@ -54,6 +54,11 @@ unpackage/
 /docs/**/*.md
 !/docs/README.md
 !/docs/README.en.md
+# Wiki 四篇对外发布，需入库（Gitee Wiki 靠人工粘贴，内容放这里）
+!/docs/wiki/README.md
+!/docs/wiki/01-快速开始.md
+!/docs/wiki/02-部署与运维.md
+!/docs/wiki/03-二次开发.md
 
 # --- docs 内部资料（参考资料 / 短信服务 / SQL）---
 /docs/references/

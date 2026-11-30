@@ -14,6 +14,13 @@
 </p>
 
 <p align="center">
+项目官网（两个站内容一致，按自己的网络选一个打得开的）<br>
+<a href="https://itxinfei.github.io/wanxinp2p/"><b>itxinfei.github.io/wanxinp2p</b></a>（GitHub Pages · 海外更稳）　·　Cloudflare Pages · 项目名 <code>xfjr</code>（域名部署后回填）
+<br>
+<sub>API 文档 <a href="https://itxinfei.github.io/wanxinp2p/api.html">api.html</a>、文档站 <a href="https://itxinfei.github.io/wanxinp2p/doc.html">doc.html</a> 两个站同路径都有</sub>
+</p>
+
+<p align="center">
   <img src="https://img.shields.io/gitee/license/itxinfei/xfjr" alt="license">
   <a href="https://gitee.com/itxinfei/xfjr/members"><img src="https://gitee.com/itxinfei/xfjr/badge/fork.svg?theme=gvp" alt="gitee fork"></a>
   <img src="https://img.shields.io/github/forks/itxinfei/wanxinp2p?style=flat" alt="github forks">
@@ -200,4 +207,8 @@ Apache-2.0，见 [LICENSE](LICENSE) 与 [NOTICE](NOTICE)。
   <a href="https://qm.qq.com/cgi-bin/qm/qr?k=0&group_code=661543188"><img src="https://img.shields.io/badge/QQ%E7%BE%A4-661543188-blue.svg?logo=tencentqq&logoColor=white" alt="QQ群"></a>
   <a href="mailto:747011882@qq.com"><img src="https://img.shields.io/badge/email-747011882%40qq.com-orange.svg" alt="email"></a>
   <a href="https://gitee.com/itxinfei"><img src="https://img.shields.io/badge/Gitee-itxinfei-C71D23.svg?logo=gitee&logoColor=white" alt="gitee"></a>
+</p>
+
+<p align="center">
+项目官网（两个站内容一致，按自己的网络选一个打得开的）：<a href="https://itxinfei.github.io/wanxinp2p/">itxinfei.github.io/wanxinp2p</a>（GitHub Pages · 海外稳） · Cloudflare Pages · 项目名 <code>xfjr</code>（域名部署后回填）
 </p>

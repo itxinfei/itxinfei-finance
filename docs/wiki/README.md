@@ -11,7 +11,7 @@
 | 二次开发 | [03-二次开发.md](./03-二次开发.md) |
 | 源码 | <https://gitee.com/itxinfei/xfjr> |
 | 发行版 | <https://gitee.com/itxinfei/xfjr/releases> |
-| 项目官网 | <https://itxinfei.github.io/wanxinp2p/>（GitHub Pages，Cloudflare Pages 同步中） |
+| 项目官网 | <https://itxinfei.github.io/wanxinp2p/>（GitHub Pages · 海外稳）<br>Cloudflare Pages · 项目名 `xfjr`（域名部署后回填） |
 
 ## 适用读者
 

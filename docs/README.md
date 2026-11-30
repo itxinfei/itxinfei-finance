@@ -1,35 +1,41 @@
-# docs 目录索引
+# 心飞金融（xfjr）文档站
 
-> 心飞金融（xfjr）P2P 平台文档与资料总目录。需求/规划文档保持独立，资源按类型归档。
+> 仓库 README 讲「这是什么」，这里给出线上入口与使用手册。
 
-## 对外入口
+## 线上入口
+
+| 内容 | 地址 |
+|---|---|
+| 源码（Gitee） | <https://gitee.com/itxinfei/xfjr> |
+| 发行版 | <https://gitee.com/itxinfei/xfjr/releases>（当前 v3.0.0） |
+| 项目官网 | <https://itxinfei.github.io/wanxinp2p/>（GitHub Pages · 海外稳）<br>Cloudflare Pages · 项目名 `xfjr`（域名部署后回填） |
+| API 文档 | <https://itxinfei.github.io/wanxinp2p/api.html> |
+| 文档站 | <https://itxinfei.github.io/wanxinp2p/doc.html> |
+
+## 使用手册（Wiki）
+
+Wiki 共四篇，随仓库公开：
 
 | 内容 | 链接 |
-|------|------|
-| 项目官网 | <https://itxinfei.github.io/wanxinp2p/> |
-| 使用 Wiki | [wiki/](./wiki/) |
-| 发行版 v3.0.0 | <https://gitee.com/itxinfei/xfjr/releases> |
-| 二次开发 | [CONTRIBUTING.md](../CONTRIBUTING.md) |
+|---|---|
+| Wiki 首页 | [wiki/README.md](./wiki/README.md) |
+| 30 分钟跑起来 | [wiki/01-快速开始.md](./wiki/01-快速开始.md) |
+| 部署与运维 | [wiki/02-部署与运维.md](./wiki/02-部署与运维.md) |
+| 二次开发 | [wiki/03-二次开发.md](./wiki/03-二次开发.md) |
 
-## 核心文档
-| 文件 | 说明 |
-|------|------|
-| [需求文档.md](./需求文档.md) | 目标态业务与功能需求基线（v4.2，配套《重构规划文档》） |
-| [重构规划文档.md](./重构规划文档.md) | 现状→目标微服务架构演进路径（v1.2） |
+## 对外专题
 
-## 资源归档
+| 文件 | 内容 |
+|---|---|
+| [存管系统说明.md](./存管系统说明.md) | 银行存管系统的定位、与主工程的边界、替换真实存管的协议约定 |
+
+## 品牌物料（随仓库公开）
+
 | 目录 | 内容 |
-|------|------|
-| `images/architecture/` | 技术架构、认证架构、P2P 模式、功能模块、OAuth2/JWT、Sentinel 规则常量、分布式任务调度等架构图 |
-| `images/sequence/` | 充值/提现/身份认证/投标/还款/满标放款 时序图 |
-| `images/flow/` | 业务流程与界面图：出借、发标、投标预览、登录、幂等性、到账、开户、注册登录流程 |
-| `images/mq/` | RocketMQ 逻辑结构、可靠消息、确认还款（RocketMQ）相关图 |
-| `images/brand/` | 品牌图（心飞为你飞） |
-| `sql/` | 数据库脚本：Apollo 种子、存管/平台初始化 SQL、UAA、标的信息测试数据、mysql-es 配置 |
-| `references/` | 参考资料与排障：限流规则、MySQL 时区报错、数据库清单、短信验证码服务使用指南 |
-| `sms-service/` | 短信验证码服务运行包（jar + 启动脚本） |
-| `archives/` | 归档压缩包（wanxinp2p-portal-master.zip） |
+|---|---|
+| `brand/` | 品牌横幅 banner.png |
+| `site/banner.png` | 首页 hero 品牌视觉图 |
 
-## 说明
-- 图片/SQL/PDF 等资料已于目录整理时按类型归口，文件名未改动。
-- 若需在某文档中引用图片，请更新相对路径至对应 `images/` 子目录。
+## 内部资料边界
+
+需求基线与重构规划、参考资料、SQL 脚本、短信服务运行包等仅保留在本地工作区，不随仓库公开，也不出现在线上站点；需要时线下获取。

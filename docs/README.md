@@ -2,6 +2,15 @@
 
 > 心飞金融（xfjr）P2P 平台文档与资料总目录。需求/规划文档保持独立，资源按类型归档。
 
+## 对外入口
+
+| 内容 | 链接 |
+|------|------|
+| 项目官网 | <https://itxinfei.github.io/wanxinp2p/> |
+| 使用 Wiki | [wiki/](./wiki/) |
+| 发行版 v3.0.0 | <https://gitee.com/itxinfei/xfjr/releases> |
+| 二次开发 | [CONTRIBUTING.md](../CONTRIBUTING.md) |
+
 ## 核心文档
 | 文件 | 说明 |
 |------|------|

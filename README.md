@@ -7,10 +7,17 @@
 <h4 align="center">理财 · 借贷 · 风控 · 存管 —— 一套完整的互联网金融演示系统</h4>
 
 <p align="center">
-  <a href="https://gitee.com/itxinfei/xfjr/stargazers"><img src="https://gitee.com/itxinfei/xfjr/badge/star.svg?theme=gvp" alt="star"></a>
-  <a href="https://gitee.com/itxinfei/xfjr/members"><img src="https://gitee.com/itxinfei/xfjr/badge/fork.svg?theme=gvp" alt="fork"></a>
-  <img src="https://img.shields.io/badge/purpose-learning%20demo-lightgrey.svg" alt="purpose">
-  <img src="https://img.shields.io/badge/license-Apache--2.0-blue.svg" alt="license">
+  <a href="https://gitee.com/itxinfei/xfjr/stargazers"><img src="https://gitee.com/itxinfei/xfjr/badge/star.svg?theme=gvp" alt="gitee star"></a>
+  <a href="https://github.com/itxinfei/wanxinp2p/stargazers"><img src="https://img.shields.io/github/stars/itxinfei/wanxinp2p?style=flat" alt="github stars"></a>
+  <a href="https://itxinfei.github.io/wanxinp2p/"><img src="https://img.shields.io/badge/官网-项目主页-2B2F36" alt="site"></a>
+  <a href="https://gitee.com/itxinfei/xfjr/releases"><img src="https://img.shields.io/badge/发行版-v3.0.0-F74346" alt="release"></a>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/gitee/license/itxinfei/xfjr" alt="license">
+  <a href="https://gitee.com/itxinfei/xfjr/members"><img src="https://gitee.com/itxinfei/xfjr/badge/fork.svg?theme=gvp" alt="gitee fork"></a>
+  <img src="https://img.shields.io/github/forks/itxinfei/wanxinp2p?style=flat" alt="github forks">
+  <img src="https://img.shields.io/github/watchers/itxinfei/wanxinp2p?style=flat" alt="watchers">
 </p>
 
 <p align="center">
@@ -90,16 +97,16 @@
 |---|---|
 | 基础 | JDK 25 + Spring Boot 4.0.10 + Spring Cloud 2025.1.1 |
 | 注册发现 | Eureka |
-| 网关 | Spring Cloud Gateway + Sentinel 1.8.10（规则存 Apollo 动态推送） |
+| 网关 | Spring Cloud Gateway + Sentinel 1.8.9（规则源 Apollo 下发） |
 | 认证 | Spring Authorization Server 1.5 + JWT |
-| 持久层 | MyBatis-Plus 3.5.17 + Druid + MySQL 8.4 |
+| 持久层 | MyBatis-Plus 3.5.18.1 + Druid + MySQL 8.4 |
 | 分库分表 | ShardingSphere 5.5.3 JDBC |
 | 消息 | RocketMQ 2.3.6（事务消息 + 延时消息 + 死信队列） |
 | 分布式事务 | Seata 2.6（AT 模式） |
 | 调度 | `@Scheduled` + ShedLock 7.10 |
 | 配置 | Apollo 2.5 |
 | 检索 | Elasticsearch |
-| 文档 | springdoc-openapi 3.1.1 |
+| 文档 | springdoc-openapi 3.2.1 |
 | 序列化 | FastJSON2 2.0.66 + Jackson |
 | 前端 | 管理后台 Vue 3 + Element Plus + Vite；移动端 uni-app |
 

@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>心飞金融 · XINFEI FINANCE — 互联网金融 SaaS 解决方案</title>
+  <meta name="description" content="心飞金融（xfjr）：理财、借贷、风控、银行存管四个域的分布式互联网金融系统。Seata 全局事务、ShardingSphere 分库分表、Spring Cloud 微服务、Vue 3 + uni-app 三端。开源可商用（Apache-2.0）。">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="container nav-inner">
+    <a class="nav-logo" href="#top"><img src="banner.png" alt="心飞金融"></a>
+    <nav class="nav-links">
+      <a href="#domains">功能域</a>
+      <a href="#core">核心能力</a>
+      <a href="#tech">技术栈</a>
+      <a href="#start">快速开始</a>
+      <a href="#docs">文档</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-outline" href="https://gitee.com/itxinfei/xfjr" target="_blank" rel="noopener">Gitee</a>
+      <a class="btn btn-primary" href="https://github.com/itxinfei/wanxinp2p" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="container hero-grid">
+    <div>
+      <h1>一套能跑起来的<br>互联网金融演练场</h1>
+      <p class="lead">理财、借贷、风控、银行存管四个域，把<b>分布式事务</b>、<b>分库分表</b>和<b>服务编排</b>放进同一条业务闭环里练手。Apache-2.0 许可，可自由用于学习与非商业用途。</p>
+      <div class="badges">
+        <span class="tag">JDK 25</span>
+        <span class="tag">Spring Boot 4.0.10</span>
+        <span class="tag">Spring Cloud 2025.1.1</span>
+        <span class="tag">Seata 2.6</span>
+        <span class="tag">ShardingSphere 5.5.3</span>
+        <span class="tag">RocketMQ 事务消息</span>
+        <span class="tag">Vue 3</span>
+        <span class="tag">uni-app</span>
+      </div>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#start">快速开始</a>
+        <a class="btn btn-outline" href="https://gitee.com/itxinfei/xfjr/releases" target="_blank" rel="noopener">下载 v3.0.0</a>
+        <a class="btn btn-outline" href="#docs">使用文档</a>
+      </div>
+      <div class="stats">
+        <div><div class="num">16</div><div class="lab">聚合模块</div></div>
+        <div><div class="num">67</div><div class="lab">业务数据表</div></div>
+        <div><div class="num">154</div><div class="lab">单元测试</div></div>
+        <div><div class="num">3</div><div class="lab">前端形态</div></div>
+      </div>
+    </div>
+    <figure class="hero-shot">
+      <img src="banner.png" alt="心飞金融品牌视觉">
+      <figcaption>技术基线 Spring Boot 4.0.10 / JDK 25，微服务与三端共用同一套后端契约</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section" id="domains">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">DOMAINS</span>
+      <h2>四个业务域，一台完整的资金链路</h2>
+      <p>从用户开户到还款结清，账户、标的、流水、风控、存管各司其职。</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>域</th><th>职责</th><th>关键实现</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>账户</td><td>三户体系、余额与明细、冻结与解冻</td><td>记账凭证链双单匹配，幂等键防重入</td></tr>
+          <tr><td>理财</td><td>标的、投标、满标放款、还款逾期</td><td>状态机推进，Seata AT + RocketMQ 事务消息</td></tr>
+          <tr><td>风控</td><td>规则配置、决策记录、名单</td><td>规则命中落库，决策与放款解耦</td></tr>
+          <tr><td>存管</td><td>银行指令、出入金、对账批次</td><td>存管代理与银行模拟分离，逐笔核对差异</td></tr>
+          <tr><td>认证</td><td>OAuth2 / JWT 令牌、客户端、黑名单</td><td>网关统一校验，吊销即失效</td></tr>
+          <tr><td>支撑</td><td>消息、文件、检索、统计</td><td>RocketMQ 异步通知、ES 多条件检索</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="core">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">WHY IT EXISTS</span>
+      <h2>为什么做这一套</h2>
+      <p>P2P 时代结束后，业务流程大多散进了历史。这里把它们当分布式技术的演练场保留下来。</p>
+    </div>
+    <div class="card-grid">
+      <div class="card"><h3>一笔钱不能同时进两个户</h3><p>Seata AT 保证跨服务写一致，RocketMQ 事务消息兜底异步链路，任何时刻账都能对上。</p></div>
+      <div class="card"><h3>交易数据长得快</h3><p>ShardingSphere 按用户 ID 把交易库水平拆为两个物理库，表同步拆，读写都走分片路由。</p></div>
+      <div class="card"><h3>多个服务同时改状态</h3><p>标、投标、还款、存管指令由状态机驱动，不允许越过节点流转，越权操作直接拒绝。</p></div>
+      <div class="card"><h3>对账必须平</h3><p>资金流水与业务流水分开记账，逐笔核对并记录差异，不平就有据可查。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="tech">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">STACK</span>
+      <h2>技术栈</h2>
+      <p>服务端与前端版本均以仓库构建文件为准。</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>层</th><th>选型</th></tr></thead>
+        <tbody>
+          <tr><td>语言 / 运行时</td><td>Java 25（LTS）+ Maven 3.9.16</td></tr>
+          <tr><td>框架</td><td>Spring Boot 4.0.10 + Spring Cloud 2025.1.1（JDK 25 / Jakarta EE 11）</td></tr>
+          <tr><td>注册发现 / 网关</td><td>Eureka + Spring Cloud Gateway</td></tr>
+          <tr><td>认证</td><td>Spring Authorization Server 1.5.0 + JWT</td></tr>
+          <tr><td>持久层</td><td>MyBatis-Plus 3.5.18.1 + Druid + MySQL 8.4</td></tr>
+          <tr><td>分库分表</td><td>ShardingSphere 5.5.3 JDBC</td></tr>
+          <tr><td>消息 / 事务</td><td>RocketMQ 2.3.6（事务消息）+ Seata 2.6.0（AT）</td></tr>
+          <tr><td>调度</td><td>@Scheduled + ShedLock 7.10.1</td></tr>
+          <tr><td>配置 / 检索 / 文档</td><td>Apollo 2.5.0 + Elasticsearch + springdoc-openapi 3.2.1</td></tr>
+          <tr><td>序列化</td><td>FastJSON2 2.0.66</td></tr>
+          <tr><td>前端</td><td>管理后台 Vue 3 + Element Plus + Vite；移动端 uni-app</td></tr>
+          <tr><td>许可</td><td>Apache-2.0</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="start">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">GET STARTED</span>
+      <h2>快速开始</h2>
+      <p>建库、导配置、编译、启动，四步把后端跑起来。建表脚本在 v3.0.0 发行版的 <code>deploy-kit.zip</code> 附件里。</p>
+    </div>
+<pre># 1. 建库（脚本位于 deploy-kit.zip 的 sql/ 目录）
+mysql -u root -p &lt; sql/p2p_sql/xfjr-init.sql
+mysql -u root -p &lt; sql/p2p_sql/xfjr-depository-init.sql
+
+# 2. 导入 Apollo 配置种子
+mysql -u root -p apolloconfigdb &lt; sql/Apollo_sql/p2p_apollo.sql
+
+# 3. 编译
+git clone https://gitee.com/itxinfei/xfjr.git
+cd xfjr &amp;&amp; mvn clean install -DskipTests
+
+# 4. 按顺序启动（deploy-kit 内含一键脚本）
+XFJR_HOME=$PWD ./deploy-kit/scripts/start-all.sh
+
+# 5. 前端
+cd xfjr-manager &amp;&amp; npm install &amp;&amp; npm run dev   # http://127.0.0.1:8079</pre>
+    <p class="notice">前置依赖：MySQL 8.4、Redis、RocketMQ、Apollo 2.x、Elasticsearch 9.x。详细排障见 <a href="#docs">部署与运维</a>。</p>
+  </div>
+</section>
+
+<section class="section" id="docs">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">DOCS</span>
+      <h2>文档与入口</h2>
+      <p>要动手改之前，先看对应的Wiki。</p>
+    </div>
+    <ul class="entry-list">
+      <li><a href="https://gitee.com/itxinfei/xfjr/tree/master/docs/wiki" target="_blank" rel="noopener"><span class="t">快速开始 Wiki</span><span class="d">30 分钟跑起来，含常见起步失败排查</span></a></li>
+      <li><a href="https://gitee.com/itxinfei/xfjr/tree/master/docs/wiki" target="_blank" rel="noopener"><span class="t">部署与运维 Wiki</span><span class="d">上线清单、nginx 反代、备份恢复、安全检查</span></a></li>
+      <li><a href="https://gitee.com/itxinfei/xfjr/tree/master/docs/wiki" target="_blank" rel="noopener"><span class="t">二次开发 Wiki</span><span class="d">加一个模块的六步、表结构规矩、UI 门禁</span></a></li>
+      <li><a href="https://gitee.com/itxinfei/xfjr/releases" target="_blank" rel="noopener"><span class="t">发行版 v3.0.0</span><span class="d">发布说明与部署工具包下载</span></a></li>
+      <li><a href="https://gitee.com/itxinfei/xfjr" target="_blank" rel="noopener"><span class="t">Gitee 源码</span><span class="d">主仓库，Star / Fork 在这里</span></a></li>
+      <li><a href="https://github.com/itxinfei/wanxinp2p" target="_blank" rel="noopener"><span class="t">GitHub 镜像</span><span class="d">海外访问入口，同步更新</span></a></li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <span>© 2025 心飞金融 xfjr · Apache-2.0 · 演示系统，不接入真实资金</span>
+    <span>Powered by Spring Boot 4.0.10 / JDK 25 · Built with 心飞为你飞</span>
+  </div>
+</footer>
+
+</body>
+</html>

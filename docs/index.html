@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>心飞金融 · xfjr — 理财 · 借贷 · 风控 · 存管一体化演示系统</title>
+<meta name="description" content="心飞金融（xfjr）：理财、借贷、风控、银行存管四个域的分布式互联网金融演示系统，练 Seata AT 分布式事务、ShardingSphere 分库分表与服务编排。JDK 25 / Spring Boot 4.0.10 / Spring Cloud，Apache-2.0。不接入真实资金。">
+<style>
+:root{
+  --brand:#0E3B2E;
+  --bg:#081F19;
+  --surface:#0E3B2E;
+  --surface-2:#0B2E25;
+  --gold:#C9A227;
+  --gold-soft:#E3C86A;
+  --ink:#EDF3EF;
+  --muted:#9DB4AA;
+  --line:#1E5245;
+  --line-soft:#164036;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:64px; --s9:96px;
+  --font:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --mono:ui-monospace,"JetBrains Mono",Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.6;-webkit-text-size-adjust:100%}
+a{color:var(--gold-soft);text-decoration:none}
+a:hover{color:var(--gold);text-decoration:underline;text-underline-offset:2px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:2px}
+.wrap{width:100%;max-width:1180px;margin:0 auto;padding-left:var(--s5);padding-right:var(--s5)}
+.mono{font-family:var(--mono)}
+
+/* 顶栏 */
+.nav{background:var(--bg);border-bottom:1px solid var(--line)}
+.nav-inner{display:flex;align-items:center;gap:var(--s5);min-height:64px;flex-wrap:wrap;padding-top:var(--s3);padding-bottom:var(--s3)}
+.brand{display:flex;align-items:baseline;gap:var(--s2);color:var(--ink);font-weight:700;font-size:18px;letter-spacing:.02em}
+.brand:hover{text-decoration:none;color:var(--ink)}
+.brand .tag{font-family:var(--mono);font-size:12px;font-weight:500;color:var(--gold);border:1px solid var(--line);padding:2px 6px}
+.nav-links{display:flex;gap:var(--s5);margin-left:auto;font-size:14px}
+.nav-links a{color:var(--muted)}
+.nav-links a:hover{color:var(--ink);text-decoration:none}
+.btn{display:inline-flex;align-items:center;gap:var(--s2);font-size:14px;line-height:1;padding:var(--s3) var(--s4);border-radius:2px;border:1px solid transparent;cursor:pointer;font-family:var(--font)}
+.btn-primary{background:var(--gold);color:#241C05;font-weight:600}
+.btn-primary:hover{background:var(--gold-soft);color:#241C05;text-decoration:none}
+.btn-ghost{border-color:var(--line);color:var(--ink);background:transparent}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold);text-decoration:none}
+.btn-sm{padding:var(--s2) var(--s3);font-size:13px}
+
+/* Hero */
+.hero{padding-top:var(--s9);padding-bottom:var(--s8);border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:var(--s8);align-items:start}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.16em;color:var(--gold);text-transform:uppercase}
+h1{font-size:44px;line-height:1.2;margin:var(--s3) 0 var(--s4);letter-spacing:-.01em}
+.lead{font-size:18px;color:var(--muted);margin:0 0 var(--s5);max-width:58ch}
+.stats{display:flex;flex-wrap:wrap;gap:var(--s6);margin:0 0 var(--s6);padding:0;list-style:none}
+.stats li{display:flex;flex-direction:column;gap:var(--s1);border-left:1px solid var(--line);padding-left:var(--s4)}
+.stats .num{font-family:var(--mono);font-size:30px;line-height:1.15;color:var(--gold)}
+.stats .lab{font-size:13px;color:var(--muted)}
+.cta-row{display:flex;flex-wrap:wrap;gap:var(--s3);margin-bottom:var(--s5)}
+.url-row{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s5);font-size:13px;color:var(--muted);border-top:1px dashed var(--line);padding-top:var(--s4)}
+.url-row a{color:var(--ink);font-weight:600;font-family:var(--mono);font-size:12px}
+
+/* 资金曲线图 */
+.chart-card{background:var(--surface);border:1px solid var(--line);padding:var(--s5);min-width:0}
+.chart-title{display:flex;justify-content:space-between;gap:var(--s3);flex-wrap:wrap;font-size:13px;color:var(--muted);margin-bottom:var(--s4);font-family:var(--mono)}
+.chart-title b{color:var(--ink);font-weight:600}
+.chart-svg{width:100%;height:auto;display:block}
+.ruler{display:flex;align-items:center;gap:var(--s2);margin-top:var(--s4);padding-top:var(--s3);border-top:1px solid var(--line-soft);font-family:var(--mono);font-size:11px;color:var(--muted);flex-wrap:wrap}
+.ruler .scale{position:relative;height:16px;flex:1 1 200px;min-width:120px;border-bottom:1px solid var(--muted)}
+.ruler .scale i{position:absolute;bottom:0;width:1px;height:6px;background:var(--muted)}
+.ruler .scale i:nth-child(2){left:25%;height:10px}
+.ruler .scale i:nth-child(3){left:50%;height:10px}
+.ruler .scale i:nth-child(4){left:75%;height:10px}
+.ruler .scale i:nth-child(5){right:0}
+.ruler .mark{color:var(--gold);font-size:12px}
+.chart-note{font-size:12px;color:var(--muted);margin-top:var(--s3)}
+
+/* 区块 */
+.section{padding-top:var(--s8);padding-bottom:var(--s8);border-bottom:1px solid var(--line)}
+.section-head{max-width:740px;margin-bottom:var(--s6)}
+h2{font-size:30px;line-height:1.3;margin:var(--s2) 0 var(--s3)}
+.section-head p{color:var(--muted);margin:0}
+
+/* 能力卡 */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:var(--s4)}
+.card{background:var(--surface-2);border:1px solid var(--line);padding:var(--s5);min-width:0}
+.card h3{display:flex;align-items:center;gap:var(--s2);font-size:17px;margin:0 0 var(--s2);color:var(--ink)}
+.card h3 svg{flex:none}
+.card p{margin:0;color:var(--muted);font-size:14px}
+.card .kv{margin-top:var(--s3);padding-top:var(--s3);border-top:1px dashed var(--line);font-size:12px;color:var(--gold);font-family:var(--mono);line-height:1.8}
+
+/* 链路 */
+.chain{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1px solid var(--line);background:var(--surface-2)}
+.step{padding:var(--s5);border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-width:0}
+.step:nth-child(5n){border-right:0}
+.step:nth-child(n+6){border-bottom:0}
+.step .idx{font-family:var(--mono);font-size:12px;color:var(--gold);display:block;margin-bottom:var(--s2)}
+.step h3{font-size:15px;margin:0 0 var(--s2)}
+.step p{margin:0;font-size:13px;color:var(--muted)}
+.chain-note{margin-top:var(--s4);font-size:13px;color:var(--muted)}
+
+/* 技术栈 */
+.badges{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.badge{font-family:var(--mono);font-size:13px;padding:var(--s2) var(--s3);border:1px solid var(--line);color:var(--ink);white-space:nowrap;background:transparent}
+.badge.dim{color:var(--muted)}
+
+/* 快速开始 */
+.start{background:var(--surface-2);border:1px solid var(--line);padding:var(--s5)}
+.start ol{margin:0 0 var(--s4);padding-left:var(--s5);color:var(--muted);font-size:14px}
+.start ol li{margin-bottom:var(--s2)}
+.code{position:relative;background:#05130F;padding:var(--s5);overflow:auto;border:1px solid var(--line-soft)}
+.code pre{margin:0;color:#DCE9E3;font-family:var(--mono);font-size:13px;line-height:1.7;white-space:pre}
+.copy-btn{position:absolute;top:var(--s3);right:var(--s3);font-family:var(--mono);font-size:12px;color:var(--ink);background:transparent;border:1px solid var(--line);padding:var(--s1) var(--s3);cursor:pointer}
+.copy-btn:hover{border-color:var(--gold);color:var(--gold)}
+
+/* 页脚 */
+.footer{padding-top:var(--s7);padding-bottom:var(--s7);border-top:1px solid var(--line);background:var(--surface-2)}
+.footer-grid{display:flex;flex-wrap:wrap;gap:var(--s5);justify-content:space-between;align-items:flex-start}
+.footer h4{font-size:13px;margin:0 0 var(--s3);color:var(--gold);font-weight:600}
+.footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--s2);font-size:14px}
+.footer .license{font-size:13px;color:var(--muted);max-width:46ch}
+.footer .license b{color:var(--ink)}
+
+@media (max-width:1280px){
+  .hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:var(--s6)}
+  .chain{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .step{border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .step:nth-child(3n){border-right:0}
+  .step:nth-child(n+4){border-bottom:0}
+}
+@media (max-width:768px){
+  .wrap{padding-left:var(--s4);padding-right:var(--s4)}
+  h1{font-size:32px}
+  .lead{font-size:16px}
+  .hero{padding-top:var(--s7);padding-bottom:var(--s6)}
+  .hero-grid{grid-template-columns:minmax(0,1fr);gap:var(--s6)}
+  .section{padding-top:var(--s6);padding-bottom:var(--s6)}
+  h2{font-size:24px}
+  .nav-links{display:none}
+  .stats{gap:var(--s5)}
+  .stats .num{font-size:26px}
+  .chain{grid-template-columns:minmax(0,1fr)}
+  .step,.step:nth-child(3n),.step:nth-child(n+4){border-right:0;border-bottom:1px solid var(--line)}
+  .step:last-child{border-bottom:0}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top">心飞金融<span class="tag">xfjr</span></a>
+    <nav class="nav-links" aria-label="页面导航">
+      <a href="#cap">核心能力</a>
+      <a href="#flow">业务链路</a>
+      <a href="#tech">技术栈</a>
+      <a href="#start">快速开始</a>
+    </nav>
+    <a class="btn btn-ghost btn-sm" href="https://github.com/itxinfei/xfjr" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">XINFEI FINANCE · 演示系统</span>
+      <h1>一笔钱从出借到结清，<br>中途不能同时进两个户</h1>
+      <p class="lead">理财、借贷、风控、存管四个域凑成一套分布式演示系统。技术上练的是分布式事务、分库分表与服务编排；业务上还原的是已经退场的 P2P 时代。本项目不接入真实资金，不提供任何金融产品。</p>
+      <ul class="stats">
+        <li><span class="num">10</span><span class="lab">个服务（含外置存管模拟）</span></li>
+        <li><span class="num">4</span><span class="lab">个业务域</span></li>
+        <li><span class="num">2</span><span class="lab">个前端端（后台 + H5）</span></li>
+      </ul>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://xfjr.pages.dev/" target="_blank" rel="noopener">打开 Cloudflare Pages 演示站</a>
+        <a class="btn btn-ghost" href="https://github.com/itxinfei/xfjr" target="_blank" rel="noopener">GitHub 仓库</a>
+      </div>
+      <div class="url-row">
+        <span>GitHub Pages：<a href="https://itxinfei.github.io/xfjr/" target="_blank" rel="noopener">https://itxinfei.github.io/xfjr/</a></span>
+        <span>Cloudflare Pages：<a href="https://xfjr.pages.dev/" target="_blank" rel="noopener">https://xfjr.pages.dev/</a></span>
+      </div>
+    </div>
+
+    <div>
+      <div class="chart-card" role="img" aria-label="资金曲线与风控刻度示意图">
+        <div class="chart-title"><b>资金曲线 · 累计放款</b><span>单位：万元</span></div>
+        <svg class="chart-svg" viewBox="0 0 460 240" aria-hidden="true">
+          <g stroke="#164036" stroke-width="1">
+            <line x1="40" y1="30" x2="440" y2="30"/>
+            <line x1="40" y1="80" x2="440" y2="80"/>
+            <line x1="40" y1="130" x2="440" y2="130"/>
+            <line x1="40" y1="180" x2="440" y2="180"/>
+          </g>
+          <line x1="40" y1="200" x2="40" y2="20" stroke="#1E5245" stroke-width="1"/>
+          <line x1="40" y1="200" x2="440" y2="200" stroke="#1E5245" stroke-width="1"/>
+          <polygon points="60,190 120,176 180,150 240,128 300,96 360,72 420,48 420,200 60,200" fill="#123F33" stroke="none"/>
+          <polyline points="60,190 120,176 180,150 240,128 300,96 360,72 420,48" fill="none" stroke="#C9A227" stroke-width="2"/>
+          <circle cx="240" cy="128" r="4" fill="#081F19" stroke="#C9A227" stroke-width="2"/>
+          <circle cx="360" cy="72" r="4" fill="#081F19" stroke="#C9A227" stroke-width="2"/>
+          <g font-size="10" fill="#9DB4AA" font-family="ui-monospace,Consolas,monospace">
+            <text x="60" y="216" text-anchor="middle">M1</text>
+            <text x="180" y="216" text-anchor="middle">M3</text>
+            <text x="300" y="216" text-anchor="middle">M5</text>
+            <text x="420" y="216" text-anchor="middle">M7</text>
+            <text x="34" y="204" text-anchor="end">0</text>
+            <text x="34" y="134" text-anchor="end">50</text>
+            <text x="34" y="84" text-anchor="end">100</text>
+          </g>
+        </svg>
+        <div class="ruler">
+          <span class="mark">风控刻度</span>
+          <span class="scale"><i></i><i></i><i></i><i></i><i></i></span>
+          <span>规则源 Apollo 下发 · Sentinel 限流 1.8.9</span>
+        </div>
+      </div>
+      <p class="chart-note">示意图，非真实资金数据。曲线的意义在于说明：每一笔跨服务写入都要能被事务与对账兜住。</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="cap">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">CORE</span>
+      <h2>这个项目在练什么</h2>
+      <p>金融系统难的不是增删改查，是下面这四件事。其余都是围绕它们的业务包装。</p>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <h3><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#C9A227" stroke-width="1.5" aria-hidden="true"><rect x="2" y="4" width="14" height="10" rx="1"/><path d="M2 7.5h14M5.5 11h3"/></svg>一笔钱不能同时进两个户</h3>
+        <p>Seata AT 模式保证跨服务写一致，RocketMQ 事务消息兜底异步链路，任何时刻账都能对上。</p>
+        <div class="kv">Seata 2.6 AT · RocketMQ 2.3.6 事务消息</div>
+      </article>
+      <article class="card">
+        <h3><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#C9A227" stroke-width="1.5" aria-hidden="true"><ellipse cx="9" cy="4.5" rx="6.5" ry="2.5"/><path d="M2.5 4.5v9c0 1.4 2.9 2.5 6.5 2.5s6.5-1.1 6.5-2.5v-9M2.5 9c0 1.4 2.9 2.5 6.5 2.5s6.5-1.1 6.5-2.5"/></svg>交易数据长得快</h3>
+        <p>ShardingSphere 按用户 ID 把交易库水平拆成两个物理库，表同步拆，读写都走分片路由。</p>
+        <div class="kv">ShardingSphere 5.5.3 JDBC · p2p_transaction_0/1</div>
+      </article>
+      <article class="card">
+        <h3><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#C9A227" stroke-width="1.5" aria-hidden="true"><circle cx="9" cy="9" r="7"/><path d="M9 5v4l3 2"/></svg>多个服务同时改状态</h3>
+        <p>标的、投标、还款、存管指令由状态机驱动，不允许越过节点流转，越权操作直接拒绝。</p>
+        <div class="kv">状态机推进 · 网关统一校验令牌</div>
+      </article>
+      <article class="card">
+        <h3><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#C9A227" stroke-width="1.5" aria-hidden="true"><path d="M2 9l3.5-4 3 3L14 3.5M14 3.5V8M14 3.5h-4.5"/></svg>对账必须平</h3>
+        <p>资金流水与业务流水分开记账，逐笔核对并记录差异，不平就有据可查。存管代理独立成服务。</p>
+        <div class="kv">p2p_reconciliation · xfjr-depository-agent</div>
+      </article>
+      <article class="card">
+        <h3><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#C9A227" stroke-width="1.5" aria-hidden="true"><rect x="2.5" y="2.5" width="13" height="13" rx="1.5"/><path d="M5.5 6.5h7M5.5 9.5h7M5.5 12.5h4"/></svg>功能域</h3>
+        <p>统一认证、统一账户、用户中心、交易中心、还款服务、存管代理、全文检索，各自独立部署。</p>
+        <div class="kv">OAuth2 授权码 + JWT · ES 多条件标的检索</div>
+      </article>
+      <article class="card">
+        <h3><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#C9A227" stroke-width="1.5" aria-hidden="true"><path d="M9 1.8l1.8 3.8 4.2.5-3.1 2.9.8 4.1L9 11.2l-3.7 1.9.8-4.1L3 6.1l4.2-.5z"/></svg>调度与配置</h3>
+        <p>@Scheduled 加 ShedLock 防重复执行；配置集中在 Apollo，改配置不用翻各服务的yml。</p>
+        <div class="kv">ShedLock 7.10 · Apollo 2.5 · FastJSON2 2.0.66</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="flow">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">FLOW</span>
+      <h2>业务链路</h2>
+      <p>从开户到对账的实际顺序，每一步都标出由哪个机制兜底。</p>
+    </div>
+    <div class="chain">
+      <div class="step"><span class="idx">01</span><h3>开户绑卡</h3><p>统一账户开户外加绑卡、余额与信用等级，认证走 OAuth2 授权码模式。</p></div>
+      <div class="step"><span class="idx">02</span><h3>出借投标</h3><p>交易中心管标的与投标，动作落库即进分片路由。</p></div>
+      <div class="step"><span class="idx">03</span><h3>满标放款</h3><p>Seata AT 保证跨服务写一致，RocketMQ 事务消息兜底异步。</p></div>
+      <div class="step"><span class="idx">04</span><h3>还款与逾期</h3><p>还款计划生成、按期还款、逾期处理，状态机推进不许越节点。</p></div>
+      <div class="step"><span class="idx">05</span><h3>存管对账</h3><p>存管代理与银行存管系统交互，资金流水与业务流水逐笔核对。</p></div>
+    </div>
+    <p class="chain-note">启动顺序是硬约束：注册中心 → 认证 → 业务服务 → 网关，顺序错了网关会一直 503。配置全在 Apollo，不先导入配置服务起不来，且报错常常与配置无关。</p>
+  </div>
+</section>
+
+<section class="section" id="tech">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">STACK</span>
+      <h2>技术栈</h2>
+      <p>版本取自仓库 README 与构建文件。</p>
+    </div>
+    <div class="badges">
+      <span class="badge">JDK 25</span>
+      <span class="badge">Spring Boot 4.0.10</span>
+      <span class="badge">Spring Cloud 2025.1.1</span>
+      <span class="badge">Eureka</span>
+      <span class="badge">Gateway + Sentinel 1.8.9</span>
+      <span class="badge">Authorization Server 1.5 + JWT</span>
+      <span class="badge">MyBatis-Plus 3.5.18.1 + Druid</span>
+      <span class="badge">MySQL 8.4</span>
+      <span class="badge">ShardingSphere 5.5.3</span>
+      <span class="badge">RocketMQ 2.3.6</span>
+      <span class="badge">Seata 2.6 AT</span>
+      <span class="badge">ShedLock 7.10</span>
+      <span class="badge">Apollo 2.5</span>
+      <span class="badge">Elasticsearch</span>
+      <span class="badge">springdoc-openapi 3.2.1</span>
+      <span class="badge">FastJSON2 2.0.66</span>
+      <span class="badge dim">Vue 3 + Element Plus + Vite · uni-app</span>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="start">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">GET STARTED</span>
+      <h2>快速开始</h2>
+      <p>环境：JDK 25、Maven 3.9+、MySQL 8.4.13、Redis 8.10.3、RocketMQ 5.x、Apollo 2.x、Elasticsearch 9.5.7。建表脚本见仓库 <span class="mono">docs/p2p_sql/</span>。</p>
+    </div>
+    <div class="start">
+      <ol>
+        <li>建库（<code>docs/p2p_sql/</code> 下脚本）</li>
+        <li>起 Apollo 并导入 <span class="mono">docs/Apollo_sql/p2p_apollo.sql</span></li>
+        <li>编译后按顺序启动：注册中心 → 认证 → 业务服务 → 网关</li>
+      </ol>
+      <div class="code">
+        <button class="copy-btn" type="button" data-copy="xfjr-code">复制</button>
+<pre id="xfjr-code"># 1. 建库
+mysql -u root -p &lt; docs/p2p_sql/p2p_account.sql
+mysql -u root -p &lt; docs/p2p_sql/p2p_transaction_0.sql
+
+# 2. 起 Apollo，导入配置种子
+mysql -u root -p apolloconfigdb &lt; docs/Apollo_sql/p2p_apollo.sql
+
+# 3. 编译
+mvn clean install -DskipTests
+
+# 4. 按顺序启动
+java -jar xfjr-discover-server/target/xfjr-discover-server.jar
+java -jar xfjr-uaa/target/xfjr-uaa.jar -Denv=dev -Dserver.port=53020
+java -jar xfjr-gateway-server/target/xfjr-gateway-server.jar -Denv=dev -Dserver.port=53010</pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-grid">
+    <div>
+      <h4>入口</h4>
+      <ul>
+        <li><a href="https://gitee.com/itxinfei/xfjr" target="_blank" rel="noopener">Gitee 仓库</a></li>
+        <li><a href="https://github.com/itxinfei/xfjr" target="_blank" rel="noopener">GitHub 仓库</a></li>
+        <li><a href="https://itxinfei.github.io/xfjr/" target="_blank" rel="noopener">GitHub Pages 本站</a></li>
+        <li><a href="https://xfjr.pages.dev/" target="_blank" rel="noopener">Cloudflare Pages 另一站</a></li>
+      </ul>
+    </div>
+    <div class="license">
+      <h4>许可证</h4>
+      <p><b>Apache-2.0</b>，见 LICENSE 与 NOTICE。学习用演示系统，不接入真实资金，不提供任何金融产品；「出借」「投标」等概念仅用于还原技术场景。</p>
+    </div>
+    <div class="license">
+      <h4>注意</h4>
+      <p><span class="mono">xfjr-depository</span> 是外置的银行存管模拟系统，不在根 pom 聚合内，需单独构建，也不注册业务 Eureka。</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  document.querySelectorAll('[data-copy]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var el=document.getElementById(btn.getAttribute('data-copy'));
+      var text=el?el.innerText:'';
+      function done(){btn.textContent='已复制';setTimeout(function(){btn.textContent='复制';},1600);}
+      function fallback(){
+        var r=document.createRange();r.selectNodeContents(el);
+        var s=window.getSelection();s.removeAllRanges();s.addRange(r);done();
+      }
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(done,fallback);
+      }else{fallback();}
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -210,5 +210,5 @@ Apache-2.0，见 [LICENSE](LICENSE) 与 [NOTICE](NOTICE)。
 </p>
 
 <p align="center">
-项目官网（两个站内容一致，按自己的网络选一个打得开的）：<a href="https://itxinfei.github.io/xfjr/">itxinfei.github.io/xfjr</a>（GitHub Pages · 海外稳） · Cloudflare Pages · 项目名 <code>xfjr</code>（域名部署后回填）
+项目官网（两个站内容一致，按自己的网络选一个打得开的）：<a href="https://itxinfei.github.io/xfjr/">itxinfei.github.io/xfjr</a>（GitHub Pages · 海外稳） · <a href="https://itxinfei-xfjr.pages.dev/xfjr/">itxinfei-xfjr.pages.dev/xfjr</a>（Cloudflare Pages · 国内快）
 </p>

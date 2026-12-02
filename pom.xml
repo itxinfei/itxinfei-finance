@@ -75,7 +75,6 @@
         <gson.version>2.14.0</gson.version>
         <commons-lang3.version>3.21.0</commons-lang3.version>
         <lombok.version>1.18.48</lombok.version>
-        <druid.version>1.2.28</druid.version>
         <mysql.version>26.10.0</mysql.version>
         <shedlock.version>7.10.1</shedlock.version>
     </properties>
@@ -195,13 +194,6 @@
                 <groupId>com.ctrip.framework.apollo</groupId>
                 <artifactId>apollo-client</artifactId>
                 <version>${apollo.version}</version>
-            </dependency>
-
-            <!-- 连接池 Druid（Spring Boot 3 适配版） -->
-            <dependency>
-                <groupId>com.alibaba</groupId>
-                <artifactId>druid-spring-boot-3-starter</artifactId>
-                <version>${druid.version}</version>
             </dependency>
 
             <!-- 数据库驱动 -->

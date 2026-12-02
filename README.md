@@ -8,23 +8,23 @@
 
 <p align="center">
   <a href="https://gitee.com/itxinfei/xfjr/stargazers"><img src="https://gitee.com/itxinfei/xfjr/badge/star.svg?theme=gvp" alt="gitee star"></a>
-  <a href="https://github.com/itxinfei/wanxinp2p/stargazers"><img src="https://img.shields.io/github/stars/itxinfei/wanxinp2p?style=flat" alt="github stars"></a>
-  <a href="https://itxinfei.github.io/wanxinp2p/"><img src="https://img.shields.io/badge/官网-项目主页-2B2F36" alt="site"></a>
+  <a href="https://github.com/itxinfei/xfjr/stargazers"><img src="https://img.shields.io/github/stars/itxinfei/xfjr?style=flat" alt="github stars"></a>
+  <a href="https://itxinfei.github.io/xfjr/"><img src="https://img.shields.io/badge/官网-项目主页-2B2F36" alt="site"></a>
   <a href="https://gitee.com/itxinfei/xfjr/releases"><img src="https://img.shields.io/badge/发行版-v3.0.0-F74346" alt="release"></a>
 </p>
 
 <p align="center">
 项目官网（两个站内容一致，按自己的网络选一个打得开的）<br>
-<a href="https://itxinfei.github.io/wanxinp2p/"><b>itxinfei.github.io/wanxinp2p</b></a>（GitHub Pages · 海外更稳）　·　Cloudflare Pages · 项目名 <code>xfjr</code>（域名部署后回填）
+<a href="https://itxinfei.github.io/xfjr/"><b>itxinfei.github.io/xfjr</b></a>（GitHub Pages · 海外更稳）　·　<a href="https://itxinfei-xfjr.pages.dev/xfjr/"><b>itxinfei-xfjr.pages.dev/xfjr</b></a>（Cloudflare · 国内快）
 <br>
-<sub>API 文档 <a href="https://itxinfei.github.io/wanxinp2p/api.html">api.html</a>、文档站 <a href="https://itxinfei.github.io/wanxinp2p/doc.html">doc.html</a> 两个站同路径都有</sub>
+<sub>API 文档 <a href="https://itxinfei.github.io/xfjr/api.html">api.html</a>、文档站 <a href="https://itxinfei.github.io/xfjr/doc.html">doc.html</a> 两个站同路径都有</sub>
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/gitee/license/itxinfei/xfjr" alt="license">
   <a href="https://gitee.com/itxinfei/xfjr/members"><img src="https://gitee.com/itxinfei/xfjr/badge/fork.svg?theme=gvp" alt="gitee fork"></a>
-  <img src="https://img.shields.io/github/forks/itxinfei/wanxinp2p?style=flat" alt="github forks">
-  <img src="https://img.shields.io/github/watchers/itxinfei/wanxinp2p?style=flat" alt="watchers">
+  <img src="https://img.shields.io/github/forks/itxinfei/xfjr?style=flat" alt="github forks">
+  <img src="https://img.shields.io/github/watchers/itxinfei/xfjr?style=flat" alt="watchers">
 </p>
 
 <p align="center">
@@ -210,5 +210,5 @@ Apache-2.0，见 [LICENSE](LICENSE) 与 [NOTICE](NOTICE)。
 </p>
 
 <p align="center">
-项目官网（两个站内容一致，按自己的网络选一个打得开的）：<a href="https://itxinfei.github.io/wanxinp2p/">itxinfei.github.io/wanxinp2p</a>（GitHub Pages · 海外稳） · Cloudflare Pages · 项目名 <code>xfjr</code>（域名部署后回填）
+项目官网（两个站内容一致，按自己的网络选一个打得开的）：<a href="https://itxinfei.github.io/xfjr/">itxinfei.github.io/xfjr</a>（GitHub Pages · 海外稳） · Cloudflare Pages · 项目名 <code>xfjr</code>（域名部署后回填）
 </p>

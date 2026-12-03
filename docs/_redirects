@@ -1,0 +1,19 @@
+# 心飞金融 · 站点重定向表（Cloudflare Pages / GitHub Pages 共用一份产物）
+#
+# 白名单外的需求、规划与内部资料一律 302 回官网首页：链接失效，正文取不到。
+# 发布脚本只把白名单内容打进产物，正常路径下这些文件根本不会上线；
+# 本表用于兜住误改白名单、旧缓存等异常情况。
+
+# ---- 内部资料（不对外发布）----
+/需求文档.md                /index.html   302
+/重构规划文档.md            /index.html   302
+
+# ---- 内部目录 ----
+/references/*               /index.html   302
+/sql/*                      /index.html   302
+/sms-service/*              /index.html   302
+/images/*                   /index.html   302
+
+# ---- 旧站点路径 ----
+/site                       /index.html   302
+/doc                        /doc.html     302

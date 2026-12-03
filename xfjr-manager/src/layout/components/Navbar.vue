@@ -16,7 +16,7 @@
 </template>
 
 <script>
-import { mapGetters } from 'vuex'
+import { useAppStore, useUserStore } from '@/store'
 import Breadcrumb from '@/components/Breadcrumb'
 import Hamburger from '@/components/Hamburger'
 
@@ -25,19 +25,28 @@ export default {
     Breadcrumb,
     Hamburger
   },
+  created() {
+    // Options API 下在 created 取 store 实例（pinia 已由 main.js 安装）
+    this.appStore = useAppStore()
+    this.userStore = useUserStore()
+  },
   computed: {
-    ...mapGetters([
-      'sidebar',
-      'avatar',
-      'name'
-    ])
+    sidebar() {
+      return this.appStore.sidebar
+    },
+    avatar() {
+      return this.userStore.avatar
+    },
+    name() {
+      return this.userStore.name
+    }
   },
   methods: {
     toggleSideBar() {
-      this.$store.dispatch('app/toggleSideBar')
+      this.appStore.toggleSideBar()
     },
     async logout() {
-      await this.$store.dispatch('user/logout')
+      await this.userStore.logout()
       this.$router.push(`/login?redirect=${this.$route.fullPath}`)
     }
   }

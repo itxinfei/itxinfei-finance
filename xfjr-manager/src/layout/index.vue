@@ -14,6 +14,7 @@
 <script>
 import { Navbar, Sidebar, AppMain } from './components'
 import ResizeMixin from './mixin/ResizeHandler'
+import { useAppStore, useSettingsStore } from '@/store'
 
 export default {
   name: 'Layout',
@@ -23,15 +24,20 @@ export default {
     AppMain
   },
   mixins: [ResizeMixin],
+  created() {
+    // Options API 下在 created 取 store 实例（pinia 已由 main.js 安装）
+    this.appStore = useAppStore()
+    this.settingsStore = useSettingsStore()
+  },
   computed: {
     sidebar() {
-      return this.$store.state.app.sidebar
+      return this.appStore.sidebar
     },
     device() {
-      return this.$store.state.app.device
+      return this.appStore.device
     },
     fixedHeader() {
-      return this.$store.state.settings.fixedHeader
+      return this.settingsStore.fixedHeader
     },
     classObj() {
       return {
@@ -44,7 +50,7 @@ export default {
   },
   methods: {
     handleClickOutside() {
-      this.$store.dispatch('app/closeSideBar', { withoutAnimation: false })
+      this.appStore.closeSideBar(false)
     }
   }
 }

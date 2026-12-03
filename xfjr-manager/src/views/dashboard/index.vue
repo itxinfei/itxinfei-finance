@@ -5,14 +5,18 @@
 </template>
 
 <script>
-import { mapGetters } from 'vuex'
+import { useUserStore } from '@/store'
 
 export default {
   name: 'Dashboard',
+  created() {
+    // Options API 下在 created 取 store 实例（pinia 已由 main.js 安装）
+    this.userStore = useUserStore()
+  },
   computed: {
-    ...mapGetters([
-      'name'
-    ])
+    name() {
+      return this.userStore.name
+    }
   }
 }
 </script>

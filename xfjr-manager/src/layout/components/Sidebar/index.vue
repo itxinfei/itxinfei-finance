@@ -19,18 +19,27 @@
 </template>
 
 <script>
-import { mapGetters } from 'vuex'
+import { useAppStore, useUserStore, useSettingsStore } from '@/store'
 import Logo from './Logo'
 import SidebarItem from './SidebarItem'
 import variables from '@/styles/variables.module.scss'
 
 export default {
   components: { SidebarItem, Logo },
+  created() {
+    // Options API 下在 created 取 store 实例（pinia 已由 main.js 安装）
+    this.appStore = useAppStore()
+    this.userStore = useUserStore()
+    this.settingsStore = useSettingsStore()
+  },
   computed: {
-    ...mapGetters([
-      'sidebar',
-      'menuUrls'
-    ]),
+    sidebar() {
+      return this.appStore.sidebar
+    },
+    // RBAC：已授权菜单 URL 集合（原 getters.menuUrls）
+    menuUrls() {
+      return this.userStore.menus.map(menu => menu.url)
+    },
     // RBAC：带 menuUrl 的菜单项按授权集合显隐；无 menuUrl 的保持现状可见
     routes() {
       const allowed = this.menuUrls || []
@@ -60,7 +69,7 @@ export default {
       return path
     },
     showLogo() {
-      return this.$store.state.settings.sidebarLogo
+      return this.settingsStore.sidebarLogo
     },
     variables() {
       return variables

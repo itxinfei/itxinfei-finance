@@ -12,7 +12,7 @@ import '@/theme/lib-bridge.css' // Element Plus 主题接入
 import '@/styles/index.scss' // global css
 
 import App from './App'
-import store from './store'
+import { createPinia } from 'pinia'
 import router from './router'
 
 import 'virtual:svg-icons-register' // svg icon sprite
@@ -27,8 +27,8 @@ app.use(ElementPlus, { locale: zhCn })
 app.config.globalProperties.$message = ElMessage
 app.config.globalProperties.$confirm = ElMessageBox.confirm
 
-// Vuex / Vue Router
-app.use(store)
+// Pinia / Vue Router
+app.use(createPinia())
 app.use(router)
 
 // 全局注册 svg-icon 组件

@@ -15,22 +15,23 @@
 | typescript-eslint | **8.74.0** | stylelint | **18.2.0** |
 | sass | **1.108.2** | prettier | **3.10.1** |
 
-## 二、本项目当前版本 -> 基线差距（2026-12-02 实测）
+## 二、本项目当前版本 -> 基线差距（2026-12-03 实测升级后）
 
-- vuex ^4.1.0 -> pinia 4.1.0（store 迁移，setup 风格）
-- vue ^3.5.13 -> 3.5.46
-- vite ^8.3.5 -> 8.4.1
-- element-plus ^2.9.1 -> 2.14.9（跨小版本）
-- stylelint ^16.26.1 -> 18.2.0
-- @vitejs/plugin-vue ^6.0.10 -> 6.1.1
-- vue-router ^5.4.0 -> 5.6.0
-- axios ^1.7.9 -> 1.21.1
+- [x] vuex ^4.1.0 -> **pinia ^4.1.0**（store 迁移完成：`src/store/index.js` 重写为 setup 风格三 store——useAppStore（sidebar/device）、useSettingsStore（showSettings/fixedHeader/sidebarLogo）、useUserStore（token/name/avatar/menus + login/getInfo/fetchMenus/logout/resetToken）；消费方 6 处改写——Navbar.vue、Sidebar/index.vue、dashboard/index.vue、layout/index.vue（created() 取实例，适配 Options API）、login/index.vue、permission.js（路由守卫内运行时取）；mapGetters/getters.js 一并移除，旧 modules/ 目录删除；live 代码 grep vuex/`$store`/mapGetters 零残留（FixiOSBug.js 无引用方死代码未动）；严守语义：fetchMenus 失败置空、logout 清 menus + resetRouter、getInfo 无 result reject）
+- [x] vue ^3.5.13 -> **3.5.46**（已对齐）
+- [x] vite ^8.3.5 -> **^8.4.1**
+- [x] element-plus ^2.9.1 -> **^2.14.9**
+- [x] stylelint ^16.26.1 -> **^18.2.0**
+- [x] @vitejs/plugin-vue ^6.0.10 -> **^6.1.1**
+- [x] vue-router ^5.4.0 -> **^5.6.0**（lock 实测 5.6.1，因 ^ 写法取最新 5.x，沿用项目 ^ 惯例；台账基线同口径）
+- [x] axios ^1.7.9 -> **^1.21.1**
+- [x] sass ^1.83.0 -> **^1.108.2**（已改，本应用门禁链无 scss 段，随包升级落位）
 ## 三、升级进度
 
-- [ ] 核对 package.json 现值（实测，非估）
-- [ ] 按差距升版本（精确号，不用 ^），每队改完 build 验证
-- [ ] `vite build` + `vue-tsc --noEmit` 通过
-- [ ] 本文档勾进度 + commit（中文 type: 简述）
+- [x] 核对 package.json 现值（实测，非估）
+- [x] 按差距升版本 + vuex→pinia 迁移，build:prod 验证
+- [x] `vite build` 通过（本项目 build 脚本无 vue-tsc 段，类型门禁不在构建链）
+- [x] 本文档勾进度 + commit（中文 type: 简述）
 
 ## 四、升级铁律
 

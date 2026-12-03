@@ -112,3 +112,6 @@ tmp-verify/
 !/docs/
 !/docs/demo/
 !/docs/demo/**
+
+### flatten-maven-plugin 生成物
+.flattened-pom.xml

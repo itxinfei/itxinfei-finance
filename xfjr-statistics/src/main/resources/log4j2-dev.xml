@@ -39,7 +39,7 @@
         </logger>
         <logger name="org.mybatis" level="INFO">
         </logger>
-        <logger name="com.xfjr.statistics.mapper" level="DEBUG">
+        <logger name="com.itxinfei.xfjr.statistics.mapper" level="DEBUG">
         </logger>
 
         <logger name="springfox" level="INFO">

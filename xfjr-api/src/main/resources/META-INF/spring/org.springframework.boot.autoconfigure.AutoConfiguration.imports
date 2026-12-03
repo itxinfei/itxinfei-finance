@@ -1,2 +1,2 @@
-com.xfjr.api.security.InternalClientAutoConfiguration
-com.xfjr.api.seata.SeataAutoConfiguration
+com.itxinfei.xfjr.api.security.InternalClientAutoConfiguration
+com.itxinfei.xfjr.api.seata.SeataAutoConfiguration

@@ -5,8 +5,8 @@
     <modelVersion>4.0.0</modelVersion>
     <parent>
         <artifactId>xfjr</artifactId>
-        <groupId>com.xfjr</groupId>
-        <version>1.0-SNAPSHOT</version>
+        <groupId>com.itxinfei</groupId>
+        <version>1.0.0</version>
     </parent>
     <artifactId>xfjr-repayment</artifactId>
     <description>还款微服务</description>
@@ -49,7 +49,7 @@
             <artifactId>spring-boot-starter-log4j2</artifactId>
         </dependency>
         <dependency>
-            <groupId>com.xfjr</groupId>
+            <groupId>com.itxinfei</groupId>
             <artifactId>xfjr-api</artifactId>
             <version>${project.version}</version>
             <exclusions>

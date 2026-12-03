@@ -4,8 +4,8 @@
     <modelVersion>4.0.0</modelVersion>
     <parent>
         <artifactId>xfjr</artifactId>
-        <groupId>com.xfjr</groupId>
-        <version>1.0-SNAPSHOT</version>
+        <groupId>com.itxinfei</groupId>
+        <version>1.0.0</version>
     </parent>
     <artifactId>xfjr-reconciliation</artifactId>
     <description>对账服务</description>
@@ -16,7 +16,7 @@
 
     <dependencies>
         <dependency>
-            <groupId>com.xfjr</groupId>
+            <groupId>com.itxinfei</groupId>
             <artifactId>xfjr-api</artifactId>
             <version>${project.version}</version>
         </dependency>

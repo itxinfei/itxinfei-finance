@@ -181,4 +181,4 @@
 ## 2026-11-25 基线升级
 - JDK 25 与中间件镜像定版：ES 9.5.7 / Nacos 3.3.0 / Redis 8.10.3；中间件地址统一指向 192.168.20.88。
 - Spring Boot 4.1.1 → 4.1.3；Spring Cloud 2025.1.3 → 2025.1.4；mybatis-plus 3.5.18.1、springdoc 3.2.1、lombok 1.18.48。
-- 服务名与 Apollo 应用名统一 `xfjr-*` 前缀；模块目录去掉 service 后缀；Apollo 包路径对齐 `com.xfjr`。
+- 服务名与 Apollo 应用名统一 `xfjr-*` 前缀；模块目录去掉 service 后缀；Apollo 包路径对齐 `com.itxinfei.xfjr`。

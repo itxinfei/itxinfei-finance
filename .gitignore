@@ -115,3 +115,4 @@ tmp-verify/
 
 ### flatten-maven-plugin 生成物
 .flattened-pom.xml
+.site-publish/

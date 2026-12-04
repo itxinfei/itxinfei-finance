@@ -14,11 +14,15 @@
 </p>
 
 <p align="center">
-  <b>GitHub Pages</b> <a href="https://itxinfei.github.io/xfjr/"><b>🌐 官网</b></a>
+  <b>GitHub Pages</b> <a href="https://itxinfei.github.io/xfjr/"><b>🌐 官网</b></a> ·
+  <a href="https://itxinfei.github.io/xfjr/demo/admin/"><b>🖥 后台演示</b></a> ·
+  <a href="https://itxinfei.github.io/xfjr/demo/h5/"><b>📱 客户端 H5</b></a>
 </p>
 
 <p align="center">
-  <b>Cloudflare</b> <a href="https://itxinfei-xfjr.pages.dev/xfjr/"><b>🌐 官网</b></a>
+  <b>Cloudflare</b> <a href="https://itxinfei-xfjr.pages.dev/xfjr/"><b>🌐 官网</b></a> ·
+  <a href="https://itxinfei-xfjr.pages.dev/xfjr/demo/admin/"><b>🖥 后台演示</b></a> ·
+  <a href="https://itxinfei-xfjr.pages.dev/xfjr/demo/h5/"><b>📱 客户端 H5</b></a>
 </p>
 
 <p align="center">

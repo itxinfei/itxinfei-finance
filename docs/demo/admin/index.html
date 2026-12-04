@@ -7,10 +7,64 @@
 <meta name="description" content="心飞金融管理后台演示：放款、申请审批、风控名单。">
 <meta name="robots" content="noindex,nofollow">
 <link rel="stylesheet" href="../assets/demo.css">
+<style id="demo-login-gate-style">
+  .demo-gate{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;background:#f5f7fb;font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+  .demo-gate-card{width:100%;max-width:368px;background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:26px 24px;box-shadow:0 18px 44px -30px rgba(15,23,42,.35);box-sizing:border-box}
+  .demo-gate-brand{display:flex;align-items:center;gap:10px;color:var(--demo-brand);font-weight:700;font-size:15px}
+  .demo-gate-brand i{display:inline-flex;width:32px;height:32px;border-radius:9px;background:var(--demo-brand);color:#fff;align-items:center;justify-content:center;font-style:normal;font-size:11px;letter-spacing:.02em}
+  .demo-gate h1{margin:18px 0 6px;font-size:21px;line-height:1.32;color:#0f172a}
+  .demo-gate p{margin:0;color:#64748b;font-size:13px;line-height:1.7}
+  .demo-gate .field{display:block;margin-top:14px}
+  .demo-gate .field span{display:block;font-size:12px;color:#475569;margin-bottom:6px}
+  .demo-gate input{width:100%;box-sizing:border-box;height:42px;border:1px solid #cbd5e1;border-radius:9px;padding:0 12px;font-size:15px;color:#0f172a;background:#fff}
+  .demo-gate input:focus{outline:2px solid var(--demo-brand);outline-offset:1px;border-color:var(--demo-brand)}
+  .demo-gate button{width:100%;height:44px;margin-top:18px;border:0;border-radius:9px;background:var(--demo-brand);color:#fff;font-size:15px;font-weight:600;cursor:pointer}
+  .demo-gate button:active{transform:scale(.985)}
+  .demo-gate .err{min-height:18px;margin-top:8px;color:#dc2626;font-size:12px}
+  .demo-gate .note{margin-top:12px;color:#94a3b8;font-size:12px;line-height:1.7}
+</style>
 </head>
 <body>
 <div id="app"></div>
 <script id="demo-data" type="application/json">{"mode":"admin","project":"xfjr","name":"心飞金融","glyph":"FIN","brand":"#C9A227","subtitle":"信贷运营 · 演示","module":"运营后台","updated":"数据截至 12-02 11:00","menu":["工作台","申请审批","风控名单","还款监控"],"views":[{"title":"工作台","sub":"今日信贷业务概览","kpis":[{"label":"今日放款","value":"286.4","unit":"万元","delta":"较昨日 +12.6%","tone":"up"},{"label":"新增申请","value":"42","unit":"笔","delta":"较昨日 +8 笔","tone":"up"},{"label":"审批通过率","value":"68","unit":"%","delta":"较上周 -2pt","tone":"down"},{"label":"逾期率","value":"1.2","unit":"%","delta":"低于阈值 3%","tone":"up"}],"chart":{"title":"近 7 日放款金额","note":"单位：万元","bars":[{"l":"周一","v":198},{"l":"周二","v":226},{"l":"周三","v":254},{"l":"周四","v":212},{"l":"周五","v":268},{"l":"周六","v":176},{"l":"周日","v":286}]},"lines":{"title":"待处理","note":"4 项","items":[{"title":"待审批申请","meta":"14 笔 · 金额合计 86.2 万","time":"3 分钟前"},{"title":"风控拦截","meta":"3 笔 · 命中多头借贷规则","time":"18 分钟前"},{"title":"逾期提醒","meta":"2 笔 · 逾期 1-3 天","time":"40 分钟前"},{"title":"放款复核","meta":"1 笔 · 金额 28 万","time":"1 小时前"}]},"table":{"title":"最新申请","note":"最近 6 笔","cols":["申请号","客户","金额","产品","风控评分","状态"],"rows":[["JR20261202042","张*华","¥80,000","经营贷","742",{"t":"待审批","tone":"warn"}],["JR20261202041","李*明","¥30,000","消费贷","698",{"t":"待审批","tone":"warn"}],["JR20261202040","王*芳","¥120,000","经营贷","786",{"t":"已通过","tone":"ok"}],["JR20261202039","赵*强","¥50,000","消费贷","612",{"t":"风控拦截","tone":"down"}],["JR20261202038","陈*丽","¥20,000","消费贷","724",{"t":"已放款","tone":"ok"}],["JR20261202037","周*军","¥200,000","经营贷","806",{"t":"已放款","tone":"ok"}]]}},{"title":"申请审批","sub":"待审 14 笔 · 合计 86.2 万元","kpis":[{"label":"待审批","value":"14","unit":"笔","delta":"平均等待 26 分钟","tone":"warn"},{"label":"今日通过","value":"28","unit":"笔"},{"label":"今日拒绝","value":"13","unit":"笔"},{"label":"待补材料","value":"5","unit":"笔"}],"table":{"title":"审批队列","note":"按提交时间","cols":["申请号","客户","申请金额","产品","收入证明","状态"],"rows":[["JR20261202042","张*华","¥80,000","经营贷","已上传",{"t":"待审批","tone":"warn"}],["JR20261202041","李*明","¥30,000","消费贷","已上传",{"t":"待审批","tone":"warn"}],["JR20261202036","孙*燕","¥60,000","消费贷","待补充",{"t":"待补材料","tone":"warn"}],["JR20261202035","吴*涛","¥150,000","经营贷","已上传",{"t":"待审批","tone":"warn"}],["JR20261202034","郑*红","¥25,000","消费贷","已上传",{"t":"已通过","tone":"ok"}],["JR20261202033","何*斌","¥90,000","经营贷","已上传",{"t":"已拒绝","tone":"mute"}]]}},{"title":"风控名单","sub":"命中规则 36 条 · 黑名单 128 人","kpis":[{"label":"黑名单","value":"128","unit":"人"},{"label":"灰名单","value":"246","unit":"人"},{"label":"今日命中","value":"3","unit":"笔","delta":"多头借贷 2 笔","tone":"warn"},{"label":"规则数","value":"26","unit":"条"}],"table":{"title":"命中记录","note":"近 24 小时","cols":["客户","命中规则","风险等级","关联次数","处置","时间"],"rows":[["赵*强","多头借贷 ≥3 家",{"t":"高","tone":"down"},"4","拒绝","11:02"],["钱*峰","设备指纹异常",{"t":"中","tone":"warn"},"2","人工复核","10:38"],["孙*燕","收入证明缺失",{"t":"中","tone":"warn"},"1","补充材料","10:12"],["周*军","历史逾期 1 次",{"t":"低","tone":"mute"},"1","通过","09:46"],["吴*涛","异地申请",{"t":"低","tone":"mute"},"1","通过","09:20"],["郑*红","征信查询频繁",{"t":"中","tone":"warn"},"6","人工复核","08:54"]]}},{"title":"还款监控","sub":"在贷 1,286 笔 · 逾期 16 笔","kpis":[{"label":"在贷笔数","value":"1,286","unit":"笔"},{"label":"本月应还","value":"1,842","unit":"万元"},{"label":"已还","value":"1,726","unit":"万元","delta":"回收率 93.7%","tone":"up"},{"label":"逾期","value":"16","unit":"笔","delta":"金额 32.6 万","tone":"down"}],"table":{"title":"逾期明细","note":"按逾期天数","cols":["客户","产品","逾期天数","逾期金额","催收状态","负责人"],"rows":[["刘*军","经营贷","3 天","¥28,000",{"t":"催收中","tone":"warn"},"王催收"],["陈*华","消费贷","2 天","¥12,600",{"t":"催收中","tone":"warn"},"李催收"],["杨*丽","消费贷","1 天","¥8,400",{"t":"已联系","tone":"brand"},"王催收"],["黄*斌","经营贷","1 天","¥56,000",{"t":"已联系","tone":"brand"},"李催收"],["徐*芳","消费贷","1 天","¥6,200",{"t":"已还款","tone":"ok"},"王催收"],["马*涛","消费贷","1 天","¥9,800",{"t":"已还款","tone":"ok"},"李催收"]]}}]}</script>
-<script src="../assets/demo.js"></script>
+<div class="demo-gate" id="demo-login-gate" style="--demo-brand:#C9A227">
+  <div class="demo-gate-card">
+    <div class="demo-gate-brand"><i>FIN</i>心飞金融 · 管理后台</div>
+    <h1>登录演示环境</h1>
+    <p>演示站需要先登录，账号密码已预填，直接点「立即登录」进入。</p>
+    <label class="field"><span>账号</span><input id="demo-gate-user" value="admin" autocomplete="username"></label>
+    <label class="field"><span>密码</span><input id="demo-gate-pass" type="password" value="123456" autocomplete="current-password"></label>
+    <button id="demo-gate-btn" type="button">立即登录</button>
+    <div class="err" id="demo-gate-err"></div>
+    <p class="note">演示环境 · 心飞软件；数据全部本地虚构，不写入任何后端。</p>
+  </div>
+</div>
+<script>
+(function () {
+  var KEY = 'xfjr:admin:authed';
+  var gate = document.getElementById('demo-login-gate');
+  function load() {
+    if (document.getElementById('demo-app-js')) return;
+    var s = document.createElement('script');
+    s.id = 'demo-app-js';
+    s.src = '../assets/demo.js';
+    document.body.appendChild(s);
+  }
+  function login() {
+    var u = document.getElementById('demo-gate-user').value.trim();
+    var p = document.getElementById('demo-gate-pass').value;
+    if (u === 'admin' && p === '123456') {
+      sessionStorage.setItem(KEY, '1');
+      gate.style.display = 'none';
+      load();
+      return;
+    }
+    document.getElementById('demo-gate-err').textContent = '账号或密码不对，演示账号 admin / 123456';
+  }
+  document.getElementById('demo-gate-btn').addEventListener('click', login);
+  gate.addEventListener('keydown', function (e) { if (e.key === 'Enter') login(); });
+  if (sessionStorage.getItem(KEY) === '1') { gate.style.display = 'none'; load(); }
+})();
+</script>
 </body>
 </html>

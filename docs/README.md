@@ -8,7 +8,7 @@
 |---|---|
 | 源码（Gitee） | <https://gitee.com/itxinfei/xfjr> |
 | 发行版 | <https://gitee.com/itxinfei/xfjr/releases>（当前 v3.0.0） |
-| 项目官网 | <https://itxinfei.github.io/xfjr/>（GitHub Pages · 海外稳）<br>Cloudflare Pages · 项目名 `xfjr`（域名部署后回填） |
+| 项目官网 | <https://itxinfei.github.io/xfjr/> · <https://itxinfei-xfjr.pages.dev/xfjr/> |
 | API 文档 | <https://itxinfei.github.io/xfjr/api.html> |
 | 文档站 | <https://itxinfei.github.io/xfjr/doc.html> |
 

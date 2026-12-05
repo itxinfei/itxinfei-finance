@@ -87,5 +87,8 @@
   ],
   "uni-app": {
     "scripts": {}
+  },
+  "engines": {
+    "node": ">=14.21.3 <15"
   }
 }

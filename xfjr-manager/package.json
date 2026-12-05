@@ -35,7 +35,8 @@
     "vite-plugin-svg-icons": "^2.0.1"
   },
   "engines": {
-    "node": ">=18.0.0"
+    "node": ">=24.16.0",
+    "npm": ">=11.0.0"
   },
   "browserslist": [
     "> 1%",

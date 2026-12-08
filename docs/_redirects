@@ -1,8 +1,8 @@
 # Cloudflare Pages 路径前缀映射（GitHub Pages 自带 /xfjr/，CF 站点根无前缀）
 # 顺序敏感：以下两条必须在其他规则之前，首条命中即生效。
-/xfjr        /xfjr/        301
-
 /xfjr/       /            200
+
+/xfjr        /xfjr/      301
 /xfjr/*      /:splat       200
 
 # 心飞金融 · 站点重定向表（Cloudflare Pages / GitHub Pages 共用一份产物）
@@ -24,4 +24,3 @@
 # ---- 旧站点路径 ----
 /site                       /index.html   302
 /doc                        /doc.html     302
-

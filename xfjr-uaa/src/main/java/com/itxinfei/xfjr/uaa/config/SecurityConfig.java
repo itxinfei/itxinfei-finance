@@ -13,10 +13,9 @@ import org.springframework.security.config.annotation.web.configuration.EnableWe
 import org.springframework.security.oauth2.core.OAuth2Token;
 import org.springframework.security.config.annotation.web.configurers.oauth2.server.authorization.OAuth2AuthorizationServerConfigurer;
 import org.springframework.security.oauth2.server.authorization.OAuth2AuthorizationService;
+import org.springframework.security.oauth2.server.authorization.settings.AuthorizationServerSettings;
 import org.springframework.security.oauth2.server.authorization.token.OAuth2TokenGenerator;
 import org.springframework.security.web.SecurityFilterChain;
-import org.springframework.security.web.servlet.util.matcher.PathPatternRequestMatcher;
-import org.springframework.security.web.util.matcher.RequestMatcher;
 import org.springframework.security.web.authentication.LoginUrlAuthenticationEntryPoint;
 import org.springframework.security.web.util.matcher.MediaTypeRequestMatcher;
 
@@ -53,9 +52,10 @@ public class SecurityConfig {
     public PasswordGrantAuthenticationProvider passwordGrantAuthenticationProvider(
             OAuth2TokenGenerator<? extends OAuth2Token> tokenGenerator,
             OAuth2AuthorizationService authorizationService,
+            AuthorizationServerSettings authorizationServerSettings,
             IntegrationUserDetailsAuthenticationProvider integrationUserDetailsAuthenticationProvider) {
         return new PasswordGrantAuthenticationProvider(
-                integrationUserDetailsAuthenticationProvider, tokenGenerator, authorizationService);
+                integrationUserDetailsAuthenticationProvider, tokenGenerator, authorizationService, authorizationServerSettings);
     }
 
     @Bean
@@ -82,7 +82,8 @@ public class SecurityConfig {
 
         // 授权服务器协议端点前缀（SAS 默认全部挂在 /oauth2 下）：匿名可达 + 关闭 CSRF。
         // 客户端身份由 OAuth2ClientAuthenticationFilter 校验，不依赖表单登录。
-        String[] endpointPrefixes = {"/oauth2/**", "/userinfo", "/connect/register"};
+        // /error 必须放行：后端异常转发到错误页时若被登录入口拦截会返回 302，掩盖真实错误。
+        String[] endpointPrefixes = {"/oauth2/**", "/userinfo", "/connect/register", "/error"};
 
         http.csrf(csrf -> csrf.ignoringRequestMatchers(endpointPrefixes));
 

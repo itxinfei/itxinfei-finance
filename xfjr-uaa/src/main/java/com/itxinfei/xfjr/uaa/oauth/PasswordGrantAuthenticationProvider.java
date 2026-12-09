@@ -14,6 +14,7 @@ import org.springframework.security.oauth2.core.OAuth2Error;
 import org.springframework.security.oauth2.core.OAuth2ErrorCodes;
 import org.springframework.security.oauth2.core.OAuth2RefreshToken;
 import org.springframework.security.oauth2.core.OAuth2Token;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.security.oauth2.server.authorization.OAuth2Authorization;
 import org.springframework.security.oauth2.server.authorization.OAuth2AuthorizationService;
 import org.springframework.security.oauth2.server.authorization.OAuth2TokenType;
@@ -21,6 +22,9 @@ import org.springframework.security.oauth2.server.authorization.authentication.O
 import org.springframework.security.oauth2.server.authorization.authentication.OAuth2ClientAuthenticationToken;
 import org.springframework.security.oauth2.server.authorization.authentication.OAuth2AuthorizationGrantAuthenticationToken;
 import org.springframework.security.oauth2.server.authorization.client.RegisteredClient;
+import org.springframework.security.oauth2.server.authorization.context.AuthorizationServerContext;
+import org.springframework.security.oauth2.server.authorization.context.AuthorizationServerContextHolder;
+import org.springframework.security.oauth2.server.authorization.settings.AuthorizationServerSettings;
 import org.springframework.security.oauth2.server.authorization.token.DefaultOAuth2TokenContext;
 import org.springframework.security.oauth2.server.authorization.token.OAuth2TokenContext;
 import org.springframework.security.oauth2.server.authorization.token.OAuth2TokenGenerator;
@@ -70,13 +74,20 @@ public class PasswordGrantAuthenticationProvider implements AuthenticationProvid
      */
     private final OAuth2AuthorizationService authorizationService;
 
+    /**
+     * 授权服务器设置（issuer 等），用于构建令牌上下文
+     */
+    private final AuthorizationServerSettings authorizationServerSettings;
+
     @Autowired
     public PasswordGrantAuthenticationProvider(AuthenticationProvider userAuthenticationProvider,
                                                OAuth2TokenGenerator<? extends OAuth2Token> tokenGenerator,
-                                               OAuth2AuthorizationService authorizationService) {
+                                               OAuth2AuthorizationService authorizationService,
+                                               AuthorizationServerSettings authorizationServerSettings) {
         this.userAuthenticationProvider = userAuthenticationProvider;
         this.tokenGenerator = tokenGenerator;
         this.authorizationService = authorizationService;
+        this.authorizationServerSettings = authorizationServerSettings;
     }
 
     @Override
@@ -124,8 +135,11 @@ public class PasswordGrantAuthenticationProvider implements AuthenticationProvid
                 .attribute(Principal.class.getName(), userAuthentication);
 
         // 5. 生成访问令牌
-        OAuth2AccessToken accessToken = (OAuth2AccessToken) generateToken(registeredClient, userAuthentication,
+        // SAS 7.x 配置 JwtEncoder 后，tokenGenerator 对 ACCESS_TOKEN 产出的是 Jwt（实现 OAuth2Token 但不实现
+        // OAuth2AccessToken），需包装为不透明 bearer 形态供响应与授权记录使用，否则强转会 ClassCastException。
+        OAuth2Token generatedAccessToken = generateToken(registeredClient, userAuthentication,
                 authorizedScopes, OAuth2TokenType.ACCESS_TOKEN, authorizationBuilder.build());
+        OAuth2AccessToken accessToken = toOAuth2AccessToken(generatedAccessToken);
         if (accessToken == null) {
             throw new OAuth2AuthenticationException(new OAuth2Error(
                     OAuth2ErrorCodes.SERVER_ERROR, "访问令牌生成失败", null));
@@ -160,6 +174,31 @@ public class PasswordGrantAuthenticationProvider implements AuthenticationProvid
     }
 
     /**
+     * 将生成的访问令牌统一转为 {@link OAuth2AccessToken}。
+     *
+     * <p>SAS 7.x 的 {@code OAuth2TokenGenerator} 在配置了 {@code JwtEncoder} 时会直接返回 {@link Jwt}，
+     * 而 {@code OAuth2Authorization.Builder#accessToken} 只接受 {@code OAuth2AccessToken}，
+     * 因此这里把 JWT 的取值与生效区间包装成不透明 bearer 令牌（响应内容一致）。
+     *
+     * @param generatedToken 令牌生成器产出
+     * @return 可写入授权记录的访问令牌，产出为空时返回 {@code null}
+     */
+    private OAuth2AccessToken toOAuth2AccessToken(OAuth2Token generatedToken) {
+        if (generatedToken == null) {
+            return null;
+        }
+        if (generatedToken instanceof OAuth2AccessToken oAuth2AccessToken) {
+            return oAuth2AccessToken;
+        }
+        if (generatedToken instanceof Jwt jwt) {
+            return new OAuth2AccessToken(OAuth2AccessToken.TokenType.BEARER, jwt.getTokenValue(),
+                    jwt.getIssuedAt(), jwt.getExpiresAt());
+        }
+        log.warn("不支持的访问令牌类型: {}", generatedToken.getClass().getName());
+        return null;
+    }
+
+    /**
      * 生成指定类型的令牌
      *
      * @param registeredClient   注册客户端
@@ -181,8 +220,34 @@ public class PasswordGrantAuthenticationProvider implements AuthenticationProvid
                 .authorizedScopes(authorizedScopes)
                 .tokenType(tokenType)
                 .authorizationGrantType(PasswordGrantAuthenticationConverter.PASSWORD_GRANT_TYPE)
+                // SAS 7.x 的 JwtGenerator 强制要求 authorizationServerContext（内含 issuer），否则报错
+                .authorizationServerContext(resolveAuthorizationServerContext())
                 .build();
         return this.tokenGenerator.generate(tokenContext);
+    }
+
+    /**
+     * 解析授权服务器上下文。
+     *
+     * <p>SAS 7.x 不再从令牌端点隐式传递上下文，而是通过 {@link AuthorizationServerContextHolder}
+     * 的 ThreadLocal 持有；自定义授权提供者自行生成令牌时拿不到就需回退到 {@link AuthorizationServerSettings}。
+     */
+    private AuthorizationServerContext resolveAuthorizationServerContext() {
+        AuthorizationServerContext context = AuthorizationServerContextHolder.getContext();
+        if (context != null) {
+            return context;
+        }
+        return new AuthorizationServerContext() {
+            @Override
+            public String getIssuer() {
+                return authorizationServerSettings.getIssuer();
+            }
+
+            @Override
+            public AuthorizationServerSettings getAuthorizationServerSettings() {
+                return authorizationServerSettings;
+            }
+        };
     }
 
     /**

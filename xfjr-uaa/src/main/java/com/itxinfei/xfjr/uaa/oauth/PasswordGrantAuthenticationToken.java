@@ -63,14 +63,17 @@ public class PasswordGrantAuthenticationToken extends OAuth2AuthorizationGrantAu
         return password;
     }
 
+    // 注意：不得覆盖父类的 getPrincipal()。
+    // SAS 的 OAuth2AuthorizationGrantAuthenticationToken#getPrincipal() 返回的是已认证的客户端主体，
+    // PasswordGrantAuthenticationProvider 依赖它拿到 RegisteredClient；若在此返回 username（String）会引发 ClassCastException。
+    // 用户名/密码请统一使用 getUsername()/getPassword() 获取。
+
+    /**
+     * 凭证即密码：用户认证提供者从 {@code Authentication#getCredentials()} 取明文密码去账户服务校验。
+     */
     @Override
     public Object getCredentials() {
         return password;
-    }
-
-    @Override
-    public Object getPrincipal() {
-        return username;
     }
 
     @Override

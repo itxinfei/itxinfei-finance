@@ -11,6 +11,7 @@ import com.itxinfei.xfjr.account.mapper.AccountMapper;
 import com.itxinfei.xfjr.common.domain.PageVO;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.DuplicateKeyException;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.oauth2.jwt.Jwt;
@@ -60,7 +61,19 @@ public class AccountFlowServiceImpl implements AccountFlowService {
         flow.setBizNo(bizNo);
         flow.setRemark(remark);
         flow.setCreateDate(LocalDateTime.now());
-        accountFlowMapper.insert(flow);
+        try {
+            accountFlowMapper.insert(flow);
+        } catch (DuplicateKeyException e) {
+            // 并发幂等：通知线程与 HTTP 线程可能同时写同一 bizNo，
+            // 后到的一方不再报错，仅在快照缺失时补写 BALANCE_AFTER。
+            if (balanceAfter != null) {
+                accountFlowMapper.update(null, Wrappers.<AccountFlow>lambdaUpdate()
+                        .eq(AccountFlow::getBizNo, bizNo)
+                        .isNull(AccountFlow::getBalanceAfter)
+                        .set(AccountFlow::getBalanceAfter, balanceAfter));
+            }
+            log.info("账变流水已存在（并发写入），幂等处理 bizNo={}", bizNo);
+        }
     }
 
     @Override

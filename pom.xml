@@ -208,6 +208,15 @@
                 <groupId>org.apache.rocketmq</groupId>
                 <artifactId>rocketmq-spring-boot-starter</artifactId>
                 <version>${rocketmq.version}</version>
+                <!-- rocketmq-common 传递引入 opentelemetry-exporter-otlp(1.55) → okhttp-jvm 5.x，
+                     与项目锁定的 okhttp 4.12 冲突（运行期 NoSuchMethodError: okio.Okio.socket）；
+                     该导出器仅用于 MQ SDK 遥测，排除不影响消息收发 -->
+                <exclusions>
+                    <exclusion>
+                        <groupId>io.opentelemetry</groupId>
+                        <artifactId>opentelemetry-exporter-otlp</artifactId>
+                    </exclusion>
+                </exclusions>
             </dependency>
 
             <!-- HTTP 客户端 -->

@@ -103,8 +103,11 @@ public class FundServiceImpl implements FundService {
         if (result.isSuccess()) {
             record.setCallbackStatus(FundConstants.STATUS_SUCCESS);
             rechargeRecordMapper.updateById(record);
+            // 余额快照以存管末笔变动后余额为准（FR-106 AC2）；查询失败时允许为空，由对账补偿兜底
+            DepositoryClient.Balance after = depositoryClient.queryBalance(profile.getUserNo());
             recordFlow(account.getId(), FundConstants.BIZ_TYPE_RECHARGE, amount,
-                    FundConstants.DIRECTION_IN, null, requestNo);
+                    FundConstants.DIRECTION_IN,
+                    after == null ? null : after.getBalance(), requestNo);
         } else {
             record.setCallbackStatus(FundConstants.STATUS_FAIL);
             record.setRemark(result.getMessage());

@@ -49,6 +49,16 @@ public class FundNotifyServiceImpl implements FundNotifyService {
             log.warn("存管通知报文解析失败：{}", jsonMessage);
             return;
         }
+        // 兼容存管两种报文形态：直发业务 JSON；或 rocketmq-spring 的 Message 包装
+        // （body 为 {"payload":"{...}","headers":{...}}）。包装形态下 requestNo 在内层 payload。
+        if (message.getString("requestNo") == null && StringUtils.hasText(message.getString("payload"))) {
+            try {
+                message = JSON.parseObject(message.getString("payload"));
+            } catch (Exception e) {
+                log.warn("存管通知内层 payload 解析失败：{}", jsonMessage);
+                return;
+            }
+        }
         String requestNo = message.getString("requestNo");
         if (!StringUtils.hasText(requestNo)) {
             log.warn("存管通知缺少请求流水号，忽略：{}", jsonMessage);

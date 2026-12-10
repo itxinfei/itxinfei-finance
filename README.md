@@ -8,7 +8,7 @@
 
 <p align="center">
   <a href="https://gitee.com/itxinfei/xfjr/stargazers"><img src="https://gitee.com/itxinfei/xfjr/badge/star.svg?theme=gvp" alt="gitee star"></a>
-  <a href="https://github.com/itxinfei/xfjr/stargazers"><img src="https://img.shields.io/github/stars/itxinfei/xfjr?style=flat" alt="github stars"></a>
+  <a href="https://github.com/itxinfei/itxinfei-finance/stargazers"><img src="https://img.shields.io/github/stars/itxinfei/xfjr?style=flat" alt="github stars"></a>
   <a href="https://itxinfei.github.io/xfjr/"><img src="https://img.shields.io/badge/官网-项目主页-2B2F36" alt="site"></a>
   <a href="https://gitee.com/itxinfei/xfjr/releases"><img src="https://img.shields.io/badge/发行版-v3.0.0-F74346" alt="release"></a>
 </p>

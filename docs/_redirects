@@ -5,6 +5,12 @@
 /xfjr        /xfjr/      301
 /xfjr/*      /:splat       200
 
+# 仓库改名后的新前缀（GitHub Pages 原生路径），CF 侧重写到根
+/itxinfei-finance/       /            200
+
+/itxinfei-finance        /itxinfei-finance/      301
+/itxinfei-finance/*      /:splat       200
+
 # 心飞金融 · 站点重定向表（Cloudflare Pages / GitHub Pages 共用一份产物）
 #
 # 白名单外的需求、规划与内部资料一律 302 回官网首页：链接失效，正文取不到。

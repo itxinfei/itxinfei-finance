@@ -74,7 +74,7 @@
 //            "disableHostCheck": true,
 //            "proxy": {
 //                "/api": {
-//                    "target": "https://mock.boxuegu.com/mock/335/uaa/oauth/token",
+//                    "target": "https://mock.itxinfei.com/mock/335/uaa/oauth/token",
 //                    "changeOrigin": true,
 //                    "secure": false,
 // 				"pathRewrite": {

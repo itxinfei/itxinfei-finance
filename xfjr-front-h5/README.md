@@ -21,7 +21,7 @@
 
 ##  MOCK
 
-- https://mock.boxuegu.com/project/335/interface/api/7056
+- https://mock.itxinfei.com/project/335/interface/api/7056
 
 ## Git
 

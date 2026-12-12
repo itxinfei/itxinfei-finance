@@ -10,8 +10,8 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
  */
 @SpringBootApplication
 @MapperScan("com.itxinfei.finance.depository.mapper")
-public class XfjrDepositoryServer {
+public class DepositoryServer {
     public static void main(String[] args) {
-        SpringApplication.run(XfjrDepositoryServer.class, args);
+        SpringApplication.run(DepositoryServer.class, args);
     }
 }

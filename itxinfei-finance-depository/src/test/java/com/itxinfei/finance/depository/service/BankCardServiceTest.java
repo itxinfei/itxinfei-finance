@@ -2,7 +2,7 @@ package com.itxinfei.finance.depository.service;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import com.itxinfei.finance.depository.XfjrDepositoryServer;
+import com.itxinfei.finance.depository.DepositoryServer;
 import com.itxinfei.finance.depository.bank.BankCardNumberGenerator;
 import com.itxinfei.finance.depository.bank.ChineseIDCardNumberGenerator;
 import com.itxinfei.finance.depository.bank.ChineseMobileNumberGenerator;
@@ -18,7 +18,7 @@ import org.springframework.test.context.ActiveProfiles;
 import java.math.BigDecimal;
 
 @ActiveProfiles("dev")
-@SpringBootTest(classes = {XfjrDepositoryServer.class})
+@SpringBootTest(classes = {DepositoryServer.class})
 public class BankCardServiceTest {
 
     private static final Logger log = LoggerFactory.getLogger(BankCardServiceTest.class);

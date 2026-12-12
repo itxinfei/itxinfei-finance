@@ -11,7 +11,7 @@
 | 二次开发 | [03-二次开发.md](./03-二次开发.md) |
 | 源码 | <https://gitee.com/itxinfei/finance> |
 | 发行版 | <https://gitee.com/itxinfei/finance/releases> |
-| 项目官网 | <https://itxinfei.github.io/itxinfei-finance/> · <https://itxinfei-xfjr.pages.dev/itxinfei-finance/> |
+| 项目官网 | <https://itxinfei.github.io/itxinfei-finance/> · <https://itxinfei-finance.pages.dev/> |
 
 ## 适用读者
 

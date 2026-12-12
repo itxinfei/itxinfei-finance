@@ -10,7 +10,7 @@
         <relativePath/>
     </parent>
     <groupId>com.itxinfei</groupId>
-    <artifactId>xfjr</artifactId>
+    <artifactId>itxinfei-finance</artifactId>
     <packaging>pom</packaging>
     <description>心飞金融</description>
     <version>1.0.0</version>
@@ -18,38 +18,38 @@
     <!--心飞金融子模块-->
     <modules>
         <!--统一账户-->
-        <module>xfjr-account</module>
+        <module>itxinfei-finance-account</module>
         <!--通用组件-->
-        <module>xfjr-common</module>
+        <module>itxinfei-finance-common</module>
         <!--API接口+各种实体类-->
-        <module>xfjr-api</module>
+        <module>itxinfei-finance-api</module>
         <!--网关服务-->
-        <module>xfjr-gateway-server</module>
+        <module>itxinfei-finance-gateway-server</module>
         <!--用户中心-->
-        <module>xfjr-consumer</module>
+        <module>itxinfei-finance-consumer</module>
         <!--统一认证-->
-        <module>xfjr-uaa</module>
+        <module>itxinfei-finance-uaa</module>
         <!--交易中心-->
-        <module>xfjr-transaction</module>
+        <module>itxinfei-finance-transaction</module>
         <!--还款服务-->
-        <module>xfjr-repayment</module>
+        <module>itxinfei-finance-repayment</module>
         <!--银行存管（外部系统模拟，独立构建部署，不在本聚合内，见 docs/存管系统说明.md）-->
         <!--存管代理-->
-        <module>xfjr-depository-agent</module>
+        <module>itxinfei-finance-depository-agent</module>
         <!--风控服务（新增）-->
-        <module>xfjr-risk</module>
+        <module>itxinfei-finance-risk</module>
         <!--对账服务（新增）-->
-        <module>xfjr-reconciliation</module>
+        <module>itxinfei-finance-reconciliation</module>
         <!--文件服务（新增）-->
-        <module>xfjr-file</module>
+        <module>itxinfei-finance-file</module>
         <!--消息服务（新增）-->
-        <module>xfjr-message</module>
+        <module>itxinfei-finance-message</module>
         <!--检索服务-->
-        <module>xfjr-content-search</module>
+        <module>itxinfei-finance-content-search</module>
         <!--统计分析服务（新增）-->
-        <module>xfjr-statistics</module>
+        <module>itxinfei-finance-statistics</module>
         <!--注册中心-->
-        <module>xfjr-discover-server</module>
+        <module>itxinfei-finance-discover-server</module>
     </modules>
 
     <properties>

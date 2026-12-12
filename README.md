@@ -2,34 +2,34 @@
   <img src="docs/brand/banner.png" alt="心飞金融 · XINFEI FINANCE" width="100%">
 </p>
 
-<h1 align="center">心飞金融 · xfjr</h1>
+<h1 align="center">心飞金融 · itxinfei-finance</h1>
 
 <h4 align="center">理财 · 借贷 · 风控 · 存管 —— 一套完整的互联网金融演示系统</h4>
 
 <p align="center">
-  <a href="https://gitee.com/itxinfei/xfjr/stargazers"><img src="https://gitee.com/itxinfei/xfjr/badge/star.svg?theme=gvp" alt="gitee star"></a>
-  <a href="https://github.com/itxinfei/itxinfei-finance/stargazers"><img src="https://img.shields.io/github/stars/itxinfei/xfjr?style=flat" alt="github stars"></a>
-  <a href="https://itxinfei.github.io/xfjr/"><img src="https://img.shields.io/badge/官网-项目主页-2B2F36" alt="site"></a>
-  <a href="https://gitee.com/itxinfei/xfjr/releases"><img src="https://img.shields.io/badge/发行版-v3.0.0-F74346" alt="release"></a>
+  <a href="https://gitee.com/itxinfei/finance/stargazers"><img src="https://gitee.com/itxinfei/finance/badge/star.svg?theme=gvp" alt="gitee star"></a>
+  <a href="https://github.com/itxinfei/itxinfei-finance/stargazers"><img src="https://img.shields.io/github/stars/itxinfei/itxinfei-finance?style=flat" alt="github stars"></a>
+  <a href="https://itxinfei.github.io/itxinfei-finance/"><img src="https://img.shields.io/badge/官网-项目主页-2B2F36" alt="site"></a>
+  <a href="https://gitee.com/itxinfei/finance/releases"><img src="https://img.shields.io/badge/发行版-v3.0.0-F74346" alt="release"></a>
 </p>
 
 <p align="center">
-  <b>GitHub Pages</b> <a href="https://itxinfei.github.io/xfjr/"><b>🌐 官网</b></a> ·
-  <a href="https://itxinfei.github.io/xfjr/demo/admin/"><b>🖥 后台演示</b></a> ·
-  <a href="https://itxinfei.github.io/xfjr/demo/h5/"><b>📱 客户端 H5</b></a>
+  <b>GitHub Pages</b> <a href="https://itxinfei.github.io/itxinfei-finance/"><b>🌐 官网</b></a> ·
+  <a href="https://itxinfei.github.io/itxinfei-finance/demo/admin/"><b>🖥 后台演示</b></a> ·
+  <a href="https://itxinfei.github.io/itxinfei-finance/demo/h5/"><b>📱 客户端 H5</b></a>
 </p>
 
 <p align="center">
-  <b>Cloudflare</b> <a href="https://itxinfei-xfjr.pages.dev/xfjr/"><b>🌐 官网</b></a> ·
-  <a href="https://itxinfei-xfjr.pages.dev/xfjr/demo/admin/"><b>🖥 后台演示</b></a> ·
-  <a href="https://itxinfei-xfjr.pages.dev/xfjr/demo/h5/"><b>📱 客户端 H5</b></a>
+  <b>Cloudflare</b> <a href="https://itxinfei-xfjr.pages.dev/itxinfei-finance/"><b>🌐 官网</b></a> ·
+  <a href="https://itxinfei-xfjr.pages.dev/itxinfei-finance/demo/admin/"><b>🖥 后台演示</b></a> ·
+  <a href="https://itxinfei-xfjr.pages.dev/itxinfei-finance/demo/h5/"><b>📱 客户端 H5</b></a>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/gitee/license/itxinfei/xfjr" alt="license">
-  <a href="https://gitee.com/itxinfei/xfjr/members"><img src="https://gitee.com/itxinfei/xfjr/badge/fork.svg?theme=gvp" alt="gitee fork"></a>
-  <img src="https://img.shields.io/github/forks/itxinfei/xfjr?style=flat" alt="github forks">
-  <img src="https://img.shields.io/github/watchers/itxinfei/xfjr?style=flat" alt="watchers">
+  <img src="https://img.shields.io/gitee/license/itxinfei/itxinfei-finance" alt="license">
+  <a href="https://gitee.com/itxinfei/finance/members"><img src="https://gitee.com/itxinfei/finance/badge/fork.svg?theme=gvp" alt="gitee fork"></a>
+  <img src="https://img.shields.io/github/forks/itxinfei/itxinfei-finance?style=flat" alt="github forks">
+  <img src="https://img.shields.io/github/watchers/itxinfei/itxinfei-finance?style=flat" alt="watchers">
 </p>
 
 <p align="center">
@@ -52,7 +52,7 @@
   <a href="#五技术选型">技术选型</a> ·
   <a href="#七快速开始">快速开始</a> ·
   <a href="#八容易踩的坑">踩坑</a> ·
-  <a href="https://gitee.com/itxinfei/xfjr/releases">版本发布</a>
+  <a href="https://gitee.com/itxinfei/finance/releases">版本发布</a>
 </p>
 
 ---
@@ -90,18 +90,18 @@
 
 | 服务 | 模块 | 端口 |
 |---|---|---|
-| 注册中心 | `xfjr-discover-server` | 53000 |
-| 网关 | `xfjr-gateway-server` | 53010 |
-| 统一认证 | `xfjr-uaa` | 53020 |
-| 统一账户 | `xfjr-account` | 53030 |
-| 用户中心 | `xfjr-consumer` | 53050 |
-| 交易中心 | `xfjr-transaction` | 53060 |
-| 存管代理 | `xfjr-depository-agent` | 53070 |
-| 还款服务 | `xfjr-repayment` | 53080 |
-| 检索服务 | `xfjr-content-search` | 54081 |
-| 银行存管（模拟，外置独立构建） | `xfjr-depository` | 55010 |
+| 注册中心 | `itxinfei-finance-discover-server` | 53000 |
+| 网关 | `itxinfei-finance-gateway-server` | 53010 |
+| 统一认证 | `itxinfei-finance-uaa` | 53020 |
+| 统一账户 | `itxinfei-finance-account` | 53030 |
+| 用户中心 | `itxinfei-finance-consumer` | 53050 |
+| 交易中心 | `itxinfei-finance-transaction` | 53060 |
+| 存管代理 | `itxinfei-finance-depository-agent` | 53070 |
+| 还款服务 | `itxinfei-finance-repayment` | 53080 |
+| 检索服务 | `itxinfei-finance-content-search` | 54081 |
+| 银行存管（模拟，外置独立构建） | `itxinfei-finance-depository` | 55010 |
 
-公共模块：`xfjr-common`、`xfjr-api`。
+公共模块：`itxinfei-finance-common`、`itxinfei-finance-api`。
 
 ## 五、技术选型
 
@@ -159,17 +159,17 @@ mysql -u root -p < docs/p2p_sql/p2p_transaction_0.sql
 mvn clean install -DskipTests
 
 # 4. 按顺序启动
-java -jar xfjr-discover-server/target/xfjr-discover-server.jar
-java -jar xfjr-uaa/target/xfjr-uaa.jar -Denv=dev -Dserver.port=53020
-java -jar xfjr-account/target/xfjr-account.jar
-java -jar xfjr-gateway-server/target/xfjr-gateway-server.jar -Denv=dev -Dserver.port=53010
+java -jar itxinfei-finance-discover-server/target/itxinfei-finance-discover-server.jar
+java -jar itxinfei-finance-uaa/target/itxinfei-finance-uaa.jar -Denv=dev -Dserver.port=53020
+java -jar itxinfei-finance-account/target/itxinfei-finance-account.jar
+java -jar itxinfei-finance-gateway-server/target/itxinfei-finance-gateway-server.jar -Denv=dev -Dserver.port=53010
 ```
 
 前端：
 
 ```bash
-cd xfjr-manager && npm install && npm run dev    # 管理后台
-cd xfjr-front-h5                                   # uni-app，用 HBuilderX 打开
+cd itxinfei-finance-manager && npm install && npm run dev    # 管理后台
+cd itxinfei-finance-front-h5                                   # uni-app，用 HBuilderX 打开
 ```
 
 ## 八、容易踩的坑
@@ -177,26 +177,26 @@ cd xfjr-front-h5                                   # uni-app，用 HBuilderX 打
 - **配置全在 Apollo** —— 不先导入配置，服务起不来，报的错还跟配置无关，容易绕远路
 - **启动顺序** —— 注册中心 → 认证 → 业务服务 → 网关，顺序错了网关会一直 503
 - **JDK 23+ 要开注解处理** —— `-proc:full`，父 POM 里已经配好，自己拆模块时注意别丢
-- **`xfjr-depository` 是外置模拟系统** —— 外部银行存管系统的模拟，已从主工程聚合中移出（根 pom 不含该 module），需先 `mvn install -pl xfjr-common` 再 `mvn install -f xfjr-depository/pom.xml` 独立构建；不注册业务 Eureka，只被存管代理经 `depository.url` 访问。详见 `docs/存管系统说明.md`
+- **`itxinfei-finance-depository` 是外置模拟系统** —— 外部银行存管系统的模拟，已从主工程聚合中移出（根 pom 不含该 module），需先 `mvn install -pl itxinfei-finance-common` 再 `mvn install -f itxinfei-finance-depository/pom.xml` 独立构建；不注册业务 Eureka，只被存管代理经 `depository.url` 访问。详见 `docs/存管系统说明.md`
 - **日志与健康检查** —— 日志在 `logs/`，健康检查走 `/actuator/health`
 
 ## 九、工程结构
 
 ```
-xfjr/
-├── xfjr-discover-server            注册中心
-├── xfjr-gateway-server             网关
-├── xfjr-uaa                统一认证
-├── xfjr-account            统一账户
-├── xfjr-consumer           用户中心
-├── xfjr-transaction        交易中心
-├── xfjr-repayment          还款
-├── xfjr-depository-agent   存管代理
-├── xfjr-content-search     检索
-├── xfjr-depository                 存管模拟
-├── xfjr-common / xfjr-api          公共组件与接口定义
-├── xfjr-manager                    管理后台（Vue 3 + Element Plus + Vite）
-├── xfjr-front-h5                   H5（uni-app）
+itxinfei-finance/
+├── itxinfei-finance-discover-server            注册中心
+├── itxinfei-finance-gateway-server             网关
+├── itxinfei-finance-uaa                统一认证
+├── itxinfei-finance-account            统一账户
+├── itxinfei-finance-consumer           用户中心
+├── itxinfei-finance-transaction        交易中心
+├── itxinfei-finance-repayment          还款
+├── itxinfei-finance-depository-agent   存管代理
+├── itxinfei-finance-content-search     检索
+├── itxinfei-finance-depository                 存管模拟
+├── itxinfei-finance-common / itxinfei-finance-api          公共组件与接口定义
+├── itxinfei-finance-manager                    管理后台（Vue 3 + Element Plus + Vite）
+├── itxinfei-finance-front-h5                   H5（uni-app）
 └── docs/                           需求文档 v4.2、重构规划 v1.2、SQL、架构图
 ```
 

@@ -1,4 +1,4 @@
-# 心飞金融（xfjr）文档站
+# 心飞金融（itxinfei-finance）文档站
 
 > 仓库 README 讲「这是什么」，这里给出线上入口与使用手册。
 
@@ -6,11 +6,11 @@
 
 | 内容 | 地址 |
 |---|---|
-| 源码（Gitee） | <https://gitee.com/itxinfei/xfjr> |
-| 发行版 | <https://gitee.com/itxinfei/xfjr/releases>（当前 v3.0.0） |
-| 项目官网 | <https://itxinfei.github.io/xfjr/> · <https://itxinfei-xfjr.pages.dev/xfjr/> |
-| API 文档 | <https://itxinfei.github.io/xfjr/api.html> |
-| 文档站 | <https://itxinfei.github.io/xfjr/doc.html> |
+| 源码（Gitee） | <https://gitee.com/itxinfei/finance> |
+| 发行版 | <https://gitee.com/itxinfei/finance/releases>（当前 v3.0.0） |
+| 项目官网 | <https://itxinfei.github.io/itxinfei-finance/> · <https://itxinfei-xfjr.pages.dev/itxinfei-finance/> |
+| API 文档 | <https://itxinfei.github.io/itxinfei-finance/api.html> |
+| 文档站 | <https://itxinfei.github.io/itxinfei-finance/doc.html> |
 
 ## 使用手册（Wiki）
 

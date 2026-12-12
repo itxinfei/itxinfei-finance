@@ -1,6 +1,6 @@
-# xfjr 设计规范（DESIGN.md）
+# itxinfei-finance 设计规范（DESIGN.md）
 
-适用范围：本仓库的静态官网（`docs/site/`）与 `xfjr-manager` 前端。目标是文档站与产品界面共用同一套 token，任何位置都不出现裸色值、裸尺寸。
+适用范围：本仓库的静态官网（`docs/site/`）与 `itxinfei-finance-manager` 前端。目标是文档站与产品界面共用同一套 token，任何位置都不出现裸色值、裸尺寸。
 
 ## 一、色彩
 
@@ -59,4 +59,4 @@
 ## 九、页面范围
 
 - `docs/site/`：官网源文件（`index.html` + `style.css` + `banner.png` + `.nojekyll` + `_redirects`）
-- `xfjr-manager/src/styles/`：管理后台 token 落地处，命名与本文件保持一致
+- `itxinfei-finance-manager/src/styles/`：管理后台 token 落地处，命名与本文件保持一致

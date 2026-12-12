@@ -1,4 +1,4 @@
-# Xinfei Finance (xfjr)
+# Xinfei Finance (itxinfei-finance)
 
 [中文](README.md) · English
 

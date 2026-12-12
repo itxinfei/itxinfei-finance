@@ -20,9 +20,9 @@
 </p>
 
 <p align="center">
-  <b>Cloudflare</b> <a href="https://itxinfei-xfjr.pages.dev/itxinfei-finance/"><b>🌐 官网</b></a> ·
-  <a href="https://itxinfei-xfjr.pages.dev/itxinfei-finance/demo/admin/"><b>🖥 后台演示</b></a> ·
-  <a href="https://itxinfei-xfjr.pages.dev/itxinfei-finance/demo/h5/"><b>📱 客户端 H5</b></a>
+  <b>Cloudflare</b> <a href="https://itxinfei-finance.pages.dev/itxinfei-finance/"><b>🌐 官网</b></a> ·
+  <a href="https://itxinfei-finance.pages.dev/itxinfei-finance/demo/admin/"><b>🖥 后台演示</b></a> ·
+  <a href="https://itxinfei-finance.pages.dev/itxinfei-finance/demo/h5/"><b>📱 客户端 H5</b></a>
 </p>
 
 <p align="center">

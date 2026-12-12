@@ -1,2 +1,2 @@
-com.itxinfei.xfjr.api.security.InternalClientAutoConfiguration
-com.itxinfei.xfjr.api.seata.SeataAutoConfiguration
+com.itxinfei.finance.api.security.InternalClientAutoConfiguration
+com.itxinfei.finance.api.seata.SeataAutoConfiguration

@@ -7,27 +7,27 @@
 <h4 align="center">理财 · 借贷 · 风控 · 存管 —— 一套完整的互联网金融演示系统</h4>
 
 <p align="center">
-  <a href="https://gitee.com/itxinfei/finance/stargazers"><img src="https://gitee.com/itxinfei/finance/badge/star.svg?theme=gvp" alt="gitee star"></a>
+  <a href="https://gitee.com/itxinfei/itxinfei-finance/stargazers"><img src="https://gitee.com/itxinfei/itxinfei-finance/badge/star.svg?theme=gvp" alt="gitee star"></a>
   <a href="https://github.com/itxinfei/itxinfei-finance/stargazers"><img src="https://img.shields.io/github/stars/itxinfei/itxinfei-finance?style=flat" alt="github stars"></a>
   <a href="https://itxinfei.github.io/itxinfei-finance/"><img src="https://img.shields.io/badge/官网-项目主页-2B2F36" alt="site"></a>
-  <a href="https://gitee.com/itxinfei/finance/releases"><img src="https://img.shields.io/badge/发行版-v3.0.0-F74346" alt="release"></a>
+  <a href="https://gitee.com/itxinfei/itxinfei-finance/releases"><img src="https://img.shields.io/badge/发行版-v3.0.0-F74346" alt="release"></a>
 </p>
 
 <p align="center">
-  <b>GitHub Pages</b> <a href="https://itxinfei.github.io/itxinfei-finance/"><b>🌐 官网</b></a> ·
+  <b>GitHub Pages</b>　<a href="https://itxinfei.github.io/itxinfei-finance/"><b>🌐 官网</b></a> ·
   <a href="https://itxinfei.github.io/itxinfei-finance/demo/admin/"><b>🖥 后台演示</b></a> ·
   <a href="https://itxinfei.github.io/itxinfei-finance/demo/h5/"><b>📱 客户端 H5</b></a>
 </p>
 
 <p align="center">
-  <b>Cloudflare</b> <a href="https://itxinfei-finance.pages.dev/itxinfei-finance/"><b>🌐 官网</b></a> ·
+  <b>Cloudflare</b>　<a href="https://itxinfei-finance.pages.dev/itxinfei-finance/"><b>🌐 官网</b></a> ·
   <a href="https://itxinfei-finance.pages.dev/itxinfei-finance/demo/admin/"><b>🖥 后台演示</b></a> ·
   <a href="https://itxinfei-finance.pages.dev/itxinfei-finance/demo/h5/"><b>📱 客户端 H5</b></a>
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/gitee/license/itxinfei/itxinfei-finance" alt="license">
-  <a href="https://gitee.com/itxinfei/finance/members"><img src="https://gitee.com/itxinfei/finance/badge/fork.svg?theme=gvp" alt="gitee fork"></a>
+  <a href="https://gitee.com/itxinfei/itxinfei-finance/members"><img src="https://gitee.com/itxinfei/itxinfei-finance/badge/fork.svg?theme=gvp" alt="gitee fork"></a>
   <img src="https://img.shields.io/github/forks/itxinfei/itxinfei-finance?style=flat" alt="github forks">
   <img src="https://img.shields.io/github/watchers/itxinfei/itxinfei-finance?style=flat" alt="watchers">
 </p>
@@ -52,7 +52,7 @@
   <a href="#五技术选型">技术选型</a> ·
   <a href="#七快速开始">快速开始</a> ·
   <a href="#八容易踩的坑">踩坑</a> ·
-  <a href="https://gitee.com/itxinfei/finance/releases">版本发布</a>
+  <a href="https://gitee.com/itxinfei/itxinfei-finance/releases">版本发布</a>
 </p>
 
 ---

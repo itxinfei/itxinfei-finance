@@ -22,7 +22,7 @@
 
 ```bash
 # clone the project
-git clone https://gitee.com/itxinfei/finance
+git clone https://gitee.com/itxinfei/itxinfei-finance
 
 # install dependency
 npm install

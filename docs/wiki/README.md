@@ -9,8 +9,8 @@
 | 30 分钟跑起来 | [01-快速开始.md](./01-快速开始.md) |
 | 部署与运维 | [02-部署与运维.md](./02-部署与运维.md) |
 | 二次开发 | [03-二次开发.md](./03-二次开发.md) |
-| 源码 | <https://gitee.com/itxinfei/finance> |
-| 发行版 | <https://gitee.com/itxinfei/finance/releases> |
+| 源码 | <https://gitee.com/itxinfei/itxinfei-finance> |
+| 发行版 | <https://gitee.com/itxinfei/itxinfei-finance/releases> |
 | 项目官网 | <https://itxinfei.github.io/itxinfei-finance/> · <https://itxinfei-finance.pages.dev/> |
 
 ## 适用读者

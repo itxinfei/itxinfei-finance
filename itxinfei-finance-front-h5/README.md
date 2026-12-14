@@ -25,7 +25,7 @@
 
 ## Git
 
-- https://gitee.com/itxinfei/finance
+- https://gitee.com/itxinfei/itxinfei-finance
 
 ## 原型
 - 原型设计稿：早期 Axure 稿，未随仓库提供

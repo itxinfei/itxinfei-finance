@@ -20,9 +20,9 @@
 </p>
 
 <p align="center">
-  <b>Cloudflare</b>　<a href="https://itxinfei-finance.pages.dev/itxinfei-finance/"><b>🌐 官网</b></a> ·
-  <a href="https://itxinfei-finance.pages.dev/itxinfei-finance/demo/admin/"><b>🖥 后台演示</b></a> ·
-  <a href="https://itxinfei-finance.pages.dev/itxinfei-finance/demo/h5/"><b>📱 客户端 H5</b></a>
+  <b>Cloudflare</b>　<a href="https://itxinfei-finance.pages.dev/"><b>🌐 官网</b></a> ·
+  <a href="https://itxinfei-finance.pages.dev/demo/admin/"><b>🖥 后台演示</b></a> ·
+  <a href="https://itxinfei-finance.pages.dev/demo/h5/"><b>📱 客户端 H5</b></a>
 </p>
 
 <p align="center">
@@ -62,6 +62,16 @@
 ## 一、这是什么
 
 理财、借贷、风控、存管四个域凑成一套互联网金融演示系统。技术上练的是分布式事务、分库分表、服务编排这几件事；业务上还原的是那个已经退场的 P2P 时代。
+
+## 60 秒看懂：痛点 → 系统怎么解
+
+| 你关心的 | 心飞金融怎么解 |
+| --- | --- |
+| 资金链路涉及多服务，一致性难保证 | Seata AT 模式 + RocketMQ 事务消息保证分布式事务 |
+| 交易量大、单库扛不住 | ShardingSphere JDBC 做分库分表 |
+| 规则（限流/熔断）改一次要发版 | Sentinel 规则由 Apollo 配置中心热下发 |
+| 定时任务多实例重复跑 | ShedLock 做分布式调度锁 |
+| 想练一套完整金融微服务 | 理财/借贷/风控/存管四域齐全，网关统一收口 |
 
 ## 二、这个项目在练什么
 
@@ -123,6 +133,15 @@
 | 前端 | 管理后台 Vue 3 + Element Plus + Vite；移动端 uni-app |
 
 架构图上没有画，因为画了也只是一个服务列表的复述——真正的信息是上面那张表和下面的库表拆分，看图不如看表。
+
+## 关键数字
+
+以下数字来自本 README 技术选型表，可核对（版本/结构统计，非压测数据）：
+
+- **4** 个业务域（理财 / 借贷 / 风控 / 存管）
+- 技术栈 **JDK 25 / Spring Boot 4.0.10 / Spring Cloud 2025.1.1**
+- **14** 项中间件与框架（Eureka、Gateway、Sentinel、Seata、RocketMQ、ShardingSphere、Apollo、ES 等）
+- 分库分表用 **ShardingSphere 5.5.3**，分布式事务用 **Seata 2.6**
 
 ## 六、数据库
 
@@ -199,6 +218,13 @@ itxinfei-finance/
 ├── itxinfei-finance-front-h5                   H5（uni-app）
 └── docs/                           需求文档 v4.2、重构规划 v1.2、SQL、架构图
 ```
+
+## 边界与限制
+
+- 这是还原 P2P 时代的**技术演示系统**，业务模式已退场，不构成任何投资或放贷建议。
+- 未附压测报告与性能数字；上文数字是版本与结构统计，不是性能数据。
+- 配置中心（Apollo）、注册中心等需自行部署，仓库不含生产凭据与密钥。
+- 项目用于学习分布式金融技术栈，生产部署前需自行完成安全审计与合规评估。
 
 ## 十、开源协议
 

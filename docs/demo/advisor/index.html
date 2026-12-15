@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>心飞金融 · 顾问端 演示</title>
+<meta name="description" content="心飞金融 顾问端 演示环境，数据为本地虚构。">
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="../assets/demo.css">
+<script src="../assets/gate/demo-gate.js" data-demo-project="itxinfei-finance" data-demo-title="心飞金融 · 顾问端" data-demo-code="itxinfei" data-demo-qrcode="../assets/gate/qrcode.jpg" data-demo-mp-name="心飞为你飞" data-demo-login="login.html"></script>
+</head>
+<body>
+<div id="app"></div>
+<script id="demo-data" type="application/json">{"name":"心飞金融","menu":["我的客户","产品与额度"],"subtitle":"顾问工作台 · 演示","views":[{"kpis":[{"unit":"户","value":"42","label":"我的客户"},{"unit":"户","value":"8","label":"今日跟进"},{"unit":"笔","value":"6","label":"待放款"},{"unit":"万","value":"286","label":"本月成交"}],"chart":{"bars":[{"v":12,"l":"周三"},{"v":16,"l":"周四"},{"v":18,"l":"周五"},{"v":6,"l":"周六"},{"v":4,"l":"周日"},{"v":14,"l":"周一"},{"v":8,"l":"今日"}],"note":"单位：次","title":"近 7 日跟进量"},"lines":{"note":"按紧急度","title":"待跟进","items":[{"meta":"缺近 3 个月流水","time":"11:20","title":"李伟 · 补件提醒"},{"meta":"今天 15:00 · 网点 2","time":"10:52","title":"王芳 · 面签预约"},{"meta":"申请 30 万 → 20 万","time":"10:20","title":"赵磊 · 额度复议"},{"meta":"已到账 · 待回访","time":"09:40","title":"陈静 · 放款到账确认"},{"meta":"二次回拨建议 18:00","time":"昨天","title":"周涛 · 首访未接通"}]},"title":"我的客户","sub":"顾问：张敏 · 在建 42 户"},{"kpis":[{"unit":"个","value":"6","label":"在售产品"},{"unit":"%","value":"62","label":"平均通过率"},{"delta":"需补充材料","unit":"笔","value":"2","label":"待复议","tone":"warn"}],"table":{"rows":[["李伟","经营贷","30 万","待补件",{"t":"需跟进","tone":"warn"}],["王芳","消费贷","12 万","待面签",{"t":"需跟进","tone":"warn"}],["赵磊","经营贷","30 万","额度复议",{"t":"需复议","tone":"warn"}],["陈静","消费贷","8 万","已放款",{"t":"已成交","tone":"ok"}],["周涛","抵押贷","80 万","初审通过",{"t":"正常","tone":"ok"}],["吴倩","消费贷","5 万","已签约",{"t":"正常","tone":"ok"}],["郑强","经营贷","50 万","材料准备",{"t":"正常","tone":"ok"}],["孙丽","消费贷","15 万","已放款",{"t":"已成交","tone":"ok"}]],"note":"按阶段","title":"客户进度","cols":["客户","产品","金额","阶段","状态"]},"title":"产品与额度","sub":"可推荐优先"}],"updated":"数据截至 12-15 12:35","glyph":"ADV","module":"顾问工作台","brand":"#F74346","mode":"admin","project":"itxinfei-finance"}</script>
+<script>(function(){if(document.getElementById('demo-data')&&!document.getElementById('demo-app-js')){var s=document.createElement('script');s.id='demo-app-js';s.src="../assets/demo.js";document.body.appendChild(s);}})();</script>
+</body></html>

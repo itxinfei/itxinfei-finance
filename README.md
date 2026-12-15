@@ -219,6 +219,34 @@ itxinfei-finance/
 └── docs/                           需求文档 v4.2、重构规划 v1.2、SQL、架构图
 ```
 
+## 界面截图
+
+> 以下为仓库自带在线演示站（`docs/demo/`，静态演示数据，不对接真实后端）的真实运行截图，2026-12-15 用 Chrome 实拍，未做修饰。
+
+<div align="center">
+<img src="docs/screenshots/demo-admin-01.png" alt="管理后台 · 工作台" width="100%">
+</div>
+
+<p align="center"><sub>管理后台 · 工作台</sub></p>
+
+<div align="center">
+<img src="docs/screenshots/demo-admin-02.png" alt="管理后台 · 申请审批" width="100%">
+</div>
+
+<p align="center"><sub>管理后台 · 申请审批</sub></p>
+
+<div align="center">
+<img src="docs/screenshots/demo-admin-03.png" alt="管理后台 · 风控名单" width="100%">
+</div>
+
+<p align="center"><sub>管理后台 · 风控名单</sub></p>
+
+<div align="center">
+<img src="docs/screenshots/demo-admin-04.png" alt="管理后台 · 还款监控" width="100%">
+</div>
+
+<p align="center"><sub>管理后台 · 还款监控</sub></p>
+
 ## 边界与限制
 
 - 这是还原 P2P 时代的**技术演示系统**，业务模式已退场，不构成任何投资或放贷建议。

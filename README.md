@@ -1,49 +1,50 @@
-<p align="center">
-  <img src="docs/brand/banner.png" alt="心飞金融 · XINFEI FINANCE" width="100%">
-</p>
+<p align="center"><img src="docs/brand/banner.png" alt="心飞金融 · ITXINFEI FINANCE" width="100%"/></p>
 
-<h1 align="center">心飞金融 · itxinfei-finance</h1>
-
-<h4 align="center">理财 · 借贷 · 风控 · 存管 —— 一套完整的互联网金融演示系统</h4>
+<h1 align="center">心飞金融</h1>
 
 <p align="center">
-  <a href="https://gitee.com/itxinfei/itxinfei-finance/stargazers"><img src="https://gitee.com/itxinfei/itxinfei-finance/badge/star.svg?theme=gvp" alt="gitee star"></a>
-  <a href="https://github.com/itxinfei/itxinfei-finance/stargazers"><img src="https://img.shields.io/github/stars/itxinfei/itxinfei-finance?style=flat" alt="github stars"></a>
-  <a href="https://itxinfei.github.io/itxinfei-finance/"><img src="https://img.shields.io/badge/官网-项目主页-2B2F36" alt="site"></a>
-  <a href="https://gitee.com/itxinfei/itxinfei-finance/releases"><img src="https://img.shields.io/badge/发行版-v3.0.0-F74346" alt="release"></a>
+  <b>理财 · 借贷 · 风控 · 存管四域一体的互联网金融演示系统</b><br/>
+  练分布式事务、分库分表与服务编排；P2P 业务仅用于还原技术场景，不接入真实资金、不提供任何金融产品
 </p>
 
 <p align="center">
-  <b>GitHub Pages</b>　<a href="https://itxinfei.github.io/itxinfei-finance/"><b>🌐 官网</b></a> ·
+  <b>GitHub Pages</b>　
+  <a href="https://itxinfei.github.io/itxinfei-finance/"><b>🌐 官网</b></a> ·
   <a href="https://itxinfei.github.io/itxinfei-finance/demo/admin/"><b>🖥 后台演示</b></a> ·
-  <a href="https://itxinfei.github.io/itxinfei-finance/demo/h5/"><b>📱 客户端 H5</b></a>
+  <a href="https://itxinfei.github.io/itxinfei-finance/demo/h5/"><b>📱 客户端 H5</b></a> ·
+  <a href="https://itxinfei.github.io/itxinfei-finance/demo/advisor/"><b>👔 顾问端</b></a>
 </p>
 
 <p align="center">
-  <b>Cloudflare</b>　<a href="https://itxinfei-finance.pages.dev/"><b>🌐 官网</b></a> ·
+  <b>Cloudflare</b>　
+  <a href="https://itxinfei-finance.pages.dev/"><b>🌐 官网</b></a> ·
   <a href="https://itxinfei-finance.pages.dev/demo/admin/"><b>🖥 后台演示</b></a> ·
-  <a href="https://itxinfei-finance.pages.dev/demo/h5/"><b>📱 客户端 H5</b></a>
+  <a href="https://itxinfei-finance.pages.dev/demo/h5/"><b>📱 客户端 H5</b></a> ·
+  <a href="https://itxinfei-finance.pages.dev/demo/advisor/"><b>👔 顾问端</b></a>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/gitee/license/itxinfei/itxinfei-finance" alt="license">
-  <a href="https://gitee.com/itxinfei/itxinfei-finance/members"><img src="https://gitee.com/itxinfei/itxinfei-finance/badge/fork.svg?theme=gvp" alt="gitee fork"></a>
-  <img src="https://img.shields.io/github/forks/itxinfei/itxinfei-finance?style=flat" alt="github forks">
-  <img src="https://img.shields.io/github/watchers/itxinfei/itxinfei-finance?style=flat" alt="watchers">
+  <a href="https://gitee.com/itxinfei/itxinfei-finance" target="_blank">Gitee</a> ·
+  <a href="https://github.com/itxinfei/itxinfei-finance" target="_blank">GitHub</a> ·
+  <a href="https://gitee.com/itxinfei/itxinfei-finance/releases">版本发布</a>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/JDK-25-ED8B00.svg?logo=openjdk&logoColor=white" alt="JDK">
-  <img src="https://img.shields.io/badge/Spring%20Boot-4.0.10-6DB33F.svg?logo=springboot&logoColor=white" alt="Spring Boot">
-  <img src="https://img.shields.io/badge/Spring%20Cloud-2025.1.1-6DB33F.svg?logo=spring&logoColor=white" alt="Spring Cloud">
-  <img src="https://img.shields.io/badge/ShardingSphere-5.5.3-2B6CB0.svg" alt="ShardingSphere">
-  <img src="https://img.shields.io/badge/Seata-2.6-2B6CB0.svg" alt="Seata">
-  <img src="https://img.shields.io/badge/RocketMQ-2.3.6-D77310.svg?logo=apacherocketmq&logoColor=white" alt="RocketMQ">
-  <img src="https://img.shields.io/badge/Apollo-2.5-red.svg" alt="Apollo">
-  <img src="https://img.shields.io/badge/Elasticsearch-9.5.7-FEC514.svg?logo=elasticsearch&logoColor=white" alt="ES">
-  <img src="https://img.shields.io/badge/MySQL-8.4-4479A1.svg?logo=mysql&logoColor=white" alt="MySQL">
-  <img src="https://img.shields.io/badge/Vue-3-42b883.svg?logo=vue.js&logoColor=white" alt="Vue">
+  <a href="https://gitee.com/itxinfei/itxinfei-finance/stargazers"><img src="https://gitee.com/itxinfei/itxinfei-finance/badge/star.svg?theme=gvp" alt="star"></a>
+  <a href="https://gitee.com/itxinfei/itxinfei-finance/members"><img src="https://gitee.com/itxinfei/itxinfei-finance/badge/fork.svg?theme=gvp" alt="fork"></a>
 </p>
+
+<p align="center">
+  <img src="docs/badges/jdk.svg" alt="Java 25"/>
+  <img src="docs/badges/spring-boot.svg" alt="Spring Boot 4.0.10"/>
+  <img src="docs/badges/spring-cloud.svg" alt="Spring Cloud 2025.1.5"/>
+  <img src="docs/badges/spring-cloud-alibaba.svg" alt="Spring Cloud Alibaba 2025.1.0.0"/>
+  <img src="docs/badges/license.svg" alt="License Apache-2.0"/>
+</p>
+
+<p align="center"><b>简体中文</b> · <a href="README.en.md">English</a></p>
+
+<p align="center"><sub>演示站为静态 mock 数据，不对接真实后端；入口访问码 <code>itxinfei</code>（Cloudflare 与 GitHub Pages 一致），演示账号 <code>admin / 123456</code> 已预填。完整微服务需按「快速开始」本地部署。GitHub Pages 为备用镜像。</sub></p>
 
 <p align="center">
   <a href="#一这是什么">这是什么</a> ·
@@ -117,7 +118,7 @@
 
 | 层 | 选型 |
 |---|---|
-| 基础 | JDK 25 + Spring Boot 4.0.10 + Spring Cloud 2025.1.1 |
+| 基础 | JDK 25 + Spring Boot 4.0.10 + Spring Cloud 2025.1.5 |
 | 注册发现 | Eureka |
 | 网关 | Spring Cloud Gateway + Sentinel 1.8.9（规则源 Apollo 下发） |
 | 认证 | Spring Authorization Server 1.5 + JWT |
@@ -139,7 +140,7 @@
 以下数字来自本 README 技术选型表，可核对（版本/结构统计，非压测数据）：
 
 - **4** 个业务域（理财 / 借贷 / 风控 / 存管）
-- 技术栈 **JDK 25 / Spring Boot 4.0.10 / Spring Cloud 2025.1.1**
+- 技术栈 **JDK 25 / Spring Boot 4.0.10 / Spring Cloud 2025.1.5**
 - **14** 项中间件与框架（Eureka、Gateway、Sentinel、Seata、RocketMQ、ShardingSphere、Apollo、ES 等）
 - 分库分表用 **ShardingSphere 5.5.3**，分布式事务用 **Seata 2.6**
 

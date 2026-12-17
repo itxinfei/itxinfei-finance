@@ -8,6 +8,10 @@ apollo:
     enabled: true
     namespaces: application,micro_service.spring-boot-druid,micro_service.spring-boot-http,micro_service.spring-eureka,micro_service.mybatis-plus
 spring:
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 192.168.20.88:8848
   application:
     name: itxinfei-finance-statistics
   security:

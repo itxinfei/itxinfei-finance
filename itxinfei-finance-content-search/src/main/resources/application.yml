@@ -9,6 +9,10 @@ apollo:
     namespaces: application,micro_service.spring-boot-http,micro_service.spring-eureka,micro_service.spring-cloud-feign,micro_service.spring-boot-es
 
 spring:
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 192.168.20.88:8848
   application:
     name: itxinfei-finance-content-search
   security:

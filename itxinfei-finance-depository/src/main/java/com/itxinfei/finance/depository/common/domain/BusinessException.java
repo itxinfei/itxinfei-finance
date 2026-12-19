@@ -5,7 +5,7 @@ package com.itxinfei.finance.depository.common.domain;
  * 自定义业务异常
  * </p>
  *
- * @author zhupeiyuan
+ * @author itxinfei
  * @since 2019-05-13
  */
 public class BusinessException extends RuntimeException {

@@ -5,7 +5,7 @@ package com.itxinfei.finance.depository.common.domain;
  * 远程调用系统返回码
  * </p>
  *
- * @author zhupeiyuan
+ * @author itxinfei
  * @since 2019/5/22
  */
 public enum RemoteReturnCode implements ReturnCode {

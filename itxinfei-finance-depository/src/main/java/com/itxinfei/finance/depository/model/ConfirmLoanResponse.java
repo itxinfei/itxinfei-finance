@@ -8,7 +8,7 @@ import lombok.Data;
  * 放款确认返回信息
  * </p>
  *
- * @author zhupeiyuan
+ * @author itxinfei
  * @since 2019-05-28
  */
 @Data

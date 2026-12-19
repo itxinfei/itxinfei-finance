@@ -5,7 +5,7 @@ package com.itxinfei.finance.depository.common.constant;
  * 余额变动类型枚举类
  * </p>
  *
- * @author zhupeiyuan
+ * @author itxinfei
  * @since 2019/5/18
  */
 public enum BalanceChangeCode {

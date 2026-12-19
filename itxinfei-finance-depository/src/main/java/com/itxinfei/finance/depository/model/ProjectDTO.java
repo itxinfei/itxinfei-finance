@@ -14,7 +14,7 @@ import java.time.LocalDateTime;
  * 标的信息表
  * </p>
  *
- * @author zhupeiyuan
+ * @author itxinfei
  * @since 2019-05-15
  */
 @Data

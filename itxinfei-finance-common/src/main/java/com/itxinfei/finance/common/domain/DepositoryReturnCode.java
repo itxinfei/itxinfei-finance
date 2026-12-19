@@ -5,7 +5,7 @@ package com.itxinfei.finance.common.domain;
  * 存管系统返回状态码
  * </p>
  *
- * @author wuzhao
+ * @author itxinfei
  * @since 2019/5/17
  */
 public enum DepositoryReturnCode {

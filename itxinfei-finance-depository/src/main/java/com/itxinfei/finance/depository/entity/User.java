@@ -12,7 +12,7 @@ import lombok.Data;
  * 存管用户信息表
  * </p>
  *
- * @author zhupeiyuan
+ * @author itxinfei
  * @since 2019-05-13
  */
 @Data

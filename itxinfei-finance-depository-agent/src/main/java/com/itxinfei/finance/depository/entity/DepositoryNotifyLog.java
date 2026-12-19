@@ -15,7 +15,7 @@ import java.time.LocalDateTime;
  * 存管异步通知留痕表（I-12）
  * </p>
  *
- * @author 心飞为你飞
+ * @author itxinfei
  */
 @Data
 @EqualsAndHashCode(callSuper = false)

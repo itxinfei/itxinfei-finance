@@ -11,7 +11,7 @@ import java.util.List;
  * 还款确认请求信息
  * </p>
  *
- * @author zhupeiyuan
+ * @author itxinfei
  * @since 2019/5/28
  */
 @Data

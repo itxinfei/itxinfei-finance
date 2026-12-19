@@ -34,7 +34,7 @@ import java.util.Properties;
  * <p>注意：开启即全量分片读写；规划专题四的“灰度双写”属于后续阶段，不在本开关范围内。
  * 与 Seata AT 的联调、以及 undo_log 在分片库的落点需在启用前完成验证。</p>
  *
- * @author 心飞为你飞
+ * @author itxinfei
  */
 @Slf4j
 @Configuration

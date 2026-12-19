@@ -25,7 +25,7 @@ import java.math.BigDecimal;
  * 银行存管系统API
  * </p>
  *
- * @author zhupeiyuan
+ * @author itxinfei
  * @since 2019-05-13
  */
 @Slf4j

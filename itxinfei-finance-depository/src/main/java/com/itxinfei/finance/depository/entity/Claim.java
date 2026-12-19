@@ -13,7 +13,7 @@ import java.io.Serializable;
  * 债权转让标的附加信息
  * </p>
  *
- * @author dev
+ * @author itxinfei
  * @since 2019-05-10
  */
 @Data

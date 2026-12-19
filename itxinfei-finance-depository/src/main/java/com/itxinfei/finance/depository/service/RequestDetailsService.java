@@ -9,7 +9,7 @@ import com.baomidou.mybatisplus.spring.service.IService;
  * 存管系统请求信息表 服务类
  * </p>
  *
- * @author zhupeiyuan
+ * @author itxinfei
  * @since 2019-05-23
  */
 public interface RequestDetailsService extends IService<RequestDetails> {

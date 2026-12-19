@@ -9,7 +9,7 @@ import org.springframework.transaction.annotation.EnableTransactionManagement;
 /**
  * 存管代理
  *
- * @author 庞昭
+ * @author itxinfei
  */
 @SpringBootApplication(scanBasePackages = {"com.itxinfei.finance.depository"})
 @EnableDiscoveryClient

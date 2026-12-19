@@ -7,7 +7,7 @@ import lombok.Data;
  * 当前登录用户
  * </p>
  *
- * @author zhupeiyuan
+ * @author itxinfei
  * @since 2019-05-09
  */
 @Data

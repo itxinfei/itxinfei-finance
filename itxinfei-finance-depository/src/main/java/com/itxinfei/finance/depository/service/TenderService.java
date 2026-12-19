@@ -11,7 +11,7 @@ import com.baomidou.mybatisplus.spring.service.IService;
  * 投标信息表 服务类
  * </p>
  *
- * @author zhupeiyuan
+ * @author itxinfei
  * @since 2019-05-13
  */
 public interface TenderService extends IService<Tender> {

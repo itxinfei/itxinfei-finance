@@ -10,7 +10,7 @@ import java.math.BigDecimal;
  * 放款明细信息
  * </p>
  *
- * @author zhupeiyuan
+ * @author itxinfei
  * @since 2019/5/28
  */
 @Data

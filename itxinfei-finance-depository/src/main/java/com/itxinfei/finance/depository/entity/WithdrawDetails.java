@@ -14,7 +14,7 @@ import com.baomidou.mybatisplus.annotation.TableName;
  * 用户余额明细表
  * </p>
  *
- * @author zhupeiyuan
+ * @author itxinfei
  * @since 2019-05-13
  */
 @Data

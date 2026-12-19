@@ -13,7 +13,7 @@ import lombok.Data;
  * 银行卡明细
  * </p>
  *
- * @author zhupeiyuan
+ * @author itxinfei
  * @since 2019-05-13
  */
 @Data

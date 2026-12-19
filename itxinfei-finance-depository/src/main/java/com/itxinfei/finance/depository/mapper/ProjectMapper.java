@@ -9,7 +9,7 @@ import org.springframework.stereotype.Repository;
  * 标的信息表 Mapper 接口
  * </p>
  *
- * @author zhupeiyuan
+ * @author itxinfei
  * @since 2019-05-13
  */
 @Repository

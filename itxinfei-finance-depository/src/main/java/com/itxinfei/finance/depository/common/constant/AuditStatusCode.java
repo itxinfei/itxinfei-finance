@@ -5,7 +5,7 @@ package com.itxinfei.finance.depository.common.constant;
  * 审核状态
  * </p>
  *
- * @author zhupeiyuan
+ * @author itxinfei
  * @since 2019-05-29
  */
 public enum AuditStatusCode {

@@ -5,7 +5,7 @@ package com.itxinfei.finance.depository.common.constant;
  * 预处理业务类型
  * </p>
  *
- * @author zhupeiyuan
+ * @author itxinfei
  * @since 2019-05-28
  */
 public enum PreTransactionCode {

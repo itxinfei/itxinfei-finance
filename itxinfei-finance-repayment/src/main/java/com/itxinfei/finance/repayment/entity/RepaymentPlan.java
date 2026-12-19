@@ -14,7 +14,7 @@ import java.time.LocalDateTime;
  * 借款人还款计划
  * </p>
  *
- * @author wuzhao
+ * @author itxinfei
  * @since 2019-05-22
  */
 @Data

@@ -5,7 +5,7 @@ package com.itxinfei.finance.depository.common.constant;
  * 投标状态枚举类
  * </p>
  *
- * @author zhupeiyuan
+ * @author itxinfei
  * @since 2019/5/28
  */
 public enum TenderStatusCode {

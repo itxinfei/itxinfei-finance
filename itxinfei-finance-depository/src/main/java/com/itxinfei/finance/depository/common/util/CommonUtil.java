@@ -5,7 +5,7 @@ package com.itxinfei.finance.depository.common.util;
  * 通用工具类
  * </p>
  *
- * @author zhupeiyuan
+ * @author itxinfei
  * @since 2019-06-25
  */
 public class CommonUtil {

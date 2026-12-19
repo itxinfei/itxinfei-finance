@@ -5,7 +5,7 @@ package com.itxinfei.finance.depository.common.constant;
  * 标的状态枚举类
  * </p>
  *
- * @author zhupeiyuan
+ * @author itxinfei
  * @since 2019/5/16
  */
 public enum ProjectStatusCode {

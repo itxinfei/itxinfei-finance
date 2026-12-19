@@ -12,7 +12,7 @@ import org.springframework.context.annotation.Configuration;
  * Mybatis-Plus 配置
  * </p>
  *
- * @author zhupeiyuan
+ * @author itxinfei
  * @since 2019-05-10
  */
 @Configuration

@@ -13,7 +13,7 @@ import org.springframework.transaction.annotation.Transactional;
  * 银行用户信息表 服务实现类
  * </p>
  *
- * @author zhupeiyuan
+ * @author itxinfei
  * @since 2019-05-13
  */
 @Slf4j

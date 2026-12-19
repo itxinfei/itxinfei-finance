@@ -12,7 +12,7 @@ import com.baomidou.mybatisplus.annotation.TableName;
  * 存管用户绑定银行卡信息
  * </p>
  *
- * @author zhupeiyuan
+ * @author itxinfei
  * @since 2019-05-13
  */
 @Data

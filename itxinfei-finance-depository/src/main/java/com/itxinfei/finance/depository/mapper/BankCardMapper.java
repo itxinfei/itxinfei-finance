@@ -11,7 +11,7 @@ import org.springframework.stereotype.Repository;
  * 银行用户银行卡信息 Mapper 接口
  * </p>
  *
- * @author zhupeiyuan
+ * @author itxinfei
  * @since 2019-05-13
  */
 @Repository

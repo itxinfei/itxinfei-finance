@@ -5,7 +5,7 @@ package com.itxinfei.finance.depository.common.domain;
  * 系统返回码接口
  * </p>
  *
- * @author zhupeiyuan
+ * @author itxinfei
  * @since 2019/5/22
  */
 public interface ReturnCode {

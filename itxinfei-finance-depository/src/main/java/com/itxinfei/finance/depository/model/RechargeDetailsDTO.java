@@ -11,7 +11,7 @@ import java.math.BigDecimal;
  * 充值记录表
  * </p>
  *
- * @author zhupeiyuan
+ * @author itxinfei
  * @since 2019-05-15
  */
 @Data

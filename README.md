@@ -260,6 +260,11 @@ npm run build:prod   # 生产构建
 
 ---
 
+- [模块与接口.md](docs/模块与接口.md)
+- [api.html](docs/api.html)
+- [doc.html](docs/doc.html)
+- [02-部署与运维.md](docs/wiki/02-部署与运维.md)
+
 ## 边界
 
 诚实说清楚，免得你踩坑：

@@ -1,95 +1,131 @@
-<script>
-    export default {
-        onLaunch: function() {
-            console.log('App Launch');
-            // #ifdef APP-PLUS
-            // App平台检测升级，服务端代码是通过uniCloud的云函数实现的，详情可参考：https://ext.dcloud.net.cn/plugin?id=2226
-			if(plus.runtime.appid !== 'HBuilder'){ // 真机运行不需要检查更新，真机运行时appid固定为'HBuilder'，这是调试基座的appid
-				uni.request({
-				    url: 'https://7a3e3fa9-7820-41d0-be80-11927ac2026c.bspapp.com/http/update', //检查更新的服务器地址
-				    data: {
-				        appid: plus.runtime.appid,
-				        version: plus.runtime.version,
-				        imei: plus.device.imei
-				    },
-				    success: (res) => {
-				        if (res.statusCode == 200 && res.data.isUpdate) {
-				            // 提醒用户更新
-				            uni.showModal({
-				                title: '更新提示',
-				                content: res.data.note ? res.data.note : '是否选择更新',
-				                success: (ee) => {
-				                    if (ee.confirm) {
-				                        plus.runtime.openURL(res.data.url);
-				                    }
-				                }
-				            })
-				        }
-				    }
-				})
-			}
-            // #endif
-        },
-        onShow: function() {
-            console.log('App Show')
-        },
-        onHide: function() {
-            console.log('App Hide')
-        },
-		globalData: {
-			test: ''
-		}
-    }
+<script setup lang="ts">
+import { ref, reactive, computed, watch } from 'vue'
+import { onLaunch, onShow, onHide } from '@dcloudio/uni-app'
+
+onLaunch(() => {
+
+		
+})
+onShow(() => {
+
+		
+})
+onHide(() => {
+
+		
+})
 </script>
 
 <style>
-    /* #ifndef APP-PLUS-NVUE */
-    /* uni.css - 通用组件、模板样式库，可以当作一套ui库应用 */
-    @import './common/uni.css';
+	@import './utils/common.css'
+</style>
+<style>
+	/*每个页面公共css */
+	body,page {
+		min-height: 100%;
+		max-width: 750px;
+		display: flex;
+		margin: 0 auto;
+		background: $uni-bg-color;
+	}
+    
+	/* #ifdef MP-BAIDU */
+	page {
+		width: 100%;
+		max-width: 750px;
+		height: 100%;
+		display: block;
+		background: $uni-bg-color;
+	}
 
-    /* 以下样式用于 hello uni-app 演示所需 */
-    page {
-        background-color: #F4F5F6;
-        height: 100%;
-        font-size: 28rpx;
-        line-height: 1.8;
-    }
+	swan-template {
+		width: 100%;
+		max-width: 750px;
+		min-height: 100%;
+		display: flex;
+	}
 
-    .uni-header-logo {
-        padding: 30rpx;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-        margin-top: 10rpx;
-    }
+	/* #endif */
 
-    .uni-header-image {
-        width: 100px;
-        height: 100px;
-    }
+	/* 原生组件模式下需要注意组件外部样式 */
+	m-input {
+		width: 100%;
+		max-width: 750px;
+		min-height: 100%;
+		display: flex;
+	}
 
-    .uni-hello-text {
-        color: #7A7E83;
-    }
+	.content {
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+		background-color: $uni-bg-color;;
+	}
 
-    .uni-hello-addfile {
-        text-align: center;
-        line-height: 300rpx;
-        background: #FFF;
-        padding: 50rpx;
-        margin-top: 10px;
-        font-size: 38rpx;
-        color: #808080;
-    }
+	.input-group {
+		background-color: #ffffff;
+		margin-top: 40rpx;
+		position: relative;
+	}
 
-    /* #endif*/
+	.input-group::before {
+		position: absolute;
+		right: 0;
+		top: 0;
+		left: 0;
+		height: 1rpx;
+		content: '';
+		-webkit-transform: scaleY(.5);
+		transform: scaleY(.5);
+		background-color: #c8c7cc;
+	}
 
-    /* #ifdef MP-360 */
-    ::-webkit-scrollbar {width: 4px; height: 4px; background-color: transparent;}
-    ::-webkit-scrollbar-track {background-color: transparent;}
-    ::-webkit-scrollbar-thumb {background-color: #ddd;}
-    ::-webkit-scrollbar-thumb:hover {background-color: #ccc;}
-    ::-webkit-scrollbar-thumb:active {background-color: #bbb;}
-    ::-webkit-scrollbar-corner {background: #ffffff;}
-    /* #endif*/
+	.input-group::after {
+		position: absolute;
+		right: 0;
+		bottom: 0;
+		left: 0;
+		height: 1rpx;
+		content: '';
+		-webkit-transform: scaleY(.5);
+		transform: scaleY(.5);
+		background-color: #c8c7cc;
+	}
+
+	.input-row {
+		display: flex;
+		flex-direction: row;
+		position: relative;
+	}
+
+	.input-row .title {
+		width: 20%;
+		height: 50rpx;
+		min-height: 50rpx;
+		padding: 15rpx 0;
+		padding-left: 30rpx;
+		line-height: 50rpx;
+	}
+
+	.input-row.border::after {
+		position: absolute;
+		right: 0;
+		bottom: 0;
+		left: 15rpx;
+		height: 1rpx;
+		content: '';
+		-webkit-transform: scaleY(.5);
+		transform: scaleY(.5);
+		background-color: #c8c7cc;
+	}
+
+	.btn-row {
+		margin-top: 50rpx;
+		padding: 20rpx;
+	}
+
+	button.primary {
+		background-color: #0faeff;
+	}
+	
 </style>

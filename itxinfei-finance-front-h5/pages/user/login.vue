@@ -49,7 +49,9 @@
 				loginData:{
 					grant_type: 'password',
 					client_id: 'itxinfei-finance-web-h5',
-					client_secret: 'xfjrh5',
+					// 后端 RegisteredClients 已改为 itxinfei-finance-web-h5；secret 禁止写死，
+					// 本机联调用构建注入 VUE_APP_UAA_CLIENT_SECRET，生产由 Apollo/网关注入
+					client_secret: process.env.VUE_APP_UAA_CLIENT_SECRET || '',
 					domain: 'c',
 					authenticationType: 'password'
 				}

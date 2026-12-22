@@ -28,7 +28,7 @@ public final class RegisteredClients {
     public static final String INTERNAL_CLIENT_ID = "itxinfei-finance-internal";
 
     private static final String ADMIN_SECRET = "{bcrypt}$2b$10$b56flFH.7hWBT06RnVFij.5KKKE.kLUNkPxOTyCdr6JhHVdxBUmuW";
-    // 明文 itxinfei-finance-h5@123456（仅本机联调口径）；生产由 Apollo/环境变量注入，禁止落库明文
+    // 原 xfjrh5 客户端本机联调口径；生产由 Apollo/环境变量注入，禁止落库明文
     private static final String H5_SECRET = "{bcrypt}$2b$10$qkMW3reVRaPIIgsiY1pxWupcIByhbof5lTBk/ex4JRmRwY1iDna0e";
     private static final String INTERNAL_SECRET = "{bcrypt}$2b$10$4mdS9U1kDjcnqsZ4.1VDUuiNP80saQrXBe8LS3WuDpjpAPzOWoOmC";
 

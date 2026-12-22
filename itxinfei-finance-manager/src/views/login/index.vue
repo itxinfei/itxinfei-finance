@@ -74,7 +74,8 @@
           password: '',
           grant_type: 'password',
           client_id:'itxinfei-finance-web-admin',
-          client_secret:'xfjrb',
+          // 生产由构建注入（VUE_APP_UAA_CLIENT_SECRET），禁止写死明文；与 UAA RegisteredClients 对应
+          client_secret: process.env.VUE_APP_UAA_CLIENT_SECRET || '',
           domain:'b',
           authenticationType:'password'
         },

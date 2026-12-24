@@ -103,7 +103,6 @@ These four form the skeleton; everything else is business wrapping around them.
 
 | Service | Module | Port |
 | --- | --- | --- |
-| Registry | `itxinfei-finance-discover-server` | 53000 |
 | Gateway | `itxinfei-finance-gateway-server` | 53010 |
 | Unified auth | `itxinfei-finance-uaa` | 53020 |
 | Unified account | `itxinfei-finance-account` | 53030 |
@@ -121,7 +120,7 @@ Common modules: `itxinfei-finance-common`, `itxinfei-finance-api`.
 | Layer | Stack |
 | --- | --- |
 | Foundation | JDK 25 + Spring Boot 4.0.10 + Spring Cloud 2025.1.5 |
-| Registry | Eureka |
+| Registry | Nacos discovery |
 | Gateway | Spring Cloud Gateway + Sentinel 1.8.9 (rules sourced from Apollo) |
 | Authentication | Spring Authorization Server 1.5 + JWT |
 | Persistence | MyBatis-Plus 3.5.18.1 + Druid + MySQL 8.4 |
@@ -141,7 +140,7 @@ The figures below come from the README tech table and are verifiable (version / 
 
 - **4** business domains (wealth / lending / risk / custody)
 - Stack **JDK 25 / Spring Boot 4.0.10 / Spring Cloud 2025.1.5**
-- **14** middleware and frameworks (Eureka, Gateway, Sentinel, Seata, RocketMQ, ShardingSphere, Apollo, ES, etc.)
+- **14** middleware and frameworks (Nacos discovery, Gateway, Sentinel, Seata, RocketMQ, ShardingSphere, Apollo, ES, etc.)
 - Sharding with **ShardingSphere 5.5.3**, distributed transactions with **Seata 2.6**
 
 ## Database
@@ -179,7 +178,6 @@ mysql -u root -p < docs/p2p_sql/p2p_transaction_0.sql
 mvn clean install -DskipTests
 
 # 4. Start in order
-java -jar itxinfei-finance-discover-server/target/itxinfei-finance-discover-server.jar
 java -jar itxinfei-finance-uaa/target/itxinfei-finance-uaa.jar -Denv=dev -Dserver.port=53020
 java -jar itxinfei-finance-account/target/itxinfei-finance-account.jar
 java -jar itxinfei-finance-gateway-server/target/itxinfei-finance-gateway-server.jar -Denv=dev -Dserver.port=53010
@@ -197,7 +195,7 @@ cd itxinfei-finance-front-h5                                   # uni-app, open w
 - **All configuration lives in Apollo** — without importing it first the services fail with errors unrelated to configuration, which is easy to chase.
 - **Startup order** — registry → auth → business services → gateway; wrong order leaves the gateway returning 503.
 - **JDK 23+ annotation processing** — `-proc:full` is configured in the parent POM; keep it when splitting modules.
-- **`itxinfei-finance-depository` is an external simulated system** — the bank-custody simulation was moved out of the main reactor (the root POM does not include that module); build it independently with `mvn install -pl itxinfei-finance-common` then `mvn install -f itxinfei-finance-depository/pom.xml`. It does not register with business Eureka and is accessed only by the depository agent via `depository.url`. See `docs/存管系统说明.md`.
+- **`itxinfei-finance-depository` is an external simulated system** — the bank-custody simulation was moved out of the main reactor (the root POM does not include that module); build it independently with `mvn install -pl itxinfei-finance-common` then `mvn install -f itxinfei-finance-depository/pom.xml`. It does not register with business services and is accessed only by the depository agent via `depository.url`. See `docs/存管系统说明.md`.
 - **Logs and health** — logs under `logs/`; health check at `/actuator/health`.
 
 ## Screenshots

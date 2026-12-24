@@ -87,9 +87,9 @@
 
 | 指标 | 结果 | 口径 |
 | --- | --- | --- |
-| 根 Maven 模块 | **16 个** | account / common / api / gateway-server / consumer / uaa / transaction / repayment / depository-agent / risk / reconciliation / file / message / content-search / statistics / discover-server（根 `pom.xml` 实测，2026-12-19） |
-| 启动类 | **15 个** | 根 reactor 内 14 个可启动服务（common / api 为公共模块）+ 根外外置 `itxinfei-finance-depository`（`DepositoryServer`） |
-| Java 源文件 | **577 个** | 不含 `target/`，2026-12-19 实测 |
+| 根 Maven 模块 | **15 个** | account / common / api / gateway-server / consumer / uaa / transaction / repayment / depository-agent / risk / reconciliation / file / message / content-search / statistics（根 `pom.xml` 实测，Eureka 注册中心已移除，统一 Nacos） |
+| 启动类 | **14 个** | 根 reactor 内 13 个可启动服务（common / api 为公共模块）+ 根外外置 `itxinfei-finance-depository`（`DepositoryServer`） |
+| Java 源文件 | **575 个** | 不含 `target/`，2026-12-24 实测 |
 | Controller / Mapper | **26 个 / 53 个** | `*Controller.java`、`*Mapper.java` 实测（大量 Java 为服务 / 配置 / 实体） |
 | 管理后台页面 | **20 个 `.vue`** | `itxinfei-finance-manager`（Vue3 + Element Plus） |
 | 客户端 H5 页面 | **约 166 个 `.vue`** | `itxinfei-finance-front-h5/my-project`（Vue2 工程，含 `src` 全量统计） |
@@ -121,7 +121,6 @@
 
 | 服务模块 | 本地端口 |
 | --- | --- |
-| `itxinfei-finance-discover-server`（注册中心） | 53000 |
 | `itxinfei-finance-account`（统一账户） | 53030 |
 | `itxinfei-finance-risk`（风控） | 53040 |
 | `itxinfei-finance-reconciliation`（对账） | 53050 |
@@ -174,13 +173,13 @@
 认证层   uaa(Spring Authorization Server 7.1.3 + JWT/OAuth2 资源服务器)
 业务层   account · consumer · transaction · repayment · depository-agent · risk
          reconciliation · statistics · message · file · content-search
-治理层   discover-server(Eureka) · Nacos discovery 依赖并存 · Apollo 2.5.0 配置 · OpenFeign
+治理层   Nacos discovery · Apollo 2.5.0 配置 · OpenFeign
 一致性层 Seata 2.6(AT) · RocketMQ 2.3.6(事务/延时/死信) · ShardingSphere 5.5.3 · ShedLock 7.10
 数据层   MySQL(MyBatis-Plus 3.5.18.1 + Druid) · Redis · Elasticsearch(rest-client)
 外置系统 depository(银行存管模拟,独立构建,经 depository.url 被存管代理访问)
 ```
 
-调用主线：前端 → 网关 → uaa 鉴权 → 各业务服务 → MySQL / Redis / RocketMQ / Elasticsearch；跨服务资金一致性由 Seata + RocketMQ 保障，配置由 Apollo 下发，注册发现以 Eureka（discover-server）为主、部分依赖同时引入 Nacos discovery。本仓为 **Spring Cloud 微服务架构**（与单体仓不同），需要注册中心、配置中心、消息队列与数据库等中间件协同。
+调用主线：前端 → 网关 → uaa 鉴权 → 各业务服务 → MySQL / Redis / RocketMQ / Elasticsearch；跨服务资金一致性由 Seata + RocketMQ 保障，配置由 Apollo 下发，注册发现统一走 Nacos。本仓为 **Spring Cloud 微服务架构**（与单体仓不同），需要注册中心、配置中心、消息队列与数据库等中间件协同。
 
 ---
 
@@ -189,7 +188,7 @@
 | 层 | 选型（版本以 `pom.xml` / `package.json` 实测为准） |
 | --- | --- |
 | 基础框架 | JDK 25 · Spring Boot **4.0.10** · Spring Cloud **2025.1.5** · Spring Cloud Alibaba 2025.1.0.0（徽章口径） |
-| 注册 / 配置 | Eureka（`spring-cloud-starter-netflix-eureka-server`，discover-server）· Nacos discovery 依赖并存 · Apollo **2.5.0**（`apollo-client`） |
+| 注册 / 配置 | Nacos discovery（`spring-cloud-starter-alibaba-nacos-discovery`）· Apollo **2.5.0**（`apollo-client`） |
 | 网关 / 流控 | Spring Cloud Gateway Server WebFlux · Sentinel **1.8.9**（WebFlux 适配 + Apollo 规则源，默认关闭） |
 | 认证授权 | Spring Authorization Server **7.1.3**（`spring-security-oauth2-authorization-server`）· OAuth2 JOSE / 资源服务器（本地校验 JWT，默认关闭） |
 | 持久层 | MyBatis-Plus **3.5.18.1** · Druid · MySQL（`mysql-connector-j`）· Redis（`spring-boot-starter-data-redis`） |
@@ -206,7 +205,7 @@
 
 ## 启动
 
-**前置环境**：JDK 25、Maven 3.9+、Node 24.16.0（管理后台；H5 工程另需 Node 14.21.3 兼容环境）、MySQL 8.x、Redis、RocketMQ 5.x、Apollo 2.x、Elasticsearch（按启用模块准备），以及 Eureka 注册中心（discover-server）。
+**前置环境**：JDK 25、Maven 3.9+、Node 24.16.0（管理后台；H5 工程另需 Node 14.21.3 兼容环境）、MySQL 8.x、Redis、RocketMQ 5.x、Apollo 2.x、Elasticsearch（按启用模块准备），以及 Nacos 注册中心。
 
 **第 1 步：准备数据库与配置。** 仓库 [`docs/sql/`](docs/sql/) 目前仅提供 [`uaa.sql`](docs/sql/uaa.sql)（认证库骨架，1 张表 + 少量初始数据）、[`标的信息表_测试数据.sql`](docs/sql/标的信息表_测试数据.sql) 与 [`mysql-es.conf`](docs/sql/mysql-es.conf)。⚠️ **旧版 README 提到的 `docs/p2p_sql/` 与 `docs/Apollo_sql/` 目录当前并不存在**，仓库未随附完整业务库建表脚本与 Apollo 配置导入脚本；完整库表（账户 / 交易 / 还款 / 存管 / 对账等）与 Apollo 配置需结合 [`docs/wiki/`](docs/wiki/)、[`docs/references/`](docs/references/) 设计资料、各服务实体与 `application.yml` 自行准备。不要假设存在一键导入脚本。
 
@@ -218,7 +217,7 @@ mvn clean install -DskipTests
 
 2026-12-19 本机根工程 `mvn -DskipTests compile` **EXIT=0**（Lombok 注解处理警告无害）。
 
-**第 3 步：按依赖顺序启动服务。** 本工程无一键启动脚本，建议顺序：注册中心 `discover-server`（53000）→ 认证 `uaa` → 各业务服务（account / consumer / transaction / repayment / depository-agent / risk / reconciliation / statistics / message / file / content-search）→ 网关 `gateway-server`。顺序错误时网关可能持续 503；部分服务端口由 Apollo 或 `-Dserver.port=` 下发 / 覆盖。外置存管模拟 `itxinfei-finance-depository` 需先 `mvn install -pl itxinfei-finance-common`，再 `mvn install -f itxinfei-finance-depository/pom.xml` 独立构建，详见 [`docs/存管系统说明.md`](docs/存管系统说明.md)。
+**第 3 步：按依赖顺序启动服务。** 本工程无一键启动脚本，建议顺序：注册中心 Nacos → 认证 `uaa` → 各业务服务（account / consumer / transaction / repayment / depository-agent / risk / reconciliation / statistics / message / file / content-search）→ 网关 `gateway-server`。顺序错误时网关可能持续 503；部分服务端口由 Apollo 或 `-Dserver.port=` 下发 / 覆盖。外置存管模拟 `itxinfei-finance-depository` 需先 `mvn install -pl itxinfei-finance-common`，再 `mvn install -f itxinfei-finance-depository/pom.xml` 独立构建，详见 [`docs/存管系统说明.md`](docs/存管系统说明.md)。
 
 **第 4 步：启动管理后台。**
 

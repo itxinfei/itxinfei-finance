@@ -48,8 +48,6 @@
         <module>itxinfei-finance-content-search</module>
         <!--统计分析服务（新增）-->
         <module>itxinfei-finance-statistics</module>
-        <!--注册中心-->
-        <module>itxinfei-finance-discover-server</module>
     </modules>
 
     <properties>

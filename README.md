@@ -9,10 +9,10 @@
 
 <p align="center">
   <b>GitHub Pages</b>　
-  <a href="https://itxinfei.github.io/itxinfei-finance/"><b>🌐 官网</b></a> ·
-  <a href="https://itxinfei.github.io/itxinfei-finance/demo/admin/"><b>🖥 后台演示</b></a> ·
-  <a href="https://itxinfei.github.io/itxinfei-finance/demo/h5/"><b>📱 客户端 H5</b></a> ·
-  <a href="https://itxinfei.github.io/itxinfei-finance/demo/advisor/"><b>👔 顾问端演示</b></a>
+  <a href="https://itxinfei-finance.pages.dev/"><b>🌐 官网</b></a> ·
+  <a href="https://itxinfei-finance.pages.dev/demo/admin/"><b>🖥 后台演示</b></a> ·
+  <a href="https://itxinfei-finance.pages.dev/demo/h5/"><b>📱 客户端 H5</b></a> ·
+  <a href="https://itxinfei-finance.pages.dev/demo/advisor/"><b>👔 顾问端演示</b></a>
 </p>
 
 <p align="center">

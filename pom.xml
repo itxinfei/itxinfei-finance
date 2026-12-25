@@ -75,7 +75,7 @@
         <commons-lang3.version>3.21.0</commons-lang3.version>
         <lombok.version>1.18.48</lombok.version>
         <mysql.version>26.10.0</mysql.version>
-        <shedlock.version>7.10.1</shedlock.version>
+        <shedlock.version>7.13.0</shedlock.version>
             <rabbit-amqp-client.version>5.39.0</rabbit-amqp-client.version>
             <httpcore5.version>5.4.3</httpcore5.version>
             <httpclient5.version>5.6.3</httpclient5.version>

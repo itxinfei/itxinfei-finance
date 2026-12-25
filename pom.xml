@@ -59,7 +59,7 @@
         <spring-cloud.version>2025.1.5</spring-cloud.version>
         <spring-cloud-alibaba.version>2025.1.0.0</spring-cloud-alibaba.version>
         <mybatis-plus.version>3.5.18.1</mybatis-plus.version>
-        <seata.version>2.6.0</seata.version>
+        <seata.version>2.7.0</seata.version>
         <!-- 1.8.10 本地仓库不可得，启用版本为本地已有且含 WebFlux 适配的 1.8.9 -->
         <sentinel.version>1.8.9</sentinel.version>
         <rocketmq.version>2.3.6</rocketmq.version>

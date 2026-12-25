@@ -2,6 +2,80 @@
 
 按时间倒序记录对行为、配置或依赖有实际影响的变更；纯文案与措辞调整不列入。
 
+## v3.1.0（2026-12-25）
+
+### 新增
+
+- feat(analytics): 官网 canonical/og 统一为 CF Pages 根域并接入 Web Analytics
+- feat(analytics): 官网接入 Cloudflare Web Analytics 双轨埋点
+- feat(demo): 演示站统一扫码门禁与登录图形验证码
+- feat: 演示站补真实登录页，访问码弹窗浮在登录页之上
+- feat: 官网迁移 v9 Astro 母版
+- feat: 演示站首屏改为登录页，未通关前不展示后台（访问码 itxinfei）
+- feat: 演示站首屏统一为公众号口令登录门禁（口令 itxinfei）
+- feat(demo): 演示端统一先登录（admin/123456）
+- feat: 演示页扫码识别后定位对应单据并高亮
+- feat: 演示页统一支持扫码取景（有扫码入口即开摄像头）
+- feat: 补齐全套品牌物料（logo/favicon/og/小程序/UI兜底）
+
+### 修复
+
+- fix: 前端 client_secret 改环境变量注入，去明文与旧客户端名
+- fix(analytics): 修复 GitHub Pages 云统计信标未加载
+- fix(finance): SCA BOM groupId 改为 com.alibaba.cloud
+- fix: finance-manager 钉板去 ^ 对齐基线
+- fix: pom版本号对齐部署手册冻结基线
+- fix(docs): 官网页图片资源改名对齐 itxinfei-* 引用，修复首屏与 og 图 404
+- fix(naming): 补齐 META-INF 自动配置注册文件与残留引用中的旧包名
+- fix: 包声明与目录归位，清理残留旧代号
+- fix(site): 站点基路径由 /xfjr/ 改为 /itxinfei-finance/，修复 GitHub Pages 改名后样式丢载
+- fix: 账变流水并发幂等补写余额快照，存管通知解包内层 payload，排除 rocketmq 传递 okhttp5 冲突
+- fix(xfjr-uaa): 兼容 SAS 7.x JWT 令牌生成并修正密码授权主体与错误页放行
+- fix: 门禁脚本与二维码改短缓存，避免改版后老访客拿旧版
+- fix: 门禁 SDK 缺省按演示登录页骨架渲染，杜绝后台先渲染再盖遮罩
+- fix: 内部资料补 302 兜底并规范重定向前缀顺序
+- fix: 首页首屏图 srcset 同步站点前缀，消除 GitHub Pages 裂图
+- fix: 访问码弹窗一律水平居中，取消演示登录页下的左偏布局
+- fix: 首页首屏图补站点前缀，GitHub Pages 镜像不再裂图
+- fix: 演示站门禁改为浮在演示页上的轻模糊弹层
+- fix(docs): 补 CF 路径前缀映射，修复演示入口落首页
+- fix(build): 根 POM 改为继承官方 spring-boot-starter-parent 4.0.10，移除对本地私有父 POM 的依赖
+- …… 另 6 条
+
+### 性能
+
+- perf: 门禁二维码改为内联 data URI，去掉独立图片请求并加一次失败重试
+- perf(docs): 补 Cloudflare 响应头长缓存规则
+
+### 文档与维护
+
+- docs: 官网与演示链接切换到 Cloudflare Pages
+- chore: 补齐开源协作基建（CODEOWNERS / dependabot / 行为准则）
+- docs(readme): 开头点明克隆后跑不起来是正常的，避免重复提问
+- chore: 删除 itxinfei-finance-discover-server（Eureka Server）目录
+- refactor: 移除 Eureka 注册中心依赖，注册发现统一到 Nacos（订正 README/端口表/启动顺序）
+- build: 加 .mvn/jvm.config 抑制 lombok 在 JDK25 的 Unsafe 弃用告警
+- style: 字体栈统一 Noto Sans SC 优先，清理商业字体声明
+- style: 全站字体改用免费可商用的思源黑体（Noto Sans SC），清除商业字体声明
+- chore: 同步 lockfile（依赖去 ^/~ 钉版后）
+- chore: 前端依赖去 ^/~，钉精确版本
+- refactor: 清理旧代号，agent 系统属性与栈说明统一现名
+- chore: 清理冗余 yarn.lock，统一保留 package-lock.json
+- refactor(ui): H5 工程由 vue-cli 迁移到 vite，移除 babel/postcss 与环境配置
+- chore(security): SCA 依赖版本对齐（httpcore5 5.4.3 / httpclient5 5.6.3 / commons-compress 1.28.0 / poi 6.0.0 / minio 8.6.0 / guava 33.7.2-jre / commons-io 2.22.0 / commons-beanutils 1.11.0 / commons-collections 3.2.2 / httpclient 4.5.14）+ 明文凭据改环境变量注入
+- docs: README 补接口与部署文档入口
+- docs: 按九段模板统一 README 结构并核对技术栈与合规边界
+- refactor: 统一作者署名为 itxinfei
+- docs: 价目表补充声明——模板参考价，非最终报价（2026-12-18）
+- docs: 商业交付方案价格整体上浮 30%，年维护最低 1.5 万（2026-12-18）
+- docs: 补齐商业交付文档入库并放行 docs/paid
+- …… 另 66 条
+
+### 其它
+
+- 演示站补齐到 3 端并统一官网页脚，官网演示矩阵同步
+
+
 ## 2026-11-29 FR-107/108 异步通知闭环（MQ 消费 + 补偿扫描）
 
 ### 接口与规则

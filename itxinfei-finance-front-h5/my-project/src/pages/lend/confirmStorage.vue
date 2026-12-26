@@ -58,6 +58,9 @@
 
 <script setup lang="ts">
 import { ref, reactive, computed, watch } from 'vue'
+import { state } from '@/store'
+
+const openStorageData = computed(() => state.openStorageData)
 
 const pickerHidden = ref(true)
 const chosen = ref('')

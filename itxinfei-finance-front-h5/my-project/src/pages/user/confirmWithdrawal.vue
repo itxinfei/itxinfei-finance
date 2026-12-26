@@ -34,7 +34,7 @@ function getCardsInfo() {
 				request({
 					url: 'consumer/my/bank-cards',
 				}).then(res => {
-					cardsInfo = res.data.result
+					Object.assign(cardsInfo, res.data.result)
 					let num = res.data.result.cardNumber
 					let name = res.data.result.fullName
 					fullName.value = name.replace(name.charAt(0), '*')

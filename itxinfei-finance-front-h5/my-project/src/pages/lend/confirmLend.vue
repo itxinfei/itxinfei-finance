@@ -37,13 +37,15 @@ import { requestFn as request } from '@/utils/request'
 
 const submitOpen = ref(false)
 const id = ref('')
+const amount = ref('')
+const objName = ref('')
 let userInfo = reactive({})
 function getInterface() {
 
 				request({
 					url:'consumer/my/balances',
 				}).then(res => {
-					userInfo = res.data.result
+					Object.assign(userInfo, res.data.result)
 				}).catch(err => {
 					uni.showToast({
 						icon: 'none',
@@ -71,7 +73,7 @@ function submitHandle() {
 					method: 'POST',
 					params:{
 						id: id.value,
-						amount: amount
+						amount: amount.value
 					}
 				}).then(res => {
 					uni.setStorage({key:'lendDataInfo',data: res.data.result,success() {
@@ -88,6 +90,8 @@ function submitHandle() {
 }
 onLoad((options) => {
 			id.value = options.id ?? ''
+			amount.value = options.amount ?? ''
+			objName.value = options.objName ?? ''
 
 			getInterface()
 		})

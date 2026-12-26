@@ -90,7 +90,7 @@ function addData(e) {
 }
 onLoad(() => {
 
-			newsitems = randomfn()
+			newsitems.splice(0, newsitems.length, ...randomfn())
 		})
 
 </script>

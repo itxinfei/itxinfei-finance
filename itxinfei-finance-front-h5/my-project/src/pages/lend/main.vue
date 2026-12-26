@@ -88,12 +88,13 @@ function goDetail(url) {
 }
 function getListData() {
 
-				const {pageNo, pageSize} = this
+				const curPageNo = pageNo.value
+				const curPageSize = pageSize.value
 				request({
-					url: `transaction/projects/indexes/q?pageNo=${pageNo}&pageSize=${pageSize}`,
+					url: `transaction/projects/indexes/q?pageNo=${curPageNo}&pageSize=${curPageSize}`,
 					method: 'POST',
 					params:{
-						pageNo, pageSize,
+						pageNo: curPageNo, pageSize: curPageSize,
 						//status:1,
                         //projectStatus:'COLLECTING',
                         startPeriod: searchData.startPeriod ? searchData.startPeriod*30 : undefined,
@@ -102,12 +103,12 @@ function getListData() {
 				}).then(res =>{
 					if (res.data.code == 0) {
 					    if (res.data.result) {
-                            newlistData = newlistData.concat(res.data.result.content);
+                            newlistData.splice(newlistData.length, 0, ...res.data.result.content);
                             totalPage.value = res.data.result.totalPage;
                         } else {
-                            newlistData = [];
+                            newlistData.splice(0, newlistData.length);
                         }
-                        listData = newlistData
+                        listData.splice(0, listData.length, ...newlistData)
                         loadingText.value= ''
                     }
 				}).catch(err => {
@@ -122,7 +123,7 @@ function searchList(mt) {
 
                 pageNo.value = 1;
                 mt.value = mt
-                newlistData = [];
+                newlistData.splice(0, newlistData.length);
                 if (mt == 1){
                     searchData.startPeriod = 0
                     searchData.endPeriod = 6
@@ -145,7 +146,7 @@ function getUserInfo() {
 				request({
 					url: `consumer/my/consumers`,
 				}).then(res => {
-					userInfo = res.data.result
+					Object.assign(userInfo, res.data.result)
 					uni.setStorage({key:'userInfo', data: res.data.result})
 				}).catch(err => {
 					uni.showToast({
@@ -175,7 +176,7 @@ function addData(e) {
 }
 onShow(() => {
 
-		    newlistData = [];
+		    newlistData.splice(0, newlistData.length);
 		    pageNo.value = 1;
 			getListData()
 			getUserInfo()

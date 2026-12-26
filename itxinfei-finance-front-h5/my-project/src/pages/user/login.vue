@@ -101,14 +101,13 @@ function login() {
 }
 function reg(data) {
 
-                const _this = this;
 				request({
 						url: 'consumer/consumers',
 						params: {...data, role: ''},
 						method: 'POST'
 					}).then(res => {
 					    setTimeout(function () {
-                            _this.log(data)
+                            log(data)
                         }, 1000)
 					}).catch(err => {
 						uni.showToast({
@@ -138,17 +137,15 @@ function log(data) {
 }
 function setTime() {
 
-                let _this = this
-                let tm = setInterval(function(){
-                    if (_this.timeNum == 1){
-                        _this.start = true
+                const tm = setInterval(() => {
+                if (timeNum.value == 1) {
+                    start.value = true
                         clearInterval(tm)
-                        _this.timeNum = 60
-                    }else{
-                        _this.timeNum--
-                    }
-
-                }, 1000)
+                        timeNum.value = 60
+                        } else {
+                    timeNum.value--
+                        }
+                    }, 1000)
             
 }
 function getCode() {

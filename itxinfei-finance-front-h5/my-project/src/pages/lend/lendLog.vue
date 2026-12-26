@@ -50,9 +50,8 @@ function getDataInfo() {
 						sortBy:sortBy.value
 					}
 				}).then(res => {
-					let listDatas = listDatas
-					listDatas = listDatas.concat(res.data.result)
-					dataInfo = res.data.result
+					listDatas.splice(listDatas.length, 0, ...res.data.result)
+					Object.assign(dataInfo, res.data.result)
 					loadingText.value= ''
 				    loading.value = false
 				}).catch(err => {

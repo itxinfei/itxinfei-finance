@@ -110,6 +110,7 @@
 import { ref, reactive, computed, watch } from 'vue'
 import { onLoad } from '@dcloudio/uni-app'
 import { requestFn as request } from '@/utils/request'
+import { setLendInfo } from '@/store'
 
 const scrollLeft = ref(0)
 const isClickChange = ref(false)
@@ -120,7 +121,7 @@ let userInfo = reactive({})
 const creditData = reactive({})
 const newsitems = reactive([])
 let planData = reactive([])
-let objName = reactive([])
+const objName = ref('')
 const money = ref('')
 const tabBars = reactive([{
 				name: '金融智投',
@@ -139,13 +140,13 @@ const proWid = computed(() => {
 })
 watch(money, () => {
 
-			computPlanData(details, stVal)
+			computPlanData(details, money.value)
 		
 })
 function submitHandle() {
 
 			if (money.value && 0 < money.value &&  money.value <= Number(details.remainingAmount)){
-				uni.navigateTo({url:`/pages/lend/confirmLend?id=${ids.value}&amount=${money.value}&objName=${objName}`})
+				uni.navigateTo({url:`/pages/lend/confirmLend?id=${ids.value}&amount=${money.value}&objName=${objName.value}`})
 			}else{
 				uni.showToast({
 					icon: 'none',
@@ -168,10 +169,10 @@ function getDetils() {
 				url: `transaction/projects/${ids.value}`,
 			}).then(res => {
 				const dat = res.data.result[0]
-				details = dat
+				Object.assign(details, dat)
 				computPlanData(dat, dat.amount)
-				objName = details.name
-				store.commit('setLendInfo', res.data.result[0])
+				objName.value = details.name
+				setLendInfo(res.data.result[0])
 				getUserInfo(details.consumerId)
 			}).catch(err => {
 				uni.showToast({
@@ -183,12 +184,11 @@ function getDetils() {
 }
 function computPlanData(dat, amount) {
 
-			let planData = []
+			planData.splice(0, planData.length)
 			for (let i=1; i <= dat.period/30; i++ ){
 				let arr = {planItem: i, amount: amount/(dat.period/30), interest:amount*dat.annualRate/(dat.period/30), st:'待还'}
 				planData.push(arr)
 			}
-			planData = planData
 		
 }
 function getUserInfo(id) {
@@ -196,7 +196,7 @@ function getUserInfo(id) {
 			request({
 				url: `consumer/my/borrowers/${id}`,
 			}).then(res => {
-				userInfo = res.data.result
+				Object.assign(userInfo, res.data.result)
 			}).catch(err => {
 				uni.showToast({
 					icon: 'none',

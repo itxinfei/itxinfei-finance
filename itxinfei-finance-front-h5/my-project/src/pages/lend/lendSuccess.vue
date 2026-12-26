@@ -31,7 +31,8 @@ function goPath(url) {
 }
 onLoad(() => {
 
-			callBackData = uni.getStorageSync('lendDataInfo')
+			const storedData = uni.getStorageSync('lendDataInfo')
+			if (storedData) Object.assign(callBackData, storedData)
 		})
 
 </script>

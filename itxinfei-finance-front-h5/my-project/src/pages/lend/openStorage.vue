@@ -38,6 +38,7 @@ import { ref, reactive, computed, watch } from 'vue'
 import { onShow } from '@dcloudio/uni-app'
 import { requestFn as request } from '@/utils/request'
 import * as utils from '@/utils/utils'
+import { setOpenStorageData } from '@/store'
 
 const pickerHidden = ref(true)
 const chosen = ref('')
@@ -110,15 +111,14 @@ function submitHandle() {
 				title: '正在联网对姓名、身份证、手机号、银行卡号进行一致性验证...',
 				mask: true
 			});
-            const _this = this;
 			setTimeout(function () {
 				uni.hideLoading()
-                _request({
+                request({
                     url: 'consumer/my/consumers',
                     method: 'POST',
-                    params: {..._this.data}
+                    params: {...data}
                 }).then(res => {
-                    store.commit('setOpenStorageData', res.data.result)
+                    setOpenStorageData(res.data.result)
                     const urlData = res.data.result
                     const url = `${urlData.depositoryUrl}?serviceName=${urlData.serviceName}&platformNo=${urlData.platformNo}&reqData=${urlData.reqData}&signature=${urlData.signature}`
                     window.location.href = url

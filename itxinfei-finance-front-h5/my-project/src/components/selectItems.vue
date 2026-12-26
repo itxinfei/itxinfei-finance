@@ -97,10 +97,10 @@ watch(pickerValueArray, () => {
 function initPicker(valueArray) {
 
                 let pickerValueArray = valueArray;
-                pickerValue = pickerValueDefault;
+                pickerValue.splice(0, pickerValue.length, ...pickerValueDefault);
                 // 初始化多级联动
                 if (mode === 'selector') {
-                    pickerValueSingleArray = valueArray;
+                    pickerValueSingleArray.splice(0, pickerValueSingleArray.length, ...valueArray);
                 } else if (mode === 'timeSelector') {
                     modeChange.value = false;
                     let hourArray = [];
@@ -117,14 +117,14 @@ function initPicker(valueArray) {
                             label: i > 9 ? `${i} 分` : `0${i} 分`
                         });
                     }
-                    pickerValueHour = hourArray;
-                    pickerValueMinute = minuteArray;
+                    pickerValueHour.splice(0, pickerValueHour.length, ...hourArray);
+                    pickerValueMinute.splice(0, pickerValueMinute.length, ...minuteArray);
                 } else if (mode === 'multiSelector') {
-                    pickerValueMulArray = valueArray;
+                    pickerValueMulArray.splice(0, pickerValueMulArray.length, ...valueArray);
                 } else if (mode === 'multiLinkageSelector' && deepLength === 2) {
                     // 两级联动
-                    let pickerValueMulTwoOne = [];
-                    let pickerValueMulTwoTwo = [];
+                    pickerValueMulTwoOne.splice(0, pickerValueMulTwoOne.length);
+                    pickerValueMulTwoTwo.splice(0, pickerValueMulTwoTwo.length);
                     // 第一列
                     for (let i = 0, length = pickerValueArray.length; i < length; i++) {
                         pickerValueMulTwoOne.push(pickerValueArray[i]);
@@ -145,15 +145,13 @@ function initPicker(valueArray) {
                             pickerValueMulTwoTwo.push(pickerValueArray[0].children[i]);
                         }
                     }
-                    pickerValueMulTwoOne = pickerValueMulTwoOne;
-                    pickerValueMulTwoTwo = pickerValueMulTwoTwo;
                 } else if (
                     mode === 'multiLinkageSelector' &&
                     deepLength === 3
                 ) {
-                    let pickerValueMulThreeOne = [];
-                    let pickerValueMulThreeTwo = [];
-                    let pickerValueMulThreeThree = [];
+                    pickerValueMulThreeOne.splice(0, pickerValueMulThreeOne.length);
+                    pickerValueMulThreeTwo.splice(0, pickerValueMulThreeTwo.length);
+                    pickerValueMulThreeThree.splice(0, pickerValueMulThreeThree.length);
                     // 第一列
                     for (let i = 0, length = pickerValueArray.length; i < length; i++) {
                         pickerValueMulThreeOne.push(pickerValueArray[i]);
@@ -178,9 +176,6 @@ function initPicker(valueArray) {
                             );
                         }
                     }
-                    pickerValueMulThreeOne = pickerValueMulThreeOne;
-                    pickerValueMulThreeTwo = pickerValueMulThreeTwo;
-                    pickerValueMulThreeThree = pickerValueMulThreeThree;
                 }
             
 }
@@ -234,7 +229,7 @@ function showPickerView() {
 }
 function pickerChange(e) {
 
-                pickerValue = e.mp.detail.value;
+                pickerValue.splice(0, pickerValue.length, ...e.mp.detail.value);
                 let pickObj = {
                     index: pickerValue,
                     value: _getPickerLabelAndValue(pickerValue, mode).value,
@@ -246,29 +241,26 @@ function pickerChange(e) {
 function pickerChangeMul(e) {
 
                 if (deepLength === 2) {
-                    let pickerValueArray = pickerValueArray;
                     let changeValue = e.mp.detail.value;
                     // 处理第一列滚动
                     if (changeValue[0] !== pickerValue[0]) {
-                        let pickerValueMulTwoTwo = [];
+                        pickerValueMulTwoTwo.splice(0, pickerValueMulTwoTwo.length);
                         // 第一列滚动第二列数据更新
                         for (let i = 0, length = pickerValueArray[changeValue[0]].children.length; i < length; i++) {
                             pickerValueMulTwoTwo.push(pickerValueArray[changeValue[0]].children[i]);
                         }
-                        pickerValueMulTwoTwo = pickerValueMulTwoTwo;
                         // 第二列初始化为 0
                         changeValue[1] = 0;
                     }
-                    pickerValue = changeValue;
+                    pickerValue.splice(0, pickerValue.length, ...changeValue);
                 } else if (deepLength === 3) {
-                    let pickerValueArray = pickerValueArray;
                     let changeValue = e.mp.detail.value;
-                    let pickerValueMulThreeTwo = [];
-                    let pickerValueMulThreeThree = [];
+                    pickerValueMulThreeTwo.splice(0, pickerValueMulThreeTwo.length);
+                    pickerValueMulThreeThree.splice(0, pickerValueMulThreeThree.length);
                     // 重新渲染第二列
                     // 如果是第一列滚动
                     if (changeValue[0] !== pickerValue[0]) {
-                        pickerValueMulThreeTwo = [];
+                        pickerValueMulThreeTwo.splice(0, pickerValueMulThreeTwo.length);
                         for (let i = 0, length = pickerValueArray[changeValue[0]].children.length; i < length; i++) {
                             pickerValueMulThreeTwo.push(pickerValueArray[changeValue[0]].children[i]);
                         }
@@ -279,22 +271,18 @@ function pickerChangeMul(e) {
                         }
                         changeValue[1] = 0;
                         changeValue[2] = 0;
-                        pickerValueMulThreeTwo = pickerValueMulThreeTwo;
-                        pickerValueMulThreeThree = pickerValueMulThreeThree;
                     } else if (changeValue[1] !== pickerValue[1]) {
                         // 第二列滚动
                         // 重新渲染第三列
-                        pickerValueMulThreeThree = [];
-                        pickerValueMulThreeTwo = pickerValueMulThreeTwo;
+                        pickerValueMulThreeThree.splice(0, pickerValueMulThreeThree.length);
                         for (let i = 0, length = pickerValueArray[changeValue[0]].children[changeValue[1]].children.length; i <
                             length; i++) {
                             pickerValueMulThreeThree.push(pickerValueArray[changeValue[0]].children[changeValue[1]].children[
                                 i]);
                         }
                         changeValue[2] = 0;
-                        pickerValueMulThreeThree = pickerValueMulThreeThree;
                     }
-                    pickerValue = changeValue;
+                    pickerValue.splice(0, pickerValue.length, ...changeValue);
                 }
                 let pickObj = {
                     index: pickerValue,

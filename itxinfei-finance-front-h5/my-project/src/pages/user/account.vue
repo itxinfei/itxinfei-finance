@@ -44,7 +44,7 @@ function getData() {
 				request({
 					url:'consumer/my/balances',
 				}).then(res => {
-					userInfo = res.data.result
+					Object.assign(userInfo, res.data.result)
 				}).catch(err => {
 					uni.showToast({
 						icon: 'none',

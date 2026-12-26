@@ -47,7 +47,7 @@ import { ref, reactive, computed, watch } from 'vue'
 const data = ref('222')
 const count = computed(() => {
 
-				return (type == 0)  
+				return (props.type == 0)
 			
 })
 function click() {

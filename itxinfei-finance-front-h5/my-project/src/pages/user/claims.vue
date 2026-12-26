@@ -44,6 +44,26 @@ const tabBars = reactive([{
 					name: '已结清',
 					id: 'tuijian'
 				}])
+	const tpl = { };
+
+function randomfn() {
+
+				let ary = [];
+				for (let i = 0, length = tabBars.length; i < length; i++) {
+					let aryItem = {
+						loadingText: '加载更多...',
+						data: []
+					};
+					if (i < 1) {
+						for (let j = 1; j <= 10; j++) {
+							aryItem.data.push(tpl['data' + Math.floor(Math.random() * 5)]);
+						}
+					}
+					ary.push(aryItem);
+				}
+				return ary;
+			}
+
 function goDetail(e) {
 
 				uni.navigateTo({

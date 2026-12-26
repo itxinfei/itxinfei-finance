@@ -14,11 +14,12 @@ import { onLoad } from '@dcloudio/uni-app'
 
 const title = ref('操作成功')
 const but = ref('完成')
-let st = ref(this.$route.query.st)
+const st = ref('')
+const code = ref('')
 const isOk = ref(true)
 function successHandle() {
 
-				if (this.$route.query.code == 0){
+				if (Number(code.value) === 0){
 					if(st.value == 2){
 						title.value = '充值成功'
 						uni.switchTab({url:'/pages/user/user'})
@@ -47,9 +48,11 @@ function successHandle() {
 				}
 			
 }
-onLoad(() => {
+onLoad((options) => {
+			st.value = options.st ?? ''
+			code.value = options.code ?? ''
 
-			if (this.$route.query.code == 0){
+			if (Number(code.value) === 0){
 				if(st.value == 2){
 					title.value = '充值成功'
 				}else if(st.value == 3) {

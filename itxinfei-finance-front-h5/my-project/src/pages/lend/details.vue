@@ -114,7 +114,7 @@ import { requestFn as request } from '@/utils/request'
 const scrollLeft = ref(0)
 const isClickChange = ref(false)
 const tabIndex = ref(0)
-const ids = ref(this.$route.query.ids)
+const ids = ref('')
 let details = reactive({})
 let userInfo = reactive({})
 const creditData = reactive({})
@@ -158,7 +158,7 @@ function submitHandle() {
 function goPath() {
 
 			uni.navigateTo({
-				url: `/pages/lend/lendLog?id=${this.$route.query.ids}`
+				url: `/pages/lend/lendLog?id=${ids.value}`
 			});
 		
 }
@@ -205,7 +205,8 @@ function getUserInfo(id) {
 			})
 		
 }
-onLoad(() => {
+onLoad((options) => {
+		ids.value = options.ids ?? ''
 
 		getDetils()
 	})

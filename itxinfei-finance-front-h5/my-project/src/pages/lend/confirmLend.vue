@@ -36,6 +36,7 @@ import { onLoad } from '@dcloudio/uni-app'
 import { requestFn as request } from '@/utils/request'
 
 const submitOpen = ref(false)
+const id = ref('')
 let userInfo = reactive({})
 function getInterface() {
 
@@ -69,7 +70,7 @@ function submitHandle() {
 					url:'transaction/my/tenders',
 					method: 'POST',
 					params:{
-						id: this.$route.query.id,
+						id: id.value,
 						amount: amount
 					}
 				}).then(res => {
@@ -85,7 +86,8 @@ function submitHandle() {
 				
 			
 }
-onLoad(() => {
+onLoad((options) => {
+			id.value = options.id ?? ''
 
 			getInterface()
 		})

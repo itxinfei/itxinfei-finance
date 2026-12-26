@@ -13,7 +13,7 @@
 		<view class="cardsBlock">
 			<view class="title">充值金额</view>
 			<view class="inputBox"><text class="monIcon">￥</text><m-input type="text" class="number" @input="setNumber" placeholder="请输入充值金额" /><text>元</text></view>
-			<view class="allQuota">可用金额： {{$route.query.balance}}元</view>
+			<view class="allQuota">可用金额： {{balance}}元</view>
 		</view>
 		<view class="butBox"><ButtonItems type="big-blue" size="14" value="充值" @click="submitHandle"></ButtonItems></view>
 	</view>
@@ -29,6 +29,7 @@ import * as utils from '@/utils/utils'
 let cardsInfo = reactive({})
 const cardNumber = ref('')
 const amount = ref('')
+const balance = ref('')
 function setNumber(event) {
 
 				amount.value = event
@@ -77,7 +78,8 @@ function submitHandle() {
 				})
 			
 }
-onLoad(() => {
+onLoad((options) => {
+			balance.value = options.balance ?? ''
 
 			getCardsInfo()	
 		})

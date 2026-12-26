@@ -43,7 +43,7 @@ const loading = ref(false)
 function getDataInfo() {
 
 				request({
-					url: `transaction/tenders/projects/${this.$route.query.id}?pageNo=${pageNo.value}&pageSize=${pageSize.value}&sortBy=${sortBy.value}`,
+					url: `transaction/tenders/projects/${id.value}?pageNo=${pageNo.value}&pageSize=${pageSize.value}&sortBy=${sortBy.value}`,
 					params: {
 						pageNo:pageNo.value,
 						pageSize:pageSize.value,
@@ -82,7 +82,8 @@ function loadMore(e) {
 				dataAdd()
 			
 }
-onLoad(() => {
+onLoad((options) => {
+			id.value = options.id ?? ''
 
 			getDataInfo()
 		})

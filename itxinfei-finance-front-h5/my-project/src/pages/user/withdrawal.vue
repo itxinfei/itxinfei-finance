@@ -49,7 +49,7 @@ let cardsInfo = reactive({})
 const cardNumber = ref('')
 let amount = ref('')
 const subType = ref(false)
-const balance = ref(this.$route.query.balance)
+const balance = ref('')
 function setNumber(event) {
 
 				if (event > Number(balance.value)){
@@ -88,7 +88,8 @@ function submitHandle() {
 				}
 			
 }
-onLoad(() => {
+onLoad((options) => {
+			balance.value = options.balance ?? ''
 
 			getCardsInfo()	
 		})

@@ -37,6 +37,7 @@
 import { ref, reactive, computed, watch } from 'vue'
 import { onShow } from '@dcloudio/uni-app'
 import { requestFn as request } from '@/utils/request'
+import * as utils from '@/utils/utils'
 
 const pickerHidden = ref(true)
 const chosen = ref('')
@@ -48,7 +49,7 @@ const data = reactive({
 				idNumber: '',
 				mobile:'',
 				cardNumber:'',
-				callbackUrl:`${this.utils.getBaseUrl()}/#/pages/common/success?st=1`
+				callbackUrl:`${utils.getBaseUrl()}/#/pages/common/success?st=1`
 			})
 const submitBut = computed(() => {
 

@@ -223,5 +223,18 @@
     "navigationBarTextStyle": "white",
     "navigationBarBackgroundColor": "#0faeff",
     "backgroundColor": "#fbf9fe"
+  },
+  "easycom": {
+    "autoscan": true,
+    "custom": {
+      "^topBar$": "@/components/TopBar.vue",
+      "^ButtonItems$": "@/components/ButtonItems.vue",
+      "^m-input$": "@/components/m-input.vue",
+      "^ListItem$": "@/components/ListItem.vue",
+      "^FooterMark$": "@/components/FooterMark.vue",
+      "^borrow-cards$": "@/components/BorrowCards.vue",
+      "^lend-cards$": "@/components/LendCards.vue",
+      "^selectItems$": "@/components/selectItems.vue"
+    }
   }
 }

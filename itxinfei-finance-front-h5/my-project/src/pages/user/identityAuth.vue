@@ -18,11 +18,11 @@
 		<view class="text">请核对自动识别结果，如有误请点击 <text style="color:#666;">更正或重新上传</text> </view>
 		<view class="content">
 			<view class="input-row topRow">
-			    <view class="title" style="width: 730rpx;"><text>姓名：</text><text>{{this.consumerDetails.fullname}}</text></view>
+			    <view class="title" style="width: 730rpx;"><text>姓名：</text><text>{{consumerDetails.fullname}}</text></view>
 			    <m-input style="display: none;" type="text" clearable v-model="consumerDetails.fullname"></m-input>
 			</view>
 			<view class="input-row ">
-			    <view class="title" style="width: 730rpx;"><text>身份证号：</text><text>{{this.consumerDetails.idNumber}}</text></view>
+			    <view class="title" style="width: 730rpx;"><text>身份证号：</text><text>{{consumerDetails.idNumber}}</text></view>
 			    <m-input style="display: none;" type="text" clearable v-model="consumerDetails.idNumber"></m-input>
 			</view>
 

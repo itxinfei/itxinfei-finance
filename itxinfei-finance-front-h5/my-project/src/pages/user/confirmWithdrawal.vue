@@ -3,9 +3,9 @@
 		<topBar title="确认提现信息" />
 		
 		<view class="cardsBlock">
-			<view class="items"><view class="tit">提现金额</view><view class="val">{{$route.query.amount}} 元</view></view>
+			<view class="items"><view class="tit">提现金额</view><view class="val">{{amount}} 元</view></view>
 			<view class="items"><view class="tit">手续费</view><view class="val">0.00 元</view></view>
-			<view class="items"><view class="tit">实际提现金额</view><view class="val">{{$route.query.amount}} 元</view></view>
+			<view class="items"><view class="tit">实际提现金额</view><view class="val">{{amount}} 元</view></view>
 		</view>
 		
 		<view class="cardsBlock">
@@ -27,7 +27,7 @@ import * as utils from '@/utils/utils'
 
 let cardsInfo = reactive({})
 const cardNumber = ref('')
-const amount = ref(this.$route.query.amount)
+const amount = ref('')
 const fullName = ref('')
 function getCardsInfo() {
 
@@ -67,7 +67,8 @@ function submitHandle() {
 				})
 			
 }
-onLoad(() => {
+onLoad((options) => {
+			amount.value = options.amount ?? ''
 
 			getCardsInfo()	
 		})

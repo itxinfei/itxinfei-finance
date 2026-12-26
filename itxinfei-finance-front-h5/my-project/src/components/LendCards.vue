@@ -24,6 +24,7 @@
 </template>
 
 <script setup lang="ts">
+
 import { ref, reactive, computed, watch } from 'vue'
 
 function close(e) {
@@ -49,12 +50,8 @@ const props = defineProps({
 				type: Object,
 				default: {}
 			}
-        },
-		components:{
-			ButtonItems
-		},
-        
-    })
+        })
+
 </script>
 
 <style scoped lang="scss">

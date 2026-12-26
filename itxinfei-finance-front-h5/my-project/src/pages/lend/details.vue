@@ -106,6 +106,7 @@
 </template>
 
 <script setup lang="ts">
+
 import { ref, reactive, computed, watch } from 'vue'
 import { onLoad } from '@dcloudio/uni-app'
 import { requestFn as request } from '@/utils/request'
@@ -114,12 +115,12 @@ const scrollLeft = ref(0)
 const isClickChange = ref(false)
 const tabIndex = ref(0)
 const ids = ref(this.$route.query.ids)
-const details = reactive({})
-const userInfo = reactive({})
+let details = reactive({})
+let userInfo = reactive({})
 const creditData = reactive({})
 const newsitems = reactive([])
-const planData = reactive([])
-const objName = reactive([])
+let planData = reactive([])
+let objName = reactive([])
 const money = ref('')
 const tabBars = reactive([{
 				name: '金融智投',
@@ -207,97 +208,8 @@ function getUserInfo(id) {
 onLoad(() => {
 
 		getDetils()
-	},
-    methods: {
-        submitHandle: function () {
-			if (money.value && 0 < money.value &&  money.value <= Number(details.remainingAmount)){
-				uni.navigateTo({url:`/pages/lend/confirmLend?id=${ids.value}&amount=${money.value}&objName=${objName}`})
-			}else{
-				uni.showToast({
-					icon: 'none',
-					title: '请输入正确的出借额！',
-				});
-			}
-			
-		},
-		goPath(){
-			uni.navigateTo({
-				url: `/pages/lend/lendLog?id=${this.$route.query.ids}`
-			});
-		},
-		getDetils(){
-			request({
-				url: `transaction/projects/${ids.value}`,
-			}).then(res => {
-				const dat = res.data.result[0]
-				details = dat
-				computPlanData(dat, dat.amount)
-				objName = details.name
-				store.commit('setLendInfo', res.data.result[0])
-				getUserInfo(details.consumerId)
-			}).catch(err => {
-				uni.showToast({
-					icon: 'none',
-					title: err.data.msg
-				});
-			})
-		},
-		computPlanData(dat, amount){
-			let planData = []
-			for (let i=1; i <= dat.period/30; i++ ){
-				let arr = {planItem: i, amount: amount/(dat.period/30), interest:amount*dat.annualRate/(dat.period/30), st:'待还'}
-				planData.push(arr)
-			}
-			planData = planData
-		},
-		getUserInfo(id){
-			request({
-				url: `consumer/my/borrowers/${id}`,
-			}).then(res => {
-				userInfo = res.data.result
-			}).catch(err => {
-				uni.showToast({
-					icon: 'none',
-					title: err.data.msg
-				});
-			})
-		},
-		async changeTab(e) {
-			let index = e.target.current;
-			if (isClickChange.value) {
-				tabIndex.value = index;
-				isClickChange.value = false;
-				return;
-			}
-			isClickChange.value = false;
-			tabIndex.value = index;
-		},
-		getElSize(id) { //得到元素的size
-			return new Promise((res, rej) => {
-				uni.createSelectorQuery().select("#" + id).fields({
-					size: true,
-					scrollOffset: true
-				}, (data) => {
-					res(data);
-				}).exec();
-			})
-		},
-		async tapTab(int) { //点击tab-bar
-			let tabIndex = int;
-			if (tabIndex.value === tabIndex) {
-				return false;
-			} else {
-				let tabBar = await getElSize("tab-bar"),
-					tabBarScrollLeft = tabBar.scrollLeft; //点击的时候记录并设置scrollLeft
-				scrollLeft.value = tabBarScrollLeft;
-				isClickChange.value = true;
-				tabIndex.value = tabIndex;
-			}
-		}
-    },
-	
+	})
 
-})
 </script>
 <style lang="scss" scoped>
 	.uni-tab-bar{

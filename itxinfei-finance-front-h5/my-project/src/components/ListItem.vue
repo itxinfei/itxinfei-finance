@@ -22,6 +22,7 @@
 </template>
 
 <script setup lang="ts">
+
 import { ref, reactive, computed, watch } from 'vue'
 
 function onClick() {
@@ -101,14 +102,8 @@ const props = defineProps({
 					}
 				}
 			}
-		},
-		data() {
-			return {
+		})
 
-			}
-		},
-		
-	})
 </script>
 
 <style>

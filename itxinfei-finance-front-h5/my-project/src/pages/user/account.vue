@@ -21,11 +21,12 @@
 </template>
 
 <script setup lang="ts">
+
 import { ref, reactive, computed, watch } from 'vue'
 import { onLoad } from '@dcloudio/uni-app'
 import { requestFn as request } from '@/utils/request'
 
-const userInfo = reactive({})
+let userInfo = reactive({})
 function goPath(url) {
 
 				uni.getStorage({key:'userInfo',success(res) {
@@ -55,10 +56,8 @@ function getData() {
 onLoad(() => {
 
 			getData()
-		},
-        
-    
-})
+		})
+
 </script>
 
 <style lang="scss">

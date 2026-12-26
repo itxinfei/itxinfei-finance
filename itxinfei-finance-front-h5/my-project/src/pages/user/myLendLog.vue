@@ -22,16 +22,17 @@
 </template>
 
 <script setup lang="ts">
+
 import { ref, reactive, computed, watch } from 'vue'
 import { onLoad } from '@dcloudio/uni-app'
 import { requestFn as request } from '@/utils/request'
 
-const dataInfo = reactive({})
-const pageNo = ref(1)
-const pageSize = ref(10)
-const sortBy = ref('')
+let dataInfo = reactive({})
+let pageNo = ref(1)
+let pageSize = ref(10)
+let sortBy = ref('')
 const loadingText = ref('')
-const listDatas = reactive([])
+let listDatas = reactive([])
 const loading = ref(false)
 function getDataInfo() {
 
@@ -78,10 +79,8 @@ function loadMore(e) {
 onLoad(() => {
 
 			getDataInfo()
-		},
-        
-	
-})
+		})
+
 </script>
 
 <style scoped lang='scss'>

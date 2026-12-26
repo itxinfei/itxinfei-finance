@@ -51,6 +51,7 @@
 </template>
 
 <script setup lang="ts">
+
 import { ref, reactive, computed, watch } from 'vue'
 import { onReady } from '@dcloudio/uni-app'
 import { requestFn as request } from '@/utils/request'
@@ -262,10 +263,8 @@ function saveDetails() {
 onReady(() => {
 
 			applyUploadCertificate();
-		},
-		
-	
-})
+		})
+
 </script>
 
 <style lang="scss" scoped>

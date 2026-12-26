@@ -36,13 +36,14 @@
 	</view>
 </template>
 <script setup lang="ts">
+
 import { ref, reactive, computed, watch } from 'vue'
 import { onLoad } from '@dcloudio/uni-app'
 
 const scrollLeft = ref(0)
 const isClickChange = ref(false)
 const tabIndex = ref(0)
-const newsitems = reactive([])
+let newsitems = reactive([])
 const tabBars = reactive([{
 					name: '已收期次（4）',
 					id: 'guanzhu'
@@ -90,10 +91,8 @@ function addData(e) {
 onLoad(() => {
 
 			newsitems = randomfn()
-		},
-		
-	
-})
+		})
+
 </script>
 
 <style scoped lang="scss">

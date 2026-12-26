@@ -34,22 +34,23 @@
 	</view>
 </template>
 <script setup lang="ts">
+
 import { ref, reactive, computed, watch } from 'vue'
 import { onShow } from '@dcloudio/uni-app'
 import { requestFn as request } from '@/utils/request'
 
 const mt = ref(0)
-const userInfo = reactive({})
+let userInfo = reactive({})
 const scrollLeft = ref(0)
 const isClickChange = ref(false)
 const tabIndex = ref(1)
 const newsitems = reactive([])
-const listData = reactive([])
-const newlistData = reactive([])
+let listData = reactive([])
+let newlistData = reactive([])
 const financeListData = reactive([])
 const transferListData = reactive([])
-const pageNo = ref('1')
-const pageSize = ref('10')
+let pageNo = ref('1')
+let pageSize = ref('10')
 const totalPage = ref(1)
 const loadingText = ref('')
 const searchData = reactive({
@@ -178,10 +179,8 @@ onShow(() => {
 		    pageNo.value = 1;
 			getListData()
 			getUserInfo()
-		},
-		
-	
-})
+		})
+
 </script>
 
 <style scoped lang="scss">

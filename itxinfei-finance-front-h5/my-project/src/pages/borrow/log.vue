@@ -34,6 +34,7 @@
 	</view>
 </template>
 <script setup lang="ts">
+
 import { ref, reactive, computed, watch } from 'vue'
 import { onLoad } from '@dcloudio/uni-app'
 import { requestFn as request } from '@/utils/request'
@@ -77,10 +78,8 @@ function getData() {
 onLoad(() => {
 
 			getData()
-		},
-		
-	
-})
+		})
+
 </script>
 
 <style scoped lang="scss">

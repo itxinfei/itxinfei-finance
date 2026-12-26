@@ -8,12 +8,13 @@
 </template>
 
 <script setup lang="ts">
+
 import { ref, reactive, computed, watch } from 'vue'
 import { onLoad } from '@dcloudio/uni-app'
 
 const title = ref('操作成功')
 const but = ref('完成')
-const st = ref(this.$route.query.st)
+let st = ref(this.$route.query.st)
 const isOk = ref(true)
 function successHandle() {
 
@@ -61,13 +62,8 @@ onLoad(() => {
 				but.value = '返回重试'
 			    isOk.value = false
 			}
-		},
-		,
-		components:{
-			ButtonItems
-		}
-	
-})
+		})
+
 </script>
 
 <style scoped lang="scss">

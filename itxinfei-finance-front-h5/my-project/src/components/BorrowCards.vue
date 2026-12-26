@@ -41,6 +41,7 @@
 </template>
 
 <script setup lang="ts">
+
 import { ref, reactive, computed, watch } from 'vue'
 
 const data = ref('222')
@@ -65,27 +66,8 @@ const emit = defineEmits<{ (e: string, ...args: unknown[]): void }>()
 const props = defineProps({
 			options: Object,
 			type: Number
-		},
-		data() {
-			return {
-				data: '222'
-			};
-		},
-		,
-		components: {
-			ButtonItems
-		},
-		methods:{
-			click:function(){
-				this.$emit('click')
-			},
-			goPath:function(){
-				uni.navigateTo({
-                    url: '/pages/borrow/repayment',
-                });
-			}
-		}
-	})
+		})
+
 </script>
 
 <style lang="scss">

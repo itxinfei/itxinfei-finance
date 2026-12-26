@@ -33,6 +33,7 @@
 </template>
 
 <script setup lang="ts">
+
 import { ref, reactive, computed, watch } from 'vue'
 import { onShow } from '@dcloudio/uni-app'
 import { requestFn as request } from '@/utils/request'
@@ -133,10 +134,8 @@ onShow(() => {
 
         getUserInfo()
         getCardsInfo()
-    },
-    
+    })
 
-})
 </script>
 
 <style lang="scss" scoped>

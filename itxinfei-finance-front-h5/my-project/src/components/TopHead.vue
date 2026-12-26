@@ -5,7 +5,7 @@
 			<image src="../static/img/logo.png" mode="aspectFit" class="imgLogo"></image> 
 			<!-- #endif -->
 			<!-- #ifndef MP-WEIXIN -->
-			<image src="../../static/img/logo.png" mode="aspectFit" class="imgLogo"></image> 
+			<image src="../static/img/logo.png" mode="aspectFit" class="imgLogo"></image>
 			<!-- #endif -->
 		</view>
 		<view class=""> <text class="icon">&#xe603;</text> </view>

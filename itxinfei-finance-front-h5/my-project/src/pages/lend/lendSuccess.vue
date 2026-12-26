@@ -13,11 +13,12 @@
 </template>
 
 <script setup lang="ts">
+
 import { ref, reactive, computed, watch } from 'vue'
 import { onLoad } from '@dcloudio/uni-app'
 
 const submitOpen = ref(true)
-const callBackData = reactive({})
+let callBackData = reactive({})
 const submitBut = computed(() => {
 
 				return submitOpen.value ? 'big-blue' : 'big-gray'
@@ -31,14 +32,8 @@ function goPath(url) {
 onLoad(() => {
 
 			callBackData = uni.getStorageSync('lendDataInfo')
-		},
-		components:{
-			topBar,
-			ButtonItems
-		},
-		
-	
-})
+		})
+
 </script>
 
 <style lang="scss">

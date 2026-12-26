@@ -4,7 +4,7 @@
 		<image src="../static/img/footerMark.png" mode="aspectFill" class="mark"></image>
 		<!-- #endif -->
 		<!-- #ifndef MP-WEIXIN -->
-		<image src="../../static/img/footerMark.png" mode="aspectFill" class="mark"></image>
+		<image src="../static/img/footerMark.png" mode="aspectFill" class="mark"></image>
 		<!-- #endif -->
 	</view>
 </template>

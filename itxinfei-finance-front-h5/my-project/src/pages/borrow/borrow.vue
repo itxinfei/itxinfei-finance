@@ -12,7 +12,7 @@
 				</view>
 			</view>
 		</view>
-		<view class="itemsBlock clmargin"><ListItem class="selectItems" :des="period + ' 个月'" title="借款期限" @click="showSinglePicker"/></button></view>
+		<view class="itemsBlock clmargin"><ListItem class="selectItems" :des="period + ' 个月'" title="借款期限" @click="showSinglePicker"/></view>
 		<view class="itemsBlock clmargin"><ListItem class="selectItems" des="个人生活消费" title="借款用途" /></view>
 		<view class=""><view class="labTitle" @tap="redioHandle"><label class="radio cl-main"><radio value="r2" class="redioCk" />我已阅读产品详情页面，知悉并接受产品申请条件及费用说
 明，并同意《借款相关协议》</label></view></view>
@@ -60,61 +60,6 @@ const pickerSingleArray = ref<Array<{ label: string; value: number }>>([{
 						value: 4
 					}
 				])
-function goPath(url) {
-
-				uni.navigateTo({ url });
-			
-}
-function getQualifications() {
-
-				request({
-					url: `transaction/my/qualifications`,
-					method: 'GET',
-				}).then(res => {
-					start.value = res.data.result
-				}).catch(err => {
-					uni.showToast({
-						icon: 'none',
-						title: err.data.msg
-					});
-				})
-			
-}
-function submitHandle() {
-
-				const data = {amount:amount.value, period:period.value*30, description:description.value}
-				if (userInfo.isBindCard) {
-                    //if (userInfo.isIdCardAuth) {
-                        request({
-                            url: `transaction/my/projects`,
-                            method: 'POST',
-                            params: data
-                        }).then(res => {
-                            goPath('/pages/borrow/audit?title="申请成功"')
-                        }).catch(err => {
-                            uni.showToast({
-                                icon: 'none',
-                                title: err.data.msg
-                            });
-                        })
-                    //} else {
-                    //    goPath('/pages/user/identityAuth')
-                    //}
-				} else {
-                    goPath('/pages/lend/openStorage')
-					uni.setStorage({key: 'openSt', data: 'borrow'})
-				}
-			
-}
-function showSinglePicker() {
-
-				pickerValueArray = pickerSingleArray
-				mode.value = 'selector'
-				deepLength.value = 1
-				pickerValueDefault = [0]
-				this.$refs.mpvuePicker.show()
-			
-}
 onShow(() => {
   getUserInfo()
   // getQualifications()

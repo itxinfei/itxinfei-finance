@@ -4,9 +4,36 @@
  * 描述：网络请求封装。统一走 uni.request，处理 token、登录失效、错误回调。
  */
 
-// 后端地址和文件服务地址
-const BaseUrl = 'http://127.0.0.1:53010/'
-const FileServiceUrl = 'http://127.0.0.1:56082/farming'
+/**
+ * 后端地址与文件服务地址（FE-03：可配置化，禁止写死）。
+ * 默认值对应本机联调：网关 53010、文件服务 53060（POST /l/files）。
+ * 生产通过 VITE_API_BASE_URL / VITE_FILE_SERVICE_URL 注入（同源部署时应配成相对路径或网关域名）。
+ */
+const BaseUrl = import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:53010/'
+const FileServiceUrl = import.meta.env.VITE_FILE_SERVICE_URL || 'http://127.0.0.1:53060/l/files'
+
+/** 免登录白名单：令牌端点、短信、登录注册用的手机号校验 */
+const TOKEN_FREE_URLS = [
+  'uaa/oauth2/token',
+  'account/sms',
+  'account/mobiles',
+]
+
+/** 失效令牌特征：401 一律按登录失效处理（FE-H5-02） */
+function isTokenExpired(statusCode?: number, msg?: string): boolean {
+  if (statusCode === 401) {
+    return true
+  }
+  const text = String(msg || '')
+  return text.indexOf('Access token expired') > -1 || text.indexOf('令牌已过期') > -1
+}
+
+/** 清理本地凭证（定向清除，避免 clearStorage 连带清掉页面缓存数据） */
+function clearAuthStorage() {
+  uni.removeStorageSync('access_token')
+  uni.removeStorageSync('loginData')
+  uni.removeStorageSync('userInfo')
+}
 
 interface RequestOptions {
   url?: string
@@ -26,46 +53,29 @@ interface RequestResult {
 }
 
 function request({ url = '', params = {}, method = 'GET' }: RequestOptions): Promise<RequestResult> {
-  let token = ''
+  // getStorageSync：必须同步读取——异步回调里赋值时下方判断已执行完，token 恒为空会导致
+  // 每个需登录请求都误判「登录失效」并跳登录页（本轮修复的核心缺陷）。
+  const token = (uni.getStorageSync('access_token') || '') as string
 
-  uni.getStorage({
-    key: 'access_token',
-    success: (res) => {
-      token = res.data as string
-    },
-  })
+  const tokenFree =
+    TOKEN_FREE_URLS.includes(url) || TOKEN_FREE_URLS.some((prefix) => url.startsWith(`${prefix}/`))
 
-  let state = token === '' ? true : false
-
-  if (
-    url === 'uaa/oauth2/token' ||
-    url === 'account/sms' ||
-    url.search('account/sms/') === 0 ||
-    url === 'account/mobiles' ||
-    url.search('account/mobiles/') === 0
-  ) {
-    state = false
-  }
-
-  if (state) {
+  if (!tokenFree && !token) {
     uni.showToast({
       icon: 'none',
       title: '登录失效，请重新登录！',
     })
     uni.navigateTo({ url: '/pages/user/login' })
+    return Promise.reject({ data: { msg: '登录失效，请重新登录' } } as RequestResult)
   }
 
-  let header: Record<string, string> = {
+  const contentType =
+    url === 'uaa/oauth2/token' ? 'application/x-www-form-urlencoded' : 'application/json'
+
+  const header: Record<string, string> = {
     Accept: 'application/json',
-    'Access-Control-Allow-Origin': '*',
-    'Content-Type': 'application/json',
-  }
-  if (url === 'uaa/oauth2/token') {
-    header = { ...header, 'Content-Type': 'application/x-www-form-urlencoded' }
-  }
-
-  if (token) {
-    header = { ...header, Authorization: `Bearer ${token}` }
+    'Content-Type': contentType,
+    ...(token ? { Authorization: `Bearer ${token}` } : {}),
   }
 
   return new Promise<RequestResult>((resolve, reject) => {
@@ -76,16 +86,16 @@ function request({ url = '', params = {}, method = 'GET' }: RequestOptions): Pro
       method,
       success: (res) => {
         const body = res.data as RequestResult['data']
-        if (body.code === 0) {
+        if (body && body.code === 0) {
           resolve(res as RequestResult)
-        } else {
-          if (String(body.msg || '').indexOf('Access token expired') > -1) {
-            uni.clearStorage()
-            uni.navigateTo({ url: '/pages/user/login' })
-          } else {
-            reject(res as RequestResult)
-          }
+          return
         }
+        // 401 / 令牌过期：清凭证 + 跳登录（FE-H5-02）
+        if (isTokenExpired(res.statusCode, body?.msg)) {
+          clearAuthStorage()
+          uni.navigateTo({ url: '/pages/user/login' })
+        }
+        reject(res as RequestResult)
       },
       fail: (err) => {
         const error: RequestResult = { data: { msg: err } }

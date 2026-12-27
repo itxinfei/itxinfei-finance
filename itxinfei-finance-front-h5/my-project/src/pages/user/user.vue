@@ -89,7 +89,10 @@ function getUserInfo() {
 }
 
 function outLogoin() {
-  uni.clearStorage()
+  // FE-H5-01：登出必须清除令牌与本地凭据（定向清除，避免连带清掉页面缓存）
+  uni.removeStorageSync('access_token')
+  uni.removeStorageSync('loginData')
+  uni.removeStorageSync('userInfo')
   goPath('/pages/user/login')
 }
 

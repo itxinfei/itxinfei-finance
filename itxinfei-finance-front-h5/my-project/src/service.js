@@ -13,9 +13,10 @@ const getUsers = function () {
 
 const addUser = function (userInfo) {
     let users = getUsers();
+    // FE-H5-01/FE-02：本地演示数据禁止保存明文口令（仅保留账号与邮箱用于回显）
     users.push({
         account: userInfo.account,
-        password: userInfo.password
+        email: userInfo.email || ''
     });
     uni.setStorageSync(USERS_KEY, JSON.stringify(users));
 }

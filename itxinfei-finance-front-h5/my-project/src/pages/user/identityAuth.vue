@@ -105,6 +105,7 @@ function chooseImgAndRecognition(flag) {
 							backImgPath.value=tempFilePaths[0];
 						}
 						let uploadTask = uni.uploadFile({
+							// TODO 后端未提供该端点（全仓检索无 imageRecognition）：证件识别功能当前不可用，待接口就位后恢复
 							url: baseUrl + `zuul/consumer/my/imageRecognition`,
 							filePath: tempFilePaths[0],
 							name: 'file',
@@ -115,7 +116,6 @@ function chooseImgAndRecognition(flag) {
 								'Authorization': `Bearer ${token}`
 							},
 							success: (uploadFileRes) => {
-								console.log(uploadFileRes);
 								let resData=JSON.parse(uploadFileRes.data);
 								uni.showToast({
 									icon: 'none',
@@ -124,7 +124,6 @@ function chooseImgAndRecognition(flag) {
 								if(resData.code==0){
 									uploadImg(tempFilePaths[0]);
 									if(flag=="front"){
-										console.log(resData.result);
 										consumerDetails.fullname=resData.result.idName;
 										consumerDetails.idNumber=resData.result.idCard;
 									}
@@ -170,7 +169,7 @@ function chooseImgAndRecognition(flag) {
 function uploadImg(path) {
 
 				let uploadTask = uni.uploadFile({
-					url: fileServiceUrl + `/upload`,
+					url: fileServiceUrl, // POST /l/files（fileServiceUrl 即完整端点）
 					filePath: path,
 					name: 'file',
 					formData: {

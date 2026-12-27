@@ -55,7 +55,6 @@ function getDataInfo() {
 					loadingText.value= ''
 				    loading.value = false
 				}).catch(err => {
-					console.log(999,err)
 					uni.showToast({
 						icon: 'none',
 						title: err.data.msg

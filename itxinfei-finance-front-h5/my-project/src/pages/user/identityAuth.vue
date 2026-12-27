@@ -22,7 +22,7 @@
 			    <m-input style="display: none;" type="text" clearable v-model="consumerDetails.fullname"></m-input>
 			</view>
 			<view class="input-row ">
-			    <view class="title" style="width: 730rpx;"><text>身份证号：</text><text>{{consumerDetails.idNumber}}</text></view>
+			    <view class="title" style="width: 730rpx;"><text>身份证号：</text><text>{{utils.numReplaceStar(consumerDetails.idNumber,4,14)}}</text></view>
 			    <m-input style="display: none;" type="text" clearable v-model="consumerDetails.idNumber"></m-input>
 			</view>
 
@@ -55,6 +55,7 @@
 import { ref, reactive, computed, watch } from 'vue'
 import { onReady } from '@dcloudio/uni-app'
 import { requestFn as request } from '@/utils/request'
+import * as utils from '@/utils/utils'
 
 const frontImgSizeStyle = ref("width:56rpx;height:47rpx;")
 const backImgSizeStyle = ref("width:56rpx;height:47rpx;")

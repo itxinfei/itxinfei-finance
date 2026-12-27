@@ -8,9 +8,9 @@
 			<view class="info">
 				<view class="top">
 					<view class="tit"> 出借金额 </view>
-					<view >￥ <text class="price">{{amount}}</text></view>
+					<view >￥ <text class="price">{{utils.priceFormat(amount)}}</text></view>
 				</view>
-				<view><text>账户余额：</text> {{userInfo.balance}} </view>
+				<view><text>账户余额：</text> {{utils.priceFormat(userInfo.balance)}} </view>
 			</view>
 			<!-- <view class="bot">
 				历史参考收益 <text class="pir">222.22</text> 元（不代表未来收益）
@@ -21,7 +21,7 @@
 				<radio value="r2" class="redioCk" checked/> 余额支付
 			</view>
 			<view>
-				{{amount}}元
+				{{utils.priceFormat(amount)}}元
 			</view>
 		</view>
 		<view class="labTitle"><label class="radio cl-main" @tap="redioHandle"><radio value="r2" class="redioCk"  />我同意《用户服务协议》《风险提示》</label></view>
@@ -34,6 +34,7 @@
 import { ref, reactive, computed, watch } from 'vue'
 import { onLoad } from '@dcloudio/uni-app'
 import { requestFn as request } from '@/utils/request'
+import * as utils from '@/utils/utils'
 
 const submitOpen = ref(false)
 const id = ref('')

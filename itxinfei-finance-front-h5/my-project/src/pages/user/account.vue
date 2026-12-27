@@ -3,10 +3,10 @@
 		<view class="topHead">
 			<topBar title="账户余额" type="blue"></topBar>
 			<view class="acc">账户余额(元)</view>
-			<view class="pir">{{userInfo.balance}}</view>
+			<view class="pir">{{utils.priceFormat(userInfo.balance)}}</view>
 		</view>
 		<view class="frozenPirce">
-			<view>冻结金额：{{userInfo.freezeAmount}}</view>
+			<view>冻结金额：{{utils.priceFormat(userInfo.freezeAmount)}}</view>
 			<view class="icon">&#xe61b;</view>
 		</view>
 		<view class="action">
@@ -25,6 +25,7 @@
 import { ref, reactive, computed, watch } from 'vue'
 import { onLoad } from '@dcloudio/uni-app'
 import { requestFn as request } from '@/utils/request'
+import * as utils from '@/utils/utils'
 
 let userInfo = reactive({})
 function goPath(url) {

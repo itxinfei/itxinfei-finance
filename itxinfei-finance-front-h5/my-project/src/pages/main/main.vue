@@ -63,7 +63,7 @@
 			<view class="topHead">
 				<view class="topInfo">
 					<view class="param">
-						<text>{{recommendData.annualRate ? recommendData.annualRate * 100 : 10}}</text> %
+						<text>{{utils.ratePercent(recommendData.annualRate)}}</text> %
 					</view>
 					<view class="">
 						历史参考扣费后年化率
@@ -133,6 +133,7 @@
 import { ref } from 'vue'
 import { onShow } from '@dcloudio/uni-app'
 import { requestFn as request } from '@/utils/request'
+import * as utils from '@/utils/utils'
 import TopHeader from '@/components/TopHead.vue'
 import ButtonItems from '@/components/ButtonItems.vue'
 import FooterMark from '@/components/FooterMark.vue'

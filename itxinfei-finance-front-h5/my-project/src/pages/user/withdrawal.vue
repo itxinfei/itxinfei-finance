@@ -29,7 +29,7 @@
 			</view>
 		</view>
 		<view class="cardsBlock">
-			<view class="title">提现金额 <text class="gray">最高可提 {{balance}} 元</text></view>
+			<view class="title">提现金额 <text class="gray">最高可提 {{utils.priceFormat(balance)}} 元</text></view>
 			<view class="inputBox"><text class="monIcon">￥</text><m-input type="number" class="number" :value="amount" @input="setNumber" placeholder="请输入提现金额" />
 			<text class="withdrawalBandle" @tap="setNumber('all')">全部提现</text>
 			</view>
@@ -44,6 +44,7 @@
 import { ref, reactive, computed, watch } from 'vue'
 import { onLoad } from '@dcloudio/uni-app'
 import { requestFn as request } from '@/utils/request'
+import * as utils from '@/utils/utils'
 
 let cardsInfo = reactive({})
 const cardNumber = ref('')

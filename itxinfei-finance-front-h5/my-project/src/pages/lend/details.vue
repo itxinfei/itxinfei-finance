@@ -4,7 +4,7 @@
 		<view class="topHead">
 			<view class="lendInfo">
 			<view class="box">
-				<view><text class="num">{{details.annualRate * 100}}</text> %</view>
+				<view><text class="num">{{utils.ratePercent(details.annualRate)}}</text> %</view>
 				<view class="des">约定借款年华利率</view>
 				<view class="items">
 					<view>期限{{details.period/30}}个月</view>
@@ -88,7 +88,7 @@
 						<view class="block">
 							<view class="items"><view>期次</view> <view>本金(元)</view><view>利息(元)</view> <view>状态</view></view>
 							<view class="items" v-for="(item, index) in planData" :key="index" >
-								<view>{{item.planItem}}期</view><view>{{item.amount.toFixed(2)}}</view> <view>{{item.interest.toFixed(2)}}</view> <view>{{item.st}}</view>
+								<view>{{item.planItem}}期</view><view>{{utils.priceFormat(item.amount)}}</view> <view>{{utils.priceFormat(item.interest)}}</view> <view>{{item.st}}</view>
 							</view>
 						</view>
 					</scroll-view>
@@ -110,6 +110,7 @@
 import { ref, reactive, computed, watch } from 'vue'
 import { onLoad } from '@dcloudio/uni-app'
 import { requestFn as request } from '@/utils/request'
+import * as utils from '@/utils/utils'
 import { setLendInfo } from '@/store'
 
 const scrollLeft = ref(0)

@@ -26,6 +26,7 @@
 import { ref, reactive, computed, watch } from 'vue'
 import { onLoad } from '@dcloudio/uni-app'
 import { requestFn as request } from '@/utils/request'
+import * as utils from '@/utils/utils'
 
 let dataInfo = reactive({})
 let pageNo = ref(1)

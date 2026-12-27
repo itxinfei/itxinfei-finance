@@ -26,6 +26,7 @@
 import { ref, reactive, computed, watch } from 'vue'
 import { onShow, onReady } from '@dcloudio/uni-app'
 import { requestFn as request } from '@/utils/request'
+import * as utils from '@/utils/utils'
 
 const userInfo = ref<Record<string, unknown>>({})
 const statePosition = ref('')

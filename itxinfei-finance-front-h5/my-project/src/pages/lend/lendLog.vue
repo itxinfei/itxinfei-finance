@@ -13,7 +13,7 @@
 						<view>{{utils.dateFormat({date:item.createDate, rule:'y-m-d h:m:s'})}}</view>
 					</view>
 					<view class="item">
-						<view>{{item.amount}}</view>
+						<view>{{utils.priceFormat(item.amount)}}</view>
 						<view>{{item.tenderWay}}</view>
 					</view>
 				</view>
@@ -31,6 +31,7 @@
 import { ref, reactive, computed, watch } from 'vue'
 import { onLoad } from '@dcloudio/uni-app'
 import { requestFn as request } from '@/utils/request'
+import * as utils from '@/utils/utils'
 
 let dataInfo = reactive({})
 let pageNo = ref(1)

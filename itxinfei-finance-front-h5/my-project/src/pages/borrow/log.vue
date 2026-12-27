@@ -12,7 +12,7 @@
 						<view class="cont">
 							<view class="row" @tap="goPath('/')">
 								<view class="col">
-									<view><text class="price">{{tab.amount}}</text> 元</view>
+									<view><text class="price">{{utils.priceFormat(tab.amount)}}</text> 元</view>
 									<view class="gray"> {{tabIndex == 0 ? utils.dateFormat({date:tab.createDate, rule:'y年m月d日'}) : utils.dateFormat({date:tab.repaymentDate, rule:'y年m月d日'})}} {{tabIndex == 0 ? '借款' : '还款'}} </view>
 								</view>
 								<view class="date"> {{tabIndex == 0 ? `共 ${tab.period / 30} 期` : ``}} </view>
@@ -38,6 +38,7 @@
 import { ref, reactive, computed, watch } from 'vue'
 import { onLoad } from '@dcloudio/uni-app'
 import { requestFn as request } from '@/utils/request'
+import * as utils from '@/utils/utils'
 
 const scrollLeft = ref(0)
 const isClickChange = ref(false)

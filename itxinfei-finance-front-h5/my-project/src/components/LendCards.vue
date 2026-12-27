@@ -5,7 +5,7 @@
 				<view class="title">{{options.name}}</view>
 				<view class="infoBox">
 					<view class="">
-						<view class="cl-red"><text class="num">{{options.annualRate * 100}}</text> %</view>
+						<view class="cl-red"><text class="num">{{utils.ratePercent(options.annualRate)}}</text> %</view>
 						<view class="">约定借款年华利息</view>
 					</view>
 					<view class="time">
@@ -15,7 +15,7 @@
 				</view>
 			</view>
 			<view class="ritBox">
-				<view> 剩余 {{options.remainingAmount}} 元</view>
+				<view> 剩余 {{utils.priceFormat(options.remainingAmount)}} 元</view>
 				<view class="butItem"><ButtonItems type="med-blue-empty" value="出借" @click="bindClick"></ButtonItems></view>
 				<view> 持满30天可转让</view>
 			</view>
@@ -26,6 +26,7 @@
 <script setup lang="ts">
 
 import { ref, reactive, computed, watch } from 'vue'
+import * as utils from '@/utils/utils'
 
 function close(e) {
 

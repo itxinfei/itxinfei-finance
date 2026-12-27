@@ -72,6 +72,7 @@ function submitHandle() {
 				request({
 					url:'transaction/my/tenders',
 					method: 'POST',
+					loading: true,
 					params:{
 						id: id.value,
 						amount: amount.value

@@ -241,7 +241,8 @@ function saveDetails() {
 				request({
 					url: `consumer/my/saveConsumerDetails`,
 					params: consumerDetails,
-					method:'post'
+					method:'post',
+					loading: true
 				}).then(res => {
 					uni.showToast({
 					    icon: 'none',

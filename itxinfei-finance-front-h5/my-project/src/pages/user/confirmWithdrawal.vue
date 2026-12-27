@@ -51,6 +51,7 @@ function submitHandle() {
 
 				request({
 					url: 'consumer/my/withdraw-records',
+					loading: true,
 					params:{
 						amount: amount.value,
 						callbackUrl:`${utils.getBaseUrl()}/#/pages/common/success?st=3`

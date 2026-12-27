@@ -122,7 +122,8 @@ function log(data) {
 				request({
 					url: 'uaa/oauth2/token',
 					params: data,
-					method: 'POST'
+					method: 'POST',
+					loading: true
 				}).then(res => {
 					// FE-H5-01/FE-02：只落令牌，禁止把 username/password/key 等登录凭据写入 storage
 					uni.setStorage({key:'access_token', data: res.data.access_token})

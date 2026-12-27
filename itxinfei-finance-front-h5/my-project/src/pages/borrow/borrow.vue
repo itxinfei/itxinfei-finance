@@ -92,7 +92,7 @@ function getQualifications() {
 function submitHandle() {
   const data = { amount: amount.value, period: Number(period.value) * 30, description: description.value }
   if (userInfo.value.isBindCard) {
-    request({ url: `transaction/my/projects`, method: 'POST', params: data })
+    request({ url: `transaction/my/projects`, method: 'POST', params: data, loading: true })
       .then(() => {
         goPath('/pages/borrow/audit?title="申请成功"')
       })

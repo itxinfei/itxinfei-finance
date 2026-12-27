@@ -39,6 +39,8 @@ interface RequestOptions {
   url?: string
   params?: Record<string, unknown>
   method?: 'GET' | 'POST' | 'PUT' | 'DELETE'
+  /** FE-04：提交类请求置 true，统一弹全屏 loading，结束后自动隐藏 */
+  loading?: boolean
 }
 
 interface RequestResult {
@@ -52,7 +54,7 @@ interface RequestResult {
   statusCode?: number
 }
 
-function request({ url = '', params = {}, method = 'GET' }: RequestOptions): Promise<RequestResult> {
+function request({ url = '', params = {}, method = 'GET', loading = false }: RequestOptions): Promise<RequestResult> {
   // getStorageSync：必须同步读取——异步回调里赋值时下方判断已执行完，token 恒为空会导致
   // 每个需登录请求都误判「登录失效」并跳登录页（本轮修复的核心缺陷）。
   const token = (uni.getStorageSync('access_token') || '') as string
@@ -78,7 +80,11 @@ function request({ url = '', params = {}, method = 'GET' }: RequestOptions): Pro
     ...(token ? { Authorization: `Bearer ${token}` } : {}),
   }
 
-  return new Promise<RequestResult>((resolve, reject) => {
+  if (loading) {
+    uni.showLoading({ title: '处理中', mask: true })
+  }
+
+  const promise = new Promise<RequestResult>((resolve, reject) => {
     uni.request({
       url: BaseUrl + url,
       data: params,
@@ -102,6 +108,12 @@ function request({ url = '', params = {}, method = 'GET' }: RequestOptions): Pro
         reject(error)
       },
     })
+  })
+
+  return promise.finally(() => {
+    if (loading) {
+      uni.hideLoading()
+    }
   })
 }
 

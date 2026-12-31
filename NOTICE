@@ -3,3 +3,9 @@ Copyright 2026 itxinfei
 
 This product includes software developed by itxinfei
 (https://gitee.com/itxinfei).
+
+第三方来源：
+
+本仓管理端源自 vue-element-admin（MIT License，Copyright (c) 2017-present PanJiaChen），
+子目录 itxinfei-finance-manager 保留了其 MIT LICENSE 文件。该部分原始著作权归原作者
+所有，本仓根 LICENSE 仅覆盖我方改写与新增部分，不构成对上游代码的再许可。

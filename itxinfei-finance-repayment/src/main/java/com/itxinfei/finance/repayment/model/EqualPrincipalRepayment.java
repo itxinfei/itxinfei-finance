@@ -14,7 +14,7 @@ import java.util.Map;
  * 公式：每月偿还本金=(贷款本金÷还款月数)+(贷款本金-已归还本金累计额)×月利率
  * </p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2019/5/22
  */
 @Data

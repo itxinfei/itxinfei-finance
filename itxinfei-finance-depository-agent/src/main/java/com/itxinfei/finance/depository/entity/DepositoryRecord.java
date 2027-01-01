@@ -15,7 +15,7 @@ import java.time.LocalDateTime;
  * 存管交易记录表
  * </p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2019-05-17
  */
 @Data

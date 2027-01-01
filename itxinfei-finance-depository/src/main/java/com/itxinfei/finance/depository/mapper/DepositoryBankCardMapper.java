@@ -9,7 +9,7 @@ import org.springframework.stereotype.Repository;
  * 存管用户绑定银行卡信息 Mapper 接口
  * </p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2019-05-13
  */
 @Repository

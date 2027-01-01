@@ -14,7 +14,7 @@ import java.util.Objects;
  * 而本项目管理后台（itxinfei-finance-web-admin）与移动端（itxinfei-finance-web-h5）仍使用该模式直接换取令牌，
  * 因此通过授权服务器的自定义扩展点（accessTokenRequestConverter + authenticationProvider）实现。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2026-10-22
  */
 public class PasswordGrantAuthenticationToken extends OAuth2AuthorizationGrantAuthenticationToken {

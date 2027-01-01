@@ -12,7 +12,7 @@ import com.baomidou.mybatisplus.spring.service.IService;
  * 用户余额明细表 服务类
  * </p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2019-05-13
  */
 public interface WithdrawDetailsService extends IService<WithdrawDetails> {

@@ -16,7 +16,7 @@ import java.time.LocalDateTime;
  * 账户账变流水表（FR-106）
  * </p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Data
 @EqualsAndHashCode(callSuper = false)

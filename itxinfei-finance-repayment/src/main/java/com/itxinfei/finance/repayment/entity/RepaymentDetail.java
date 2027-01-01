@@ -16,7 +16,7 @@ import java.time.LocalDateTime;
  * 借款人还款明细，针对一个还款计划可多次进行还款
  * </p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2019-05-22
  */
 @Data

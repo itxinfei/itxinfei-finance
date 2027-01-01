@@ -14,7 +14,7 @@ import java.math.BigDecimal;
  * 银行用户银行卡信息 服务类
  * </p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2019-05-13
  */
 public interface BankCardService extends IService<BankCard> {

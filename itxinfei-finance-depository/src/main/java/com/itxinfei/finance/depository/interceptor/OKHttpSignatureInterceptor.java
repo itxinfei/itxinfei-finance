@@ -19,7 +19,7 @@ import java.net.URLEncoder;
  * okHttp3拦截器, 用于数据签名及验签
  * </p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2019-05-17
  */
 @Slf4j

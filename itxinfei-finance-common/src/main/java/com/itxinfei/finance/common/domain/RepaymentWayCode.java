@@ -5,7 +5,7 @@ package com.itxinfei.finance.common.domain;
  * 还款方式 编码
  * </p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2019/5/22
  */
 public enum RepaymentWayCode {

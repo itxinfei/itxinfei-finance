@@ -9,7 +9,7 @@ import org.springframework.stereotype.Repository;
  * 银行卡明细 Mapper 接口
  * </p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2019-05-13
  */
 @Repository

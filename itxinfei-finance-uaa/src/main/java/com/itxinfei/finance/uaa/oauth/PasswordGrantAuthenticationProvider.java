@@ -52,7 +52,7 @@ import java.util.Set;
  * <p>安全说明：密码模式仅用于存量前端（管理后台、移动端）的兼容接入，
  * 新增客户端应改用授权码 + PKCE；详见需求规格说明书 FR-023。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2026-10-22
  */
 public class PasswordGrantAuthenticationProvider implements AuthenticationProvider {

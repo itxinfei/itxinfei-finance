@@ -8,7 +8,7 @@ import lombok.Data;
  * 更新标的状态返回信息
  * </p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2019-05-24
  */
 @Data

@@ -11,7 +11,7 @@ import java.io.PrintWriter;
  * P2P平台请求返回数据工具类
  * </p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2019-05-24
  */
 public class ResponseUtil {

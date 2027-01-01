@@ -9,7 +9,7 @@ import java.math.BigDecimal;
  * 投资人预期收益计算工具
  * </p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2019/6/11
  */
 public class IncomeCalcUtil {

@@ -15,7 +15,7 @@ import java.net.URLEncoder;
  * 修改标的状态DTO
  * </p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2019/5/24
  */
 @Data

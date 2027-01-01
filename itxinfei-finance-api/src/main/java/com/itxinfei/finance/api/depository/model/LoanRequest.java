@@ -10,7 +10,7 @@ import java.util.List;
  * 标的满标放款信息
  * </p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2019/5/21
  */
 @Data

@@ -5,7 +5,7 @@ package com.itxinfei.finance.transaction.common.constant;
  * 交易状态枚举类
  * </p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2019/5/16
  */
 public enum TradingStatusCode {

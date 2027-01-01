@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.RequestParam;
  * 标的信息表 服务类
  * </p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2019-05-13
  */
 public interface ProjectService extends IService<Project> {

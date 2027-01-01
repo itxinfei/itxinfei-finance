@@ -13,7 +13,7 @@ import java.io.Serializable;
  * 用户绑定银行卡信息
  * </p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2019-05-07
  */
 @Data

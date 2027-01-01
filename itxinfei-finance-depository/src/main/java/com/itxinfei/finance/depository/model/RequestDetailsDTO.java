@@ -11,7 +11,7 @@ import java.time.LocalDateTime;
  * 存管系统请求信息表
  * </p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2019-05-23
  */
 @Data

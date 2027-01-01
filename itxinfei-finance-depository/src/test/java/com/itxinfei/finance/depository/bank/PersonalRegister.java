@@ -13,7 +13,7 @@ import java.math.BigDecimal;
  * 生成用户开户测试数据
  * </p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2019-05-27
  */
 public class PersonalRegister {

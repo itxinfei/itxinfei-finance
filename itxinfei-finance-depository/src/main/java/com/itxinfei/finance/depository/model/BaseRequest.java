@@ -8,7 +8,7 @@ import lombok.Data;
  * 请求参数信息基类
  * </p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2019-05-23
  */
 @Data

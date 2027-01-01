@@ -6,7 +6,7 @@ package com.itxinfei.finance.depository.bank.util;
  * Created by Binary Wang on 2018/3/22.
  * </pre>
  *
- * @author <a href="https://github.com/binarywang">Binary Wang</a>
+ * @author itxinfei（心飞为你飞）
  */
 public class LuhnUtils {
     /**

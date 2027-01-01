@@ -5,7 +5,7 @@ package com.itxinfei.finance.depository.common.constant;
  * 银行存管系统请求类型枚举
  * </p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2019/5/22
  */
 public enum DepositoryRequestTypeCode {

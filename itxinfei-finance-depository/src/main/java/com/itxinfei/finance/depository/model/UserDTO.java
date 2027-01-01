@@ -14,7 +14,7 @@ import com.baomidou.mybatisplus.annotation.TableName;
  * 存管用户信息表
  * </p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2019-05-15
  */
 @Data

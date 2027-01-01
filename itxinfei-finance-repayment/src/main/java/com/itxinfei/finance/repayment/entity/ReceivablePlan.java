@@ -13,7 +13,7 @@ import java.time.LocalDateTime;
  * 投资人应收明细
  * </p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2019-05-22
  */
 @Data

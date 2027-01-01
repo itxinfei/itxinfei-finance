@@ -10,7 +10,7 @@ import java.math.BigDecimal;
  * 创建标的请求数据
  * </p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2019/5/20
  */
 @Data

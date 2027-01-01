@@ -7,7 +7,7 @@ package com.itxinfei.finance.depository.common.domain;
  * 本地调用系统返回码
  * </p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2019/5/22
  */
 public enum LocalReturnCode implements ReturnCode {

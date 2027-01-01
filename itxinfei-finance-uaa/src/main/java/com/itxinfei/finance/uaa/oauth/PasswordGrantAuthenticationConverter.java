@@ -20,7 +20,7 @@ import java.util.Map;
  * <p>客户端主体由前置的客户端认证过滤器写入 SecurityContext，与授权服务器内置的
  * 其他授权类型转换器保持一致。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2026-10-22
  */
 public class PasswordGrantAuthenticationConverter implements AuthenticationConverter {

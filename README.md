@@ -1,3 +1,5 @@
+> 说明：本文含内网环境地址，仅作演示 / 联调参考。
+
 <p align="center"><img src="docs/brand/banner.png" alt="心飞金融 · ITXINFEI FINANCE" width="100%"/></p>
 
 <h1 align="center">心飞金融 · 互联网金融分布式技术教学演示系统</h1>
